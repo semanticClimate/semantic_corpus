@@ -42,6 +42,8 @@ Harvest scholarly literature from **open repositories**—including **Global Sou
 
 - Adapters implement the **shared repository interface**; they must not invent a parallel corpus layout.  
 - Prefer declarative config (YAML query pilots) for demos.  
+- Per-repo **query schemas** + simple-query unification: [query_schemas.md](query_schemas.md).
+  
 - Optional install extra `[repositories]` if heavy deps appear; default JOSS ingest install need not pull scraper stacks.  
 
 ---

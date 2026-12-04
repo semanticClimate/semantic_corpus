@@ -194,6 +194,7 @@ corpus_name: shodhganga_climate_theses
 ## 5. Related
 
 - Three targets: [target_examples.md](target_examples.md)  
+- Query schemas (all adapters + unification): [query_schemas.md](query_schemas.md)  
 - Strategy (engine, 403, timing): [strategy.md](strategy.md)  
 - Tiny EPMC pilot (`limit: 2`): [`config/epmc_limit2_demo.yaml`](../../../config/epmc_limit2_demo.yaml)  
 - Team demo write-up (Q&A + CLI): [epmc_declarative_demo.md](epmc_declarative_demo.md)  
