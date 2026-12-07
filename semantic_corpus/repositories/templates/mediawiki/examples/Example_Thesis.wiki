@@ -1,0 +1,81 @@
+= Example — Thesis (profile not yet implemented) =
+
+Illustrative only. <code>source_profile=thesis</code> harvest is '''not yet implemented'''; this page shows the reserved template shape (e.g. future Shodhganga / ETD pilots).
+
+{{ContentDocument
+|schema_version=1
+|paper_id=thesis_example_2024_001
+|id_scheme=v1
+|source_profile=thesis
+|doc_kind=thesis
+|title=Example doctoral thesis title (specimen)
+|extras={"implementation_status":"not_yet_implemented"}
+}}
+
+== Metadata ==
+{{ContentMetadata
+|title=Example doctoral thesis title (specimen)
+|authors=Candidate Name
+|year=2024
+|date=2024-06-01
+|doi=
+|language=en
+|license=
+|landing_url=https://example-ir.example/handle/123456789/1
+|abstract_short=Thesis abstract placeholder.
+|container_title=
+|publisher=
+|keywords=example; etd
+|degree=PhD
+|institution=Example University
+|department=Example Department
+|advisor=Advisor Name
+|thesis_id=EXAMPLE-2024-001
+|ir_handle=123456789/1
+}}
+
+== Text ==
+{{ContentTextBlock
+|id=thesis_example_2024_001#abstract-1
+|kind=abstract
+|order=1
+|text=Thesis abstract placeholder.
+}}
+{{ContentTextBlock
+|id=thesis_example_2024_001#heading-1
+|kind=heading
+|order=2
+|text=Chapter 1 Introduction
+}}
+{{ContentTextBlock
+|id=thesis_example_2024_001#paragraph-1
+|kind=paragraph
+|order=3
+|parent_id=thesis_example_2024_001#heading-1
+|text=Specimen body text after PDF/HTML semantify (when implemented).
+}}
+
+== Figures ==
+{{ContentFigure
+|id=thesis_example_2024_001#fig-1
+|label=Figure 1.1
+|order=1
+|caption=Specimen thesis figure caption.
+|status=placeholder
+|description=
+}}
+
+== Supplemental data ==
+{{ContentSupplement
+|id=thesis_example_2024_001#si-1
+|kind=dataset
+|status=placeholder
+|description=Appendices / data deposit — reserved.
+}}
+
+== Code ==
+{{ContentCode
+|id=thesis_example_2024_001#code-1
+|status=placeholder
+|description=Analysis code if linked from the IR record — reserved.
+}}

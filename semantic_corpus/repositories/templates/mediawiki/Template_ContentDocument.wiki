@@ -1,0 +1,33 @@
+<noinclude>
+{{Documentation}}
+'''ContentDocument''' — identity header for one item in the repository-independent content stream.
+
+'''Required:''' <code>schema_version</code>, <code>paper_id</code>, <code>id_scheme</code>, <code>source_profile</code>, <code>doc_kind</code>.
+
+'''doc_kind:''' <code>article</code> | <code>report_chapter</code> | <code>thesis</code> | <code>grey</code> | <code>other</code>.
+
+Body of the page should invoke [[Template:ContentMetadata]], [[Template:ContentTextBlock]], [[Template:ContentFigure]], [[Template:ContentSupplement]], [[Template:ContentCode]].
+</noinclude><includeonly>
+{| class="wikitable content-document" id="{{{paper_id|}}}"
+! paper_id
+| {{{paper_id|}}}
+|-
+! schema_version
+| {{{schema_version|1}}}
+|-
+! id_scheme
+| {{{id_scheme|v1}}}
+|-
+! source_profile
+| {{{source_profile|}}}
+|-
+! doc_kind
+| {{{doc_kind|}}}
+|-
+! title
+| {{{title|}}}
+|-
+! extras
+| {{{extras|}}}
+|}
+</includeonly>

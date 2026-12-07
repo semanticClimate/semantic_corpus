@@ -1,0 +1,40 @@
+<noinclude>
+{{Documentation}}
+'''ContentFigure''' — figure / plate / map with caption and media pointer.
+
+'''Required:''' <code>id</code>, <code>caption</code> (may be empty only if <code>status=placeholder</code>).
+
+Provide <code>file</code> (local/wiki file name) and/or <code>url</code>.
+</noinclude><includeonly>
+{| class="wikitable content-figure" id="{{{id|}}}"
+! id
+| {{{id|}}}
+|-
+! label
+| {{{label|}}}
+|-
+! order
+| {{{order|}}}
+|-
+! caption
+| {{{caption|}}}
+|-
+! file
+| {{{file|}}}
+|-
+! url
+| {{{url|}}}
+|-
+! credit
+| {{{credit|}}}
+|-
+! source_figure_id
+| {{{source_figure_id|}}}
+|-
+! status
+| {{{status|present}}}
+|-
+! extras
+| {{{extras|}}}
+|}
+</includeonly>

@@ -1,0 +1,34 @@
+<noinclude>
+{{Documentation}}
+'''ContentSupplement''' — supplemental data slot (dataset, SI PDF, extended table, archive).
+
+'''status:''' <code>present</code> | <code>placeholder</code> | <code>absent</code>.
+
+Harvest may emit <code>placeholder</code> when a supplement is expected but not yet fetched.
+</noinclude><includeonly>
+{| class="wikitable content-supplement" id="{{{id|}}}"
+! id
+| {{{id|}}}
+|-
+! kind
+| {{{kind|other}}}
+|-
+! status
+| {{{status|placeholder}}}
+|-
+! description
+| {{{description|}}}
+|-
+! file
+| {{{file|}}}
+|-
+! url
+| {{{url|}}}
+|-
+! format
+| {{{format|}}}
+|-
+! extras
+| {{{extras|}}}
+|}
+</includeonly>

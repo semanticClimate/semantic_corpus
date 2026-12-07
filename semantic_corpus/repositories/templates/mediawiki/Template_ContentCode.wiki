@@ -1,0 +1,31 @@
+<noinclude>
+{{Documentation}}
+'''ContentCode''' — associated code / notebook / script slot.
+
+'''status:''' <code>present</code> | <code>placeholder</code> | <code>absent</code>.
+
+Default for most literature harvests: <code>absent</code> or <code>placeholder</code> until a repo link is known.
+</noinclude><includeonly>
+{| class="wikitable content-code" id="{{{id|}}}"
+! id
+| {{{id|}}}
+|-
+! status
+| {{{status|absent}}}
+|-
+! language
+| {{{language|}}}
+|-
+! description
+| {{{description|}}}
+|-
+! file
+| {{{file|}}}
+|-
+! url
+| {{{url|}}}
+|-
+! extras
+| {{{extras|}}}
+|}
+</includeonly>

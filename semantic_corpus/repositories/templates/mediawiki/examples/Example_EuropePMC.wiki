@@ -1,0 +1,79 @@
+= Example — Europe PMC article =
+
+Illustrative filled stream page (<code>source_profile=europepmc</code>). IDs/text are specimens, not a live claim.
+
+{{ContentDocument
+|schema_version=1
+|paper_id=europe_pmc_PMC7719169
+|id_scheme=v1
+|source_profile=europepmc
+|doc_kind=article
+|title=Example open-access article (specimen)
+}}
+
+== Metadata ==
+{{ContentMetadata
+|title=Example open-access article (specimen)
+|authors=Ada Example; Bo Specimen
+|year=2020
+|date=2020-11-15
+|doi=10.0000/example.doi
+|language=en
+|license=CC-BY-4.0
+|landing_url=https://europepmc.org/article/PMC/7719169
+|abstract_short=Short abstract placeholder for stream demo.
+|container_title=Example Journal
+|publisher=Example Press
+|keywords=open access; climate; methods
+|pmid=12345678
+|pmcid=PMC7719169
+|is_oa=true
+}}
+
+== Text ==
+{{ContentTextBlock
+|id=europe_pmc_PMC7719169#abstract-1
+|kind=abstract
+|order=1
+|text=Short abstract placeholder for stream demo.
+}}
+{{ContentTextBlock
+|id=europe_pmc_PMC7719169#heading-1
+|kind=heading
+|order=2
+|text=Introduction
+}}
+{{ContentTextBlock
+|id=europe_pmc_PMC7719169#paragraph-1
+|kind=paragraph
+|order=3
+|parent_id=europe_pmc_PMC7719169#heading-1
+|text=First body paragraph after JATS/PDF semantify (specimen).
+}}
+
+== Figures ==
+{{ContentFigure
+|id=europe_pmc_PMC7719169#fig-1
+|label=Figure 1
+|order=1
+|caption=Specimen figure caption extracted from full text.
+|file=
+|url=https://example.org/figures/fig1.png
+|source_figure_id=fig1
+|status=present
+}}
+
+== Supplemental data ==
+{{ContentSupplement
+|id=europe_pmc_PMC7719169#si-1
+|kind=si_pdf
+|status=placeholder
+|description=Supplemental PDF not fetched in this limit-N pilot.
+}}
+
+== Code ==
+{{ContentCode
+|id=europe_pmc_PMC7719169#code-1
+|status=absent
+|description=No associated code for this article.
+}}

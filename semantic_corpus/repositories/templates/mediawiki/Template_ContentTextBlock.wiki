@@ -1,0 +1,28 @@
+<noinclude>
+{{Documentation}}
+'''ContentTextBlock''' — one ordered text unit (aligns with <code>text_block</code> / <code>indexed_text</code>).
+
+'''Required:''' <code>id</code>, <code>kind</code>, <code>order</code>, <code>text</code>.
+
+'''kind (examples):''' <code>abstract</code>, <code>heading</code>, <code>paragraph</code>, <code>listitem</code>, <code>figcaption</code>, <code>table_caption</code>, <code>footnote</code>, <code>other</code>.
+</noinclude><includeonly>
+{| class="wikitable content-text-block" id="{{{id|}}}"
+! id
+| {{{id|}}}
+|-
+! kind
+| {{{kind|}}}
+|-
+! order
+| {{{order|}}}
+|-
+! parent_id
+| {{{parent_id|}}}
+|-
+! text
+| {{{text|}}}
+|-
+! extras
+| {{{extras|}}}
+|}
+</includeonly>

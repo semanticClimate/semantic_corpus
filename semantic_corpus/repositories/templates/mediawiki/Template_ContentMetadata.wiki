@@ -1,0 +1,94 @@
+<noinclude>
+{{Documentation}}
+'''ContentMetadata''' — bibliographic / provenance block (repository-independent core + optional profile extras).
+
+'''Core:''' title, authors, year, date, doi, language, license, landing_url, abstract_short, container_title, publisher, keywords.
+
+'''Europe PMC extras:''' pmid, pmcid, is_oa.
+
+'''IPCC AR6 extras:''' wg, chapter, report, figure_spm_id.
+
+'''Thesis extras:''' degree, institution, department, advisor, thesis_id, ir_handle.
+
+Unknown future fields: put in <code>extras</code> (JSON string) or add named params (forward-compatible exporters should pass through unknown keys).
+</noinclude><includeonly>
+{| class="wikitable content-metadata"
+! Title
+| {{{title|}}}
+|-
+! Authors
+| {{{authors|}}}
+|-
+! Year
+| {{{year|}}}
+|-
+! Date
+| {{{date|}}}
+|-
+! DOI
+| {{{doi|}}}
+|-
+! Language
+| {{{language|}}}
+|-
+! License
+| {{{license|}}}
+|-
+! Landing URL
+| {{{landing_url|}}}
+|-
+! Abstract (short)
+| {{{abstract_short|}}}
+|-
+! Container
+| {{{container_title|}}}
+|-
+! Publisher
+| {{{publisher|}}}
+|-
+! Keywords
+| {{{keywords|}}}
+|-
+! PMID
+| {{{pmid|}}}
+|-
+! PMCID
+| {{{pmcid|}}}
+|-
+! OA
+| {{{is_oa|}}}
+|-
+! IPCC WG
+| {{{wg|}}}
+|-
+! IPCC chapter
+| {{{chapter|}}}
+|-
+! Report
+| {{{report|}}}
+|-
+! SPM / figure id
+| {{{figure_spm_id|}}}
+|-
+! Degree
+| {{{degree|}}}
+|-
+! Institution
+| {{{institution|}}}
+|-
+! Department
+| {{{department|}}}
+|-
+! Advisor
+| {{{advisor|}}}
+|-
+! Thesis id
+| {{{thesis_id|}}}
+|-
+! IR handle
+| {{{ir_handle|}}}
+|-
+! Extras
+| {{{extras|}}}
+|}
+</includeonly>

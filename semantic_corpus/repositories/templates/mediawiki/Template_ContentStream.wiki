@@ -1,0 +1,32 @@
+<noinclude>
+{{Documentation}}
+'''ContentStream''' — wrapper for one harvest/emit run of the <code>repositories</code> content stream.
+
+Extensible: unknown parameters are listed via <code>{{{extras|}}}</code> if provided.
+</noinclude><includeonly>
+{| class="wikitable content-stream"
+! Run id
+| {{{run_id|}}}
+|-
+! Schema
+| {{{schema_version|1}}}
+|-
+! Source profile
+| {{{source_profile|}}}
+|-
+! Query
+| {{{query|}}}
+|-
+! Limit
+| {{{limit|}}}
+|-
+! Emitted pages
+| {{{emitted|}}}
+|-
+! Status summary
+| {{{status_summary|}}}
+|-
+! Extras
+| {{{extras|}}}
+|}
+</includeonly>
