@@ -1,12 +1,19 @@
 # Strategy — `repositories` submodule
 
 **Status:** strategy outline only (**no implementation in this note**)  
-**Date:** 2026-11-19  
+**Date:** 2026-11-19 *(original outline)* · **Last revised:** 2026-12-07  
 **Module:** [`repositories`](overview.md) (`semantic_corpus.repositories`)  
 **Owner focus:** Larisa Beni (+ Renu Kumari, Peter Murray-Rust as series co-authors)  
 **Prompt:** [discussions/prompt_2026-11-19_repositories_strategy.md](../../../discussions/prompt_2026-11-19_repositories_strategy.md)  
 
 **Related:** [south_asia.md](south_asia.md) · [../corpus/design.md](../corpus/design.md) · [../corpus/siblings.md](../corpus/siblings.md) · [../../joss_series_strategy.md](../../joss_series_strategy.md)
+
+### Revision history
+
+| Date | Change |
+|------|--------|
+| **2026-11-19** | Initial strategy outline (declarative profiles, pygetpapers-informed harvest → `corpus`, HTTP states, timing, phased delivery). Same-day addendum: name **EPMC · CONICET · Shodhganga** as the three target examples. |
+| **2026-12-07** | **Significant update to §§1–2:** product purpose expanded to declarative templates → **download / parse / semantify** → **repository-independent content stream**; `corpus` framed as stream consumer. **pygetpapers** stance shifted from “reuse / optional upstream” to planned **succession/replacement**, with **pyeuropepmc (or equivalent) as an EPMC backend option**. Rest of outline (§§3–12) largely unchanged from 19 Nov (may need a later pass for hand-off wording vs stream). |
 
 ---
 
@@ -14,14 +21,16 @@
 
 ### What `repositories` is for
 
-Search and harvest **open scholarly repositories** (articles, theses, grey literature) with a **user-declared text query** (preferably **Boolean**) plus **date (and similar) constraints**, then hand results into the shared **`corpus` contracts** (stable IDs, documents, BagIt/review path).
+1. **Declarative templates** — profiles + pilots to search/download from open scholarly repositories (articles, theses, grey literature) with Boolean (preferred) query + date/`limit` constraints.  
+2. **Parse + semantify** — turn heterogeneous remote responses into a shared content model (stable IDs, text blocks / sectionable units).  
+3. **Emit a content stream** — **repository-independent schema** for other applications (`corpus`, `phrases_kg`, …), defined as **MediaWiki templates** (metadata, text, figures, supplemental-data and code slots) — see [content_stream_template.md](content_stream_template.md). Downstream modules **consume** the stream; they do not re-implement SciELO vs EPMC wire formats.
 
 ### What it is not
 
 | Not this | Belongs instead |
 |----------|-----------------|
-| BagIt filestore, cleaners, semantic HTML, review CRUD UI | **`corpus`** |
-| Phrase/KG, encyclopedia content, chatbot UX | Sibling modules |
+| Long-term BagIt archive, review CRUD UI, corpus membership policy | **`corpus`** (stream consumer) |
+| Phrase/KG science, encyclopedia, chatbot UX | Sibling modules |
 | Production IR operations | Out of scope |
 | Hard-coded one-repo Python per new source forever | Anti-goal — see §3 |
 
@@ -29,22 +38,19 @@ Users should be able to **add a new repository by editing declarative files**, n
 
 ---
 
-## 2. Relationship to `pygetpapers`
+## 2. Relationship to `pygetpapers` (succession)
 
-Much of the needed behaviour already exists in **[pygetpapers](https://github.com/petermr/pygetpapers)** (JOSS-published): multi-repo search, query flags, limits, download orchestration, config-ish workflows.
+**[pygetpapers](https://github.com/petermr/pygetpapers)** (JOSS-published) already covers multi-repo search, query flags, limits, and download orchestration. **`repositories` is planned to replace pygetpapers** as the harvest front-end for this stack.
 
 **Strategic stance:**
 
-1. **Reuse concepts and proven flows** from pygetpapers (query → hit list → download → on-disk layout), including CLI familiarity already partially bridged via `semantic_corpus --pygetpapers`.  
-2. **Do not fork pygetpapers into a second product.** Treat it as:
-   - a **reference implementation** of repository search/download patterns, and/or  
-   - an **optional upstream** whose output directories `corpus` already knows how to ingest, and/or  
-   - a **source of declarative ideas** (per-repo parameters, boolean queries, limits).  
-3. **Evolve `repositories` toward a declarative registry** that can drive the same *kinds* of operations pygetpapers does today in code, while feeding **`corpus` ingest hooks** as the preservation path.  
-4. Where pygetpapers already supports a repository well (e.g. Europe PMC), prefer **thin adaptation + declaration** over rewriting search logic.  
-5. Global South / thesis sources (SciELO, Redalyc, Shodhganga, …) may need **new declarative profiles** even when pygetpapers coverage is thin—still without inventing a parallel corpus layout.
+1. **Succeed, don’t fork as a second product.** Migrate the pygetpapers *user intent* (query → hits → download) into declarative templates + a single content-stream emitter.  
+2. **Reuse proven Europe PMC behaviour** by including a dedicated EPMC path—**likely via pyeuropepmc (or equivalent client) as one backend option**—so EPMC users are not forced through a separate pygetpapers install.  
+3. Keep pygetpapers briefly as a **compatibility / migration reference** (`semantic_corpus --pygetpapers` and directory ingest) until the declarative stream path covers the same demos.  
+4. Global South / thesis sources (SciELO, Redalyc, Shodhganga, …) get **new declarative profiles** even where pygetpapers was thin—still emitting the **same** stream schema.  
+5. JOSS paper for `repositories`: illustrative `limit`-bounded pilots showing template → parse/semantify → stream, with EPMC + ≥1 GS/IR example.
 
-**Success metric:** a researcher who knows pygetpapers queries can express the same intent in YAML (or equivalent) and land results in a `corpus` bag with skip-satisfied resume.
+**Success metric:** a researcher who knows pygetpapers can express the same intent in YAML and receive a **repository-independent content stream** (optionally landed in a `corpus` bag) without running pygetpapers.
 
 ---
 

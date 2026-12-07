@@ -2,7 +2,7 @@
 
 **Logical module:** `repositories`  
 **Package:** `semantic_corpus.repositories`  
-**JOSS focus:** separate paper theme; code stays **in this repo**  
+**JOSS focus:** separate paper; code stays **in this repo**  
 **Owner focus:** Larisa Beni  
 **Co-authors (all papers):** Renu Kumari, Peter Murray-Rust  
 **Spec:** [`MODULE_SPEC.md`](../../../semantic_corpus/MODULE_SPEC.md) · **Metadata:** `semantic_corpus/repositories/module.yaml`
@@ -11,20 +11,25 @@
 
 ## Purpose
 
-Harvest scholarly literature from **open repositories**—including **Global South and non-EN-centric** sources—into the **same corpus contracts** as the `corpus` module (IDs, documents, review rows, BagIt/flat layout)—without forking a second corpus product.
+Provide a **declarative template system** to **download, parse, and semantify** scholarly content from **remote open repositories**, then **emit a content stream** under a **repository-independent schema** that other applications (`corpus`, `phrases_kg`, encyclopedia, chatbot, …) can consume without knowing the source wire format.
+
+This module is intended to **replace [pygetpapers](https://github.com/petermr/pygetpapers)** as the harvest front-end for personal corpora, while keeping proven Europe PMC behaviour available—likely by **including [pyeuropepmc](https://github.com/) / Europe PMC client code as one backend option** rather than requiring users to run pygetpapers separately.
 
 ---
 
 ## In scope
 
-- Repository adapters under `semantic_corpus/repositories/`:  
-  - **Europe PMC**, **OpenAlex** (shared with the corpus primary path)  
-  - **SciELO**, **Redalyc**, **CONICET**  
-  - Latin American university / IR scrapers (e.g. UBA, USP, UNAL, UNAM, UChile, Kerwa, …)  
-  - Shared scraping helpers (`_scraper.py`) and paper-ID helpers (`_ids.py`) where used  
-- Non-English metadata and full-text quirks (encoding, landing pages, PDF-only)  
-- Tests for adapters (real fixtures or `SC_LIVE_API=1`; **no mocks**)  
-- Tutorials that show repository sources feeding the **same** review/BagIt path  
+| Capability | Intent |
+|------------|--------|
+| **Declarative templates** | Repository profiles + query/pilot YAML (Boolean query, dates, limits, formats) so new sources are mostly config, not new Python |
+| **Download** | Search + fetch metadata and full text (PDF/XML/HTML) from remote OA sources |
+| **Parse** | Source-specific response → normalised hit / document records |
+| **Semantify** | Map into the shared content model (stable IDs, sectionable text / blocks) enough to emit the stream |
+| **Content stream** | Repository-independent schema carried as **MediaWiki templates** (JSON/`indexed_text` twin) — [content_stream_template.md](content_stream_template.md) |
+| **Illustrative sources** | Europe PMC (reference API path); Global South / non-EN (SciELO, Redalyc, CONICET, LA IRs; South Asia where access-ethical) |
+| **JOSS demos** | Small, reproducible pilots (`limit`-bounded) showing template → stream → consumer |
+
+Existing adapters under `semantic_corpus/repositories/` (EPMC, OpenAlex, SciELO, Redalyc, CONICET, LA IRs, …) are the starting implementation surface; the **product claim** is the declarative + stream architecture, not “N scrapers forever.”
 
 ---
 
@@ -32,32 +37,37 @@ Harvest scholarly literature from **open repositories**—including **Global Sou
 
 | Belongs elsewhere | Module |
 |-------------------|--------|
-| BagIt packing, EPMC-first CLI story | [corpus](../corpus/overview.md) |
-| Phrase/KG science on top of bags | [phrases_kg](../phrases_kg/overview.md) |
-| Topic PDF reading piles | Not software — do not commit (`agrochemicals/` removed) |
+| Long-term BagIt packing, review UI, corpus membership | [corpus](../corpus/overview.md) (consumes the stream) |
+| Phrase inventories / bipartite KG science | [phrases_kg](../phrases_kg/overview.md) |
+| Chatbot / encyclopedia product UX | Sibling modules |
+| Production IR operations / bulk scraping against `robots.txt` | Out of product scope |
 
 ---
 
 ## Boundaries
 
-- Adapters implement the **shared repository interface**; they must not invent a parallel corpus layout.  
-- Prefer declarative config (YAML query pilots) for demos.  
-- Per-repo **query schemas** + simple-query unification: [query_schemas.md](query_schemas.md).
-  
-- Optional install extra `[repositories]` if heavy deps appear; default JOSS ingest install need not pull scraper stacks.  
+- **Emit, don’t own the archive** — `repositories` produces a **content stream**; `corpus` (and others) decide storage, review, and BagIt.  
+- **One schema out** — consumers read [content_stream_template.md](content_stream_template.md); they must not branch on SciELO vs EPMC wire formats.  
+- **Declarative-first** — prefer profiles + pilots; Python only for new *capability classes* (see [strategy.md](strategy.md)).  
+- Per-repo **query schemas** + simple-query unification: [query_schemas.md](query_schemas.md).  
+- Optional install extra `[repositories]` if heavy deps appear.
 
 ---
 
 ## Docs
 
-- **Strategy** (declarative search, pygetpapers, HTTP states, timing): [strategy.md](strategy.md)  
+- **Content stream (MediaWiki templates):** [content_stream_template.md](content_stream_template.md) · sources in [`templates/mediawiki/`](../../../semantic_corpus/repositories/templates/mediawiki/)  
+- **Strategy** (declarative engine, pygetpapers succession, HTTP states, timing): [strategy.md](strategy.md)  
 - **Three target examples** (EPMC, CONICET, Shodhganga): [target_examples.md](target_examples.md)  
 - **Declarative controls** for those three: [declarative_controls.md](declarative_controls.md)  
 - **Team demo** (EPMC limit-2 CLI): [epmc_declarative_demo.md](epmc_declarative_demo.md)  
-- **Module docs** (source lists): [`semantic_corpus/repositories/docs/`](../../../semantic_corpus/repositories/docs/) — [latin_america.md](../../../semantic_corpus/repositories/docs/latin_america.md), [south_asia.md](../../../semantic_corpus/repositories/docs/south_asia.md)
+- **Module docs** (source lists): [`semantic_corpus/repositories/docs/`](../../../semantic_corpus/repositories/docs/) — [latin_america.md](../../../semantic_corpus/repositories/docs/latin_america.md), [south_asia.md](../../../semantic_corpus/repositories/docs/south_asia.md)  
+- **Transport / schema** (cross-module): [transport_format.md](../../transport_format.md)
 
 ---
 
-## JOSS claim (draft one-liner)
+## JOSS claim (draft)
 
-Open adapters bring SciELO, Redalyc, CONICET and related Global South sources into the same personal-corpus / BagIt workflow used for Europe PMC.
+**One-liner:** A declarative, open toolkit that downloads, parses, and semantifies literature from heterogeneous open repositories and emits a repository-independent content stream for personal corpora and downstream analysis—intended to succeed pygetpapers, with Europe PMC available as a first-class backend option.
+
+**Illustrative examples (paper):** at least one API-friendly source (Europe PMC) and one or two Global South / IR-style sources under scoped `limit` pilots, showing the same stream schema for all.

@@ -24,7 +24,7 @@ One GitHub project for now; separation by **module package + docs + ownership**,
 | # | Module | JOSS role | What it owns | Standalone? |
 |---|--------|-----------|--------------|-------------|
 | 1 | **`corpus`** | **Core / first paper** | BagIt layout; ingest from literature search **and** static resources; **doit** incremental pipeline; semantification; semantic chunks (paragraphs, figures, tables); typed objects with clear IDs; textual search; declarative YAML/JSON; externalized HTML/JS where practical | Yes — enough to build and update a personal corpus |
-| 2 | **`repositories`** | Sibling | Literature-repository adapters (EPMC, OpenAlex, CONICET, SciELO, Redalyc, …); emphasis on **Global South** / non-EN sources; declarative download templates outside core code | Yes — adapters + harvest; may write into corpus contracts |
+| 2 | **`repositories`** | Sibling | Declarative templates to **download / parse / semantify** remote OA repos; **repository-independent content stream**; succeed **pygetpapers** (EPMC via pyeuropepmc option); GS/non-EN examples | Yes — stream for corpus and other apps; illustrative JOSS pilots |
 | 3 | **`phrases_kg`** | Sibling | Phrase extraction and knowledge-graph / bipartite structure | Yes — or consume corpus BagIt/index |
 | 4 | **encyclopedia** | Sibling / bridge | Encyclopedic enrichment (name may change) | Yes — or attach after a corpus exists |
 | 5 | **chatbot** | Sibling / bridge | Chat / export / RAG-facing product (UI may live elsewhere; this repo keeps export contracts) | Yes — or consume corpus export |

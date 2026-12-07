@@ -153,7 +153,7 @@ What is **not** common: BagIt layout, EPMC query strings, NetworkX pickle, chatb
 ## 5. Suggested contract layers
 
 1. **Logical types** (owned by `corpus` registry): `hit_record`, `metadata_record`, `indexed_text`, `term_set`, `knowledge_graph`, `encyclopedia_entry`.  
-2. **Serializations:** JSON Schema (done for `indexed_text`); add schemas for `term_set` / entry next; MediaWiki templates that round-trip those fields.  
+2. **Serializations:** JSON Schema (done for `indexed_text`); add schemas for `term_set` / entry next; MediaWiki templates that round-trip those fields — **`repositories` content stream:** [content_stream_template.md](modules/repositories/content_stream_template.md) (`ContentDocument` / metadata / text / figures / supplement / code).  
 3. **No required topology:** any module may read a serialization from disk/wiki without calling `corpus` APIs.  
 4. **Compile edges:** repos → hits; anything → `indexed_text` (sectioner); phrases_kg → terms/KG; encyclopedia → pages; chatbot → reads `indexed_text` only.
 

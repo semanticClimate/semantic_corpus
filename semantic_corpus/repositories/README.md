@@ -6,7 +6,9 @@
 
 ## Role
 
-Repository adapters that harvest papers into the shared corpus contracts, including Europe PMC plus Global South and non-EN-centric sources (SciELO, Redalyc, CONICET, and related IRs).
+Declarative **download → parse → semantify** of remote open repositories, emitting a **repository-independent content stream** for `corpus`, `phrases_kg`, and other apps.
+
+Intended to **replace pygetpapers** (JOSS succession), with Europe PMC available as a first-class backend option (e.g. via pyeuropepmc). Illustrative JOSS demos: EPMC + Global South / IR pilots under scoped `limit`.
 
 ## Docs
 
@@ -24,4 +26,4 @@ from semantic_corpus.repositories import MODULE_NAME, load_meta
 from semantic_corpus.repositories.europe_pmc import EuropePMC  # example adapter
 ```
 
-This package is both the normalised module face and the implementation home for repository adapters.
+This package is both the normalised module face and the implementation home for repository adapters / templates.
