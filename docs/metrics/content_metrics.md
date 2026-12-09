@@ -23,13 +23,19 @@ They sit naturally inside **informetrics / scientometrics** when the aim is to *
 
 ### What counts as a content-metric (examples)
 
-- Size and growth of a **phrase / term inventory** over a local corpus  
-- **Phrase coverage** — fraction of docs containing a term; shared vs source-specific phrases  
-- **Document–term** (or caption–term) **bipartite** connectivity / centrality  
-- **Topical concentration** — entropy or cluster sizes from phrase co-occurrence or topic models  
-- **Structural content** — density of `text_block` kinds (paragraph vs figcaption); section presence  
-- **Language / multilingual mix** within the harvested set  
-- **Harvest–content feasibility** — docs successfully turned into `indexed_text` under a fixed query/`limit` (process metric tied to content readiness)
+**Hypothesis-free / descriptive (preferred for the *Metrics* demo paper — see [gs_content_proposal.md](gs_content_proposal.md)):**
+
+- **Relative occurrence** of a fixed scientific term list (counts; rate per 1k tokens)  
+- **Foreign-language word share** — non-dominant-language tokens/types in a same-subject slice  
+- **Phrase overlap** — shared vs unique extracted phrases between two small corpora (e.g. Jaccard)  
+- Size of a **phrase / term inventory**; top-*k* coverage (% docs containing a phrase)  
+- Optional: **caption vs body** term density (`figcaption` vs `paragraph` blocks)
+
+**Richer (optional later; easier to over-interpret):**
+
+- **Document–term** bipartite connectivity / centrality  
+- **Topical concentration** — entropy or cluster sizes from co-occurrence or topic models  
+- **Harvest–content feasibility** under fixed `query`/`limit` (process metric only)
 
 ### What we explicitly exclude from “content-metrics” here
 
@@ -53,9 +59,9 @@ phrases_kg  →  term_set + knowledge_graph  →  content-metrics tables/figures
 
 | Module | Role for content-metrics |
 |--------|--------------------------|
-| **`repositories`** | Selects **which** OA content enters the local corpus (GS IR / regional platforms; scoped pilots) |
+| **`repositories`** | Selects **which** OA content enters the local corpus (scoped pilots; e.g. Europe PMC) |
 | **`corpus`** (+ `legacy`) | Turns files into measurable units: **`indexed_text`** / `text_block`s (not opaque PDFs) |
-| **`phrases_kg`** | Computes **term/phrase** layers and **bipartite** structures — primary metric engine |
+| **`phrases_kg`** | Computes **term/phrase** layers and simple rates/overlap (optional bipartite); may **wrap** YAKE/RAKE/KeyBERT/pke/FlashText as backends — not reimplement them as rivals |
 | **Transport** | JSON / optional MediaWiki carriage of the same logical types ([transport_format.md](../transport_format.md)) |
 | **chatbot / encyclopedia** | *Consumers* of content artefacts; not required for a Metrics paper |
 
@@ -63,13 +69,13 @@ phrases_kg  →  term_set + knowledge_graph  →  content-metrics tables/figures
 
 | Strategy theme | Content-metrics fit |
 |----------------|---------------------|
-| **Global South OA** | Measure themes *inside* India/LatAm repository content, not only presence in Web of Science |
-| **Local corpora** | Metrics are defined on a **bounded, reviewable** collection — not a world index |
+| **Hypothesis-free indicators** | Term rates, language-token mix, phrase overlap — tables that demo the software |
+| **Local corpora** | Metrics on a **bounded, reviewable** collection — not a world index |
 | **Scoping & deployability** | Small `limit` pilots; open software; offline-capable; no cloud LLM required for core indicators |
-| **JOSS module series** | Software papers own tools; *Metrics* paper owns **indicator design + empirical GS cases** on those tools |
-| **Interest-group as librarian** | Groups curate a pack, then read content-metrics they can explain (phrases/graphs), not black-box rankings |
+| **JOSS module series** | Software papers own tools; *Metrics* paper owns **simple indicator demos** on those tools |
+| **Interest-group as librarian** | Groups curate a pack, then read counts/ratios they can explain — not black-box rankings |
 
-**Differentiation:** Many bibliometric studies stop at **titles/keywords from WoS/Scopus**. Our strategy emphasises **repository-native OA full text (or captions)** → sectioned blocks → **phrase-level** metrics with an open pipeline.
+**Differentiation:** Prefer **descriptive content tables** over citation rankings or geopolitical case studies. Pipeline: OA harvest → sectioned blocks → **phrase/term rates**.
 
 ---
 
@@ -97,13 +103,12 @@ Journal aims: [Aims & Scope](https://www.mdpi.com/journal/metrics/about) · ISSN
 | Arsalan et al. — ML/AI for research-impact science mapping | [10.3390/metrics2020005](https://doi.org/10.3390/metrics2020005) | BERTopic on textual topical structure (+ citation/bibliometric layers) |
 | Other SciMAT / keyword co-occurrence papers in *Metrics* | [journal TOC](https://www.mdpi.com/journal/metrics) | Author keywords as content proxies — contrast with phrase-from-full-text |
 
-### External OA highlights (team pick — see proposal)
+### External OA highlights (methods — see proposal)
 
 | Article | Link | Why |
 |---------|------|-----|
-| Ekren et al. — Resilience content mapping | [10.3390/su162310333](https://doi.org/10.3390/su162310333) · [MDPI](https://www.mdpi.com/2071-1050/16/23/10333) | Large-corpus **content/concept networks** |
-| Banerjee & Pan — Colonial legacies / GS higher education | [10.1109/ACCESS.2024.3447894](https://doi.org/10.1109/ACCESS.2024.3447894) | **GS** framing + BERTopic / co-word themes |
-| Database — keyphrase extraction + ontology validation | [10.1093/database/baae093](https://doi.org/10.1093/database/baae093) · [OUP](https://academic.oup.com/database/article/doi/10.1093/database/baae093/7780645) | **RAKE/YAKE-class** extractors + ontology/CV grounding |
+| Ekren et al. — Resilience content mapping | [10.3390/su162310333](https://doi.org/10.3390/su162310333) | Large-corpus **content/concept networks** (cite lightly) |
+| Database — keyphrase extraction + ontology validation | [10.1093/database/baae093](https://doi.org/10.1093/database/baae093) | **RAKE/YAKE-class** extractors + ontology/CV grounding |
 
 Full list and editor text: [gs_content_proposal.md](gs_content_proposal.md).
 
@@ -111,14 +116,14 @@ Full list and editor text: [gs_content_proposal.md](gs_content_proposal.md).
 
 | Article | DOI | Note |
 |---------|-----|------|
-| Fatimi et al. — Patent analysis, Moroccan universities | [10.3390/metrics3040029](https://doi.org/10.3390/metrics3040029) | **Patentometrics** / GS descriptive case — **not** OA full-text content metrics |
+| Fatimi et al. — Patent analysis, Moroccan universities | [10.3390/metrics3040029](https://doi.org/10.3390/metrics3040029) | **Patentometrics** — not content metrics |
 
 ### Gap relative to *Metrics* so far
 
-Much *Metrics* content work uses **PubMed/Scopus titles–abstracts–keywords** or specialised corpora (e.g. HOTGAME). Rare: **GS institutional/regional OA harvest → local corpora → phrase/bipartite content-metrics**. See [gs_content_proposal.md](gs_content_proposal.md).
+Much *Metrics* content work uses topic models or specialised corpora. Rarer: **small, hypothesis-free frequency/overlap demos** wired to an open harvest → `indexed_text` → phrase pipeline. See [gs_content_proposal.md](gs_content_proposal.md).
 
 ---
 
 ## 4. One sentence
 
-**Content-metrics measure what OA documents say (phrases, structure, topics, language) over a local corpus; our `repositories` + `corpus` + `phrases_kg` stack is built to compute them for Global South sources, in a journal that already publishes topic/semantic/corpus studies but rarely GS-repository full-text phrase pipelines.**
+**Content-metrics measure what documents say (term rates, language mix, phrase overlap) over a local corpus; our `repositories` + `corpus` + `phrases_kg` stack is built to compute simple, hypothesis-free indicators as reproducible software demos.**
