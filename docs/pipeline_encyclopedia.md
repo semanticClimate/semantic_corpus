@@ -253,3 +253,46 @@ python examples/pipeline/run_encyclopedia.py \
 ```
 
 **Tests:** `tests/test_encyclopedia.py` (selection fixtures; live MediaWiki resolve/CLI).
+
+
+## 12. MediaWiki export (`mediawiki` step)
+
+Offline step after `encyclopedia`: turns `encyclopedia/entries.json` into pages
+a MediaWiki wiki can import. No Wikipedia calls.
+
+```bash
+# full pipeline
+pipeline --workdir corpora/X --query "plaguicidas salud" --repository scielo \
+    --limit 30 --encyclopedia-lang es --target mediawiki
+# or with the dedicated encyclopedia CLI
+pipeline encyclopedia --workdir corpora/X --encyclopedia-lang es --mediawiki
+```
+
+Outputs under `encyclopedia/mediawiki/`:
+
+- `import.xml`: MediaWiki export format 0.11 (validates against
+  `export-0.11.xsd`). Import with `Special:Import` or
+  `php maintenance/importDump.php import.xml`.
+- `pages/<Title>.wiki`: the same wikitext, one file per page.
+
+Pages:
+
+- One page per Wikipedia article. Phrases resolving to the same article are
+  merged. Each page has the Wikipedia link (or the candidates when ambiguous),
+  the Wikidata item, the corpus forms with paper counts, and the corpus papers
+  that use the term (from `phrases_terms.csv` + `data/packets/{id}.json`).
+- `#REDIRECT` from each corpus form (e.g. `Plaguicidas` → `Plaguicida`).
+- Categories (canonical `Category:` namespace): one per corpus and one per
+  status (resolved / ambiguous / without article). Labels follow the
+  encyclopedia language (en, es, pt).
+
+## 13. Paper language (`--paper-lang`)
+
+Terms are looked up in the Wikipedia of `--encyclopedia-lang`, so the papers
+should be in that language. `--paper-lang` (default `auto` = same as
+`--encyclopedia-lang`) keeps only papers whose full text is in the given
+languages (`es`, `es,pt`; `any` disables the filter). Applied by repositories
+whose `search_papers` declares a `language` parameter (SciELO). SciELO usually
+has the full text in one language only; other language links are translated
+abstracts. The search also returns one result per article (pid), not one per
+language version or mirror.

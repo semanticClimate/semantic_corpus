@@ -355,16 +355,60 @@ def find_publisher_html(bag_root: Path, paper_id: str) -> Optional[Path]:
     return None
 
 
+# Article containers on publisher pages, in reading order. SciELO classic
+# (sci_arttext): #article-front (title, abstract) + #article-body; SciELO OPAC
+# (scielo.br/j/...): #articleText; generic: <article>, itemprop=articleBody.
+_PUBLISHER_ARTICLE_SELECTORS = (
+    "#article-front",
+    "#article-body",
+    "#articleText",
+    "[itemprop=articleBody]",
+    "article",
+)
+# Site chrome and back matter: menus repeat on every page of a site and
+# reference lists bring journal/publisher names, both of which then rank as
+# corpus-wide terms.
+_PUBLISHER_CHROME_SELECTORS = (
+    "script",
+    "style",
+    "nav",
+    "header",
+    "footer",
+    "form",
+    "noscript",
+    "#toolBox",
+    "#article-back",
+    ".ref-list",
+    ".references",
+    "#references",
+    "section.ref",
+)
+
+
 def _plain_text_from_publisher_html(html_path: Path, *, max_chars: int) -> str:
     """Article text from a publisher landing page, without site chrome."""
+    from bs4 import BeautifulSoup
+
     raw = Path(html_path).read_text(encoding="utf-8", errors="replace")
-    raw = re.sub(
-        r"(?is)<(script|style|nav|header|footer|form|noscript)\b[^>]*>.*?</\1>",
-        " ",
-        raw,
-    )
-    text = re.sub(r"(?s)<[^>]+>", " ", raw)
-    text = html_lib.unescape(text)
+    soup = BeautifulSoup(raw, "html.parser")
+    for selector in _PUBLISHER_CHROME_SELECTORS:
+        for node in soup.select(selector):
+            node.decompose()
+
+    parts: List[str] = []
+    for selector in _PUBLISHER_ARTICLE_SELECTORS:
+        nodes = soup.select(selector)
+        if not nodes:
+            continue
+        parts.extend(node.get_text(" ") for node in nodes)
+        if selector in ("#article-front",):
+            continue  # front matter alone: keep looking for the body
+        break
+    if not parts:
+        root = soup.body or soup
+        parts = [root.get_text(" ")]
+
+    text = html_lib.unescape(" ".join(parts))
     text = re.sub(r"\s+", " ", text).strip()
     return text[:max_chars]
 

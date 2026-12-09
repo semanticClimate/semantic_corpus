@@ -161,6 +161,10 @@ def task_encyclopedia():
     return _task("encyclopedia")
 
 
+def task_mediawiki():
+    return _task("mediawiki")
+
+
 assert set(STEP_NAMES) == {
     "search",
     "collect",
@@ -170,6 +174,7 @@ assert set(STEP_NAMES) == {
     "clusters",
     "clean",
     "encyclopedia",
+    "mediawiki",
 }
 
 _ = get_workdir

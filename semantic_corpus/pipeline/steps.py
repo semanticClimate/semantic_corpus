@@ -30,6 +30,7 @@ STEP_NAMES: List[str] = [
     "clusters",
     "clean",
     "encyclopedia",
+    "mediawiki",
 ]
 
 STEP_DOCS: Dict[str, str] = {
@@ -58,6 +59,10 @@ STEP_DOCS: Dict[str, str] = {
         "Annotate retained terms with Wikipedia/Wikidata → encyclopedia/ "
         "(optional --kg: annotated display graph)"
     ),
+    "mediawiki": (
+        "Export encyclopedia entries as MediaWiki pages → "
+        "encyclopedia/mediawiki/import.xml (+ pages/*.wiki); offline"
+    ),
 }
 
 # Steps that create the corpus artifact as part of their work.
@@ -72,6 +77,7 @@ _BASE_DEPS: Dict[str, List[str]] = {
     "clusters": ["phrases"],
     "clean": ["clusters"],
     "encyclopedia": ["clean"],
+    "mediawiki": ["encyclopedia"],
 }
 
 _DOIT_BASENAME: Dict[str, str] = {
@@ -166,7 +172,11 @@ def graph_text(from_mode: str = "collect") -> str:
     lines.append("")
     lines.append("# flat workdir: {id}.json|.xml|.pdf|.pdf.xml (no downloads/ nesting)")
     lines.append("# collect options: --query (EPMC/remotes) | --source (static docs)")
-    lines.append("# two KGs (flags, not steps): clusters --kg (plain); encyclopedia --kg (annotated)")
-    lines.append("# clean curates after clusters; encyclopedia annotates retained terms")
+    lines.append(
+        "# two KGs (flags, not steps): clusters --kg (plain); encyclopedia --kg (annotated)"
+    )
+    lines.append(
+        "# clean curates after clusters; encyclopedia annotates retained terms"
+    )
     lines.append("# pdfs is parallel to the terms/map chain")
     return "\n".join(lines)

@@ -95,6 +95,8 @@ def run_placeholder(step: str) -> Dict[str, Any]:
         )
     elif step == "clean":
         extra = " (after clusters; before encyclopedia)"
+    elif step == "mediawiki":
+        extra = " (entries.json → encyclopedia/mediawiki/import.xml)"
 
     print(f"[pipeline] {step}: placeholder → {path}{extra}")
 

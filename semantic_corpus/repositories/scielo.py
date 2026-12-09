@@ -40,10 +40,56 @@ class SciELORepository(RepositoryInterface):
                 links.append(href)
         return links
 
-    def _extract_metadata(self, html: str, article_url: str) -> Dict[str, Any]:
+    @staticmethod
+    def canonical_article_url(link: str) -> str:
+        """Article URL without interface/translation params (the original text).
+
+        The search portal lists one link per language (``&lang=``, ``&tlng=``)
+        and sometimes per mirror; the pid identifies the article.
+        """
+        pid = pid_from_scielo_url(link)
+        if not pid:
+            return link
+        parsed = urlparse(link)
+        host = parsed.netloc or "www.scielo.org"
+        # Keep the portal's scheme: several national mirrors fail over https.
+        scheme = parsed.scheme or "http"
+        return f"{scheme}://{host}/scielo.php?script=sci_arttext&pid={pid}"
+
+    def _get_article(self, url: str) -> Optional[Any]:
+        """GET an article page, retrying with the other scheme on failure."""
+        response = self.http.get(url)
+        if response:
+            return response
+        if url.startswith("https://"):
+            return self.http.get("http://" + url[len("https://") :])
+        if url.startswith("http://"):
+            return self.http.get("https://" + url[len("http://") :])
+        return None
+
+    @staticmethod
+    def _language_list(language: Any) -> List[str]:
+        if not language:
+            return []
+        if isinstance(language, str):
+            language = language.split(",")
+        langs = [str(x).strip().lower() for x in language if str(x).strip()]
+        if any(x in ("any", "all", "*") for x in langs):
+            return []
+        return langs
+
+    def _extract_metadata(
+        self, html: str, article_url: str, pid: Optional[str] = None
+    ) -> Dict[str, Any]:
         soup = BeautifulSoup(html, "html.parser")
-        pid = pid_from_scielo_url(article_url)
+        pid = pid or pid_from_scielo_url(article_url)
         paper_id = sanitize_paper_id(pid or article_url)
+
+        language = ""
+        lang_meta = soup.select_one("meta[name='citation_language']")
+        if lang_meta and lang_meta.get("content"):
+            # "pt-BR" → "pt": compared against ISO 639-1 codes.
+            language = lang_meta.get("content", "").strip().lower().split("-")[0]
 
         title = ""
         for selector in ("h1.title", ".title", "h1", "meta[name='citation_title']"):
@@ -58,15 +104,19 @@ class SciELORepository(RepositoryInterface):
             if title:
                 break
 
+        # Prefer citation_author metas: the visible author blocks carry ORCID
+        # links and footnote markers glued to the name.
         authors: List[str] = []
-        for selector in (".authors", ".author", "meta[name='citation_author']"):
-            for element in soup.select(selector):
-                if element.name == "meta":
-                    name = element.get("content", "")
-                else:
+        for element in soup.select("meta[name='citation_author']"):
+            name = element.get("content", "").strip()
+            if name and name not in authors:
+                authors.append(name)
+        if not authors:
+            for selector in (".authors", ".author"):
+                for element in soup.select(selector):
                     name = element.get_text(strip=True)
-                if name and name not in authors:
-                    authors.append(name)
+                    if name and name not in authors:
+                        authors.append(name)
 
         abstract = ""
         for selector in (".abstract", ".resumo", "meta[name='citation_abstract']"):
@@ -116,8 +166,11 @@ class SciELORepository(RepositoryInterface):
             "journal": journal,
             "doi": doi,
             "pdf_urls": pdf_urls,
+            "language": language,
             "source_repository": "scielo",
         }
+
+    PAGE_SIZE = 20
 
     def search_papers(
         self,
@@ -125,31 +178,65 @@ class SciELORepository(RepositoryInterface):
         limit: int = 100,
         start_date: Optional[str] = None,
         end_date: Optional[str] = None,
+        language: Any = None,
         **kwargs: Any,
     ) -> List[Dict[str, Any]]:
-        """Search SciELO and fetch metadata for matched articles."""
+        """Search SciELO; return up to ``limit`` distinct articles.
+
+        The portal lists every article once per language version and mirror,
+        so links are grouped by pid and paged until ``limit`` articles are
+        found. ``language`` ("es", "es,pt", …) keeps only articles whose full
+        text is in one of those languages: SciELO usually has the full text
+        in one language only (other "versions" are translated abstracts).
+        """
         del start_date, end_date  # SciELO search portal has no stable date filter API.
+        langs = self._language_list(language)
 
-        params = {
-            "q": query,
-            "count": min(limit, 20),
-            "from": 0,
-            "output": "site",
-            "format": "summary",
-        }
-        response = self.http.get(self.search_url, params=params)
-        if not response:
-            raise RepositoryError("SciELO search request failed")
-
-        article_links = self._extract_article_links(response.text)[:limit]
+        seen_pids: set = set()
         results: List[Dict[str, Any]] = []
-        for link in article_links:
-            article_response = self.http.get(link)
-            if not article_response:
-                continue
-            results.append(self._extract_metadata(article_response.text, link))
-            if len(results) >= limit:
+        self.last_search_stats = {"pages": 0, "links": 0, "skipped_language": 0}
+        max_pages = max(1, -(-limit // self.PAGE_SIZE)) + 5
+        start = 1  # the portal's ``from`` is 1-based
+        for _page in range(max_pages):
+            params: Dict[str, Any] = {
+                "q": query,
+                "count": self.PAGE_SIZE,
+                "from": start,
+                "output": "site",
+                "format": "summary",
+            }
+            if langs:
+                params["filter[la][]"] = langs
+            response = self.http.get(self.search_url, params=params)
+            if not response:
+                if not results and _page == 0:
+                    raise RepositoryError("SciELO search request failed")
                 break
+            links = self._extract_article_links(response.text)
+            self.last_search_stats["pages"] += 1
+            self.last_search_stats["links"] += len(links)
+            new_pids = []
+            for link in links:
+                pid = pid_from_scielo_url(link)
+                key = pid or link
+                if key in seen_pids:
+                    continue
+                seen_pids.add(key)
+                new_pids.append((pid, self.canonical_article_url(link)))
+            if not new_pids:
+                break
+            for pid, url in new_pids:
+                article_response = self._get_article(url)
+                if not article_response:
+                    continue
+                meta = self._extract_metadata(article_response.text, url, pid=pid)
+                if langs and meta.get("language") and meta["language"] not in langs:
+                    self.last_search_stats["skipped_language"] += 1
+                    continue
+                results.append(meta)
+                if len(results) >= limit:
+                    return results
+            start += self.PAGE_SIZE
         return results
 
     def _article_urls_for_pid(self, pid: str) -> List[str]:
@@ -174,9 +261,13 @@ class SciELORepository(RepositoryInterface):
             candidates = self._article_urls_for_pid(paper_id)
 
         for url in candidates:
-            response = self.http.get(url)
+            response = self._get_article(url)
             if response:
-                return self._extract_metadata(response.text, response.url)
+                # Some mirrors (scielo.br) redirect to a pid-less URL: keep the
+                # pid from the requested URL so the paper id stays stable.
+                return self._extract_metadata(
+                    response.text, response.url, pid=pid_from_scielo_url(url)
+                )
 
         raise RepositoryError(f"SciELO article not found: {paper_id}")
 

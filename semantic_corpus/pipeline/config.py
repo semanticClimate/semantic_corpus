@@ -37,6 +37,9 @@ DEFAULT_PHRASE_TOP = 15
 DEFAULT_CLUSTER_RESOLUTION = 1.0
 DEFAULT_CLUSTER_ALGORITHM = "louvain"
 DEFAULT_ENCYCLOPEDIA_LANG = "en"
+# Full-text language filter for --query remotes that support it (SciELO):
+# "auto" = same as --encyclopedia-lang; "any" = no filter; or "es,pt".
+DEFAULT_PAPER_LANG = "auto"
 DEFAULT_ENCYCLOPEDIA_MAX_ENTRIES = 100
 DEFAULT_ENCYCLOPEDIA_MIN_SCORE = 0.0
 DEFAULT_ENCYCLOPEDIA_MIN_PAPER_COUNT = 1
@@ -63,6 +66,7 @@ class PipelineOptions:
     limit: Optional[int] = None
     repository: Optional[str] = None
     source: Optional[str] = None  # static documents path/glob
+    paper_lang: str = DEFAULT_PAPER_LANG
 
     # --- phrases ---
     phrase_method: str = DEFAULT_PHRASE_METHOD
@@ -111,14 +115,22 @@ class PipelineOptions:
             raise ValueError(
                 f"--encyclopedia-from must be one of {ENCYCLOPEDIA_SOURCE_CHOICES}"
             )
-        unknown = [
-            p for p in self.kg_link_list() if p not in KG_LINK_CHOICES
-        ]
+        unknown = [p for p in self.kg_link_list() if p not in KG_LINK_CHOICES]
         if unknown:
             raise ValueError(
                 f"Unknown --kg-links token(s) {unknown}; "
                 f"choose from {list(KG_LINK_CHOICES)}"
             )
+
+    def effective_paper_langs(self) -> Tuple[str, ...]:
+        """Languages to keep at search time; empty tuple = no filter."""
+        raw = (self.paper_lang or DEFAULT_PAPER_LANG).strip().lower()
+        if raw == "auto":
+            raw = self.encyclopedia_lang or ""
+        parts = [p.strip() for p in raw.split(",") if p.strip()]
+        if any(p in ("any", "all", "*") for p in parts):
+            return ()
+        return tuple(parts)
 
     def kg_link_list(self) -> Tuple[str, ...]:
         parts = [p.strip() for p in (self.kg_links or "").split(",")]

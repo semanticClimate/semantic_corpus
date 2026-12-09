@@ -30,6 +30,7 @@ from semantic_corpus.pipeline.config import (
     DEFAULT_KG_MIN_PAPER_COUNT,
     DEFAULT_KG_OPEN,
     DEFAULT_LIMIT,
+    DEFAULT_PAPER_LANG,
     DEFAULT_PHRASE_METHOD,
     DEFAULT_PHRASE_N,
     DEFAULT_PHRASE_TOP,
@@ -78,6 +79,7 @@ _OPTS_WITH_VALUE = frozenset(
         "--limit",
         "-n",
         "--repository",
+        "--paper-lang",
         "--target",
         "-t",
         "--from",
@@ -197,6 +199,7 @@ def _options_from_args(args: argparse.Namespace) -> PipelineOptions:
         source=source,
         limit=limit if query else None,
         repository=repository if query else None,
+        paper_lang=getattr(args, "paper_lang", DEFAULT_PAPER_LANG),
         phrase_method=getattr(args, "phrase_method", DEFAULT_PHRASE_METHOD),
         phrase_n=getattr(args, "phrase_n", DEFAULT_PHRASE_N),
         phrase_top=getattr(args, "phrase_top", DEFAULT_PHRASE_TOP),
@@ -473,6 +476,26 @@ def cmd_encyclopedia(args: argparse.Namespace) -> int:
         print(f"[pipeline] entries: {doc['entries_path']}")
     if doc.get("html_path"):
         print(f"[pipeline] html:    {doc['html_path']}")
+    if getattr(args, "mediawiki", False):
+        from semantic_corpus.cluster_review.mediawiki_export import build_mediawiki
+
+        mw = build_mediawiki(workdir, lang=opts.encyclopedia_lang)
+        mw_counts = mw.get("counts") or {}
+        write_stamp(
+            "mediawiki",
+            workdir,
+            {
+                "status": "ok",
+                "xml_path": mw.get("xml_path"),
+                "pages_dir": mw.get("pages_dir"),
+                "lang": mw.get("lang"),
+                **mw_counts,
+            },
+        )
+        print(
+            f"[pipeline] mediawiki: pages={mw_counts.get('pages')} "
+            f"redirects={mw_counts.get('redirects')} → {mw.get('xml_path')}"
+        )
     selected = int(counts.get("selected") or 0)
     errors = int(counts.get("error") or 0)
     if selected and errors == selected:
@@ -620,6 +643,18 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
         "--repository",
         default=None,
         help=f"Remote adapter for --query (default: {DEFAULT_REPOSITORY})",
+    )
+    parser.add_argument(
+        "--paper-lang",
+        default=DEFAULT_PAPER_LANG,
+        metavar="LANGS",
+        help=(
+            "Keep only papers whose full text is in these languages "
+            "(e.g. es or es,pt; any = no filter). Default auto: same as "
+            "--encyclopedia-lang, so terms are looked up in the Wikipedia of "
+            "the language they were extracted from. Applies to repositories "
+            "that support it (scielo)."
+        ),
     )
     parser.add_argument(
         "--source",
@@ -898,6 +933,14 @@ examples:
         "--no-disambiguate",
         action="store_true",
         help="Skip encyclopedia package disambiguation",
+    )
+    p_enc.add_argument(
+        "--mediawiki",
+        action="store_true",
+        help=(
+            "Also export MediaWiki pages "
+            "(encyclopedia/mediawiki/import.xml + pages/*.wiki)"
+        ),
     )
     p_enc.add_argument(
         "--html-title",

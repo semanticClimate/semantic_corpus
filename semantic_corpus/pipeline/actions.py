@@ -168,6 +168,21 @@ def _http_code_from_result(result: Dict[str, Any]) -> Optional[int]:
     return None
 
 
+def search_supports_language(repo: Any) -> bool:
+    """True when ``search_papers`` declares a ``language`` parameter.
+
+    Checked explicitly: several adapters forward unknown ``**kwargs`` into
+    their remote query string, so ``language`` must not reach them.
+    """
+    import inspect
+
+    try:
+        params = inspect.signature(repo.search_papers).parameters
+    except (TypeError, ValueError):
+        return False
+    return "language" in params
+
+
 def run_search() -> Dict[str, Any]:
     """EPMC (etc.) search only → ``query.json`` + ``search_results.json``."""
     if use_placeholders():
@@ -203,7 +218,20 @@ def run_search() -> Dict[str, Any]:
 
     # Search only — no full-text download (papers are fine-grained tasks).
     repo = RepositoryFactory.get_repository(repo_name)
-    results = list(repo.search_papers(query=opts.query, limit=limit) or [])[:limit]
+    search_kwargs: Dict[str, Any] = {}
+    paper_langs = opts.effective_paper_langs()
+    if paper_langs and search_supports_language(repo):
+        search_kwargs["language"] = list(paper_langs)
+        print(f"[pipeline] search: paper language filter {','.join(paper_langs)}")
+    results = list(
+        repo.search_papers(query=opts.query, limit=limit, **search_kwargs) or []
+    )[:limit]
+    stats = getattr(repo, "last_search_stats", None)
+    if stats and stats.get("skipped_language"):
+        print(
+            f"[pipeline] search: skipped {stats['skipped_language']} papers "
+            f"whose full text is not in {','.join(paper_langs)}"
+        )
     write_json_atomic(
         path_query(workdir),
         {
@@ -211,6 +239,7 @@ def run_search() -> Dict[str, Any]:
             "query_name": query_name,
             "limit": limit,
             "repository": repo_name,
+            "paper_lang": list(search_kwargs.get("language") or []) or None,
             "result_count": len(results),
         },
     )
@@ -858,6 +887,33 @@ def run_encyclopedia() -> Dict[str, Any]:
     return summary
 
 
+def run_mediawiki() -> Dict[str, Any]:
+    """encyclopedia/entries.json → MediaWiki import XML + one .wiki per page."""
+    if use_placeholders():
+        return run_placeholder("mediawiki")
+
+    from semantic_corpus.cluster_review.mediawiki_export import build_mediawiki
+
+    opts = options_from_env()
+    summary = build_mediawiki(opts.workdir)
+    counts = summary.get("counts") or {}
+    _stamp(
+        "mediawiki",
+        {
+            "xml_path": summary.get("xml_path"),
+            "pages_dir": summary.get("pages_dir"),
+            "lang": summary.get("lang"),
+            **counts,
+        },
+    )
+    print(
+        f"[pipeline] mediawiki: pages={counts.get('pages')} "
+        f"redirects={counts.get('redirects')} "
+        f"categories={counts.get('categories')} → {summary.get('xml_path')}"
+    )
+    return summary
+
+
 STEP_ACTIONS = {
     "search": run_search,
     "collect": run_collect,
@@ -867,6 +923,7 @@ STEP_ACTIONS = {
     "clusters": run_clusters,
     "clean": run_clean,
     "encyclopedia": run_encyclopedia,
+    "mediawiki": run_mediawiki,
 }
 
 
@@ -953,6 +1010,15 @@ def is_step_current(step: str) -> bool:
             min_paper_count=int(opts.min_paper_count),
             source=opts.encyclopedia_source,
             document_limit=opts.document_limit,
+        )
+    if step == "mediawiki":
+        # Stale when entries.json is newer than the import file.
+        xml = Path(workdir) / "encyclopedia" / "mediawiki" / "import.xml"
+        entries = Path(workdir) / "encyclopedia" / "entries.json"
+        return (
+            xml.is_file()
+            and entries.is_file()
+            and xml.stat().st_mtime >= entries.stat().st_mtime
         )
     if step == "clusters":
         from semantic_corpus.pipeline.flat_corpus import indexes_dir
