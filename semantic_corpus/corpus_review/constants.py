@@ -81,6 +81,22 @@ CLIMATE_TERMS = (
     "decarbonization",
 )
 
+# Download completeness check (see docs/prisma_flow.md).
+DOWNLOAD_STATUS_COMPLETE = "complete"
+DOWNLOAD_STATUS_INCOMPLETE = "incomplete"
+DOWNLOAD_STATUS_UNKNOWN = "unknown"
+DOWNLOAD_INCOMPLETE_PREFIX = "DOWNLOAD INCOMPLETE"
+
+# PRISMA-like flow artefacts: prisma_flow.json / .mmd / .dot
+PRISMA_FLOW_BASENAME = "prisma_flow"
+
+# Exclusion reasons shown on the PRISMA diagram ("<reason>: <n>").
+PRISMA_REASON_BEYOND_LIMIT = "beyond download limit"
+PRISMA_REASON_DOWNLOAD_FAILED = "download failed"
+PRISMA_REASON_FULLTEXT_UNAVAILABLE = "full text unavailable"
+PRISMA_REASON_MANUAL_EXCLUDE = "excluded in manual review"
+PRISMA_REASON_PENDING_REVIEW = "pending manual review"
+
 # Value used when a classification column has not been populated yet.
 UNCLASSIFIED_LABEL = ""
 

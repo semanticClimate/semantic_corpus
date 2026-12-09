@@ -12,9 +12,10 @@ import webbrowser
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from semantic_corpus.core.exceptions import CorpusError
+from semantic_corpus.pipeline.flat_corpus import clusters_index_dir
 
 DEFAULT_KG_LINKS = ("clusters",)
 DEFAULT_MAX_ISLAND = 20
@@ -123,7 +124,7 @@ def select_kg_terms(
     source = "phrases_terms"
     if not scores:
         # Fallback: count distinct papers per term from clusters.
-        doc = _load_json(workdir / "clusters" / "clusters.json") or {}
+        doc = _load_json(clusters_index_dir(workdir) / "clusters.json") or {}
         paper_sets: Dict[str, Set[str]] = defaultdict(set)
         weight_map: Dict[str, float] = defaultdict(float)
         for cluster in doc.get("clusters") or []:
@@ -202,7 +203,7 @@ def links_from_clusters(
     document nodes appear (``--document-limit``).
     """
     workdir = Path(workdir)
-    doc = _load_json(workdir / "clusters" / "clusters.json")
+    doc = _load_json(clusters_index_dir(workdir) / "clusters.json")
     if not doc or not isinstance(doc.get("clusters"), list):
         raise CorpusError(
             f"Missing clusters/clusters.json under {workdir}; run clusters first"
@@ -263,11 +264,7 @@ def links_from_clusters(
                 if nid not in nodes:
                     short = pid.replace("europe_pmc_", "")
                     paper_title = paper_titles.get(pid) or ""
-                    tip = (
-                        f"{paper_title}\n({short})"
-                        if paper_title
-                        else f"Paper {pid}"
-                    )
+                    tip = f"{paper_title}\n({short})" if paper_title else f"Paper {pid}"
                     nodes[nid] = _node(
                         nid,
                         label=short,
@@ -478,10 +475,7 @@ def collapse_encyclopedia_synonyms(
             {
                 *(alias_labels),
                 str(node.get("phrase") or ""),
-                *(
-                    str((nodes.get(a) or {}).get("phrase") or "")
-                    for a in aliases
-                ),
+                *(str((nodes.get(a) or {}).get("phrase") or "") for a in aliases),
             }
         )
         synonyms = [s for s in synonyms if s and s != node.get("label")]
@@ -602,11 +596,7 @@ def detect_islands(
                     "kinds": sorted(
                         {
                             next(
-                                (
-                                    n.get("kind")
-                                    for n in nodes
-                                    if n["id"] == x
-                                ),
+                                (n.get("kind") for n in nodes if n["id"] == x),
                                 "unknown",
                             )
                             for x in comp
@@ -614,7 +604,9 @@ def detect_islands(
                     ),
                 }
             )
-    islands.sort(key=lambda r: (-int(r["size"]), r["node_ids"][0] if r["node_ids"] else ""))
+    islands.sort(
+        key=lambda r: (-int(r["size"]), r["node_ids"][0] if r["node_ids"] else "")
+    )
     return islands
 
 
@@ -902,9 +894,7 @@ def build_kg(
     """Assemble KG artifacts under ``workdir/kg/``."""
     workdir = Path(workdir)
     links = tuple(
-        p.strip().lower()
-        for p in (kg_links or DEFAULT_KG_LINKS)
-        if str(p).strip()
+        p.strip().lower() for p in (kg_links or DEFAULT_KG_LINKS) if str(p).strip()
     )
     if not links:
         raise CorpusError("kg_links must include at least one source")
@@ -1033,7 +1023,9 @@ def build_kg(
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
     gpath = graph_path(workdir)
-    gpath.write_text(json.dumps(graph_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    gpath.write_text(
+        json.dumps(graph_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     ipath = islands_path(workdir)
     ipath.write_text(
@@ -1063,7 +1055,7 @@ def build_kg(
     html_out = None
     if write_html:
         resolution = 1.0
-        csum = _load_json(workdir / "clusters" / "graph_summary.json") or {}
+        csum = _load_json(clusters_index_dir(workdir) / "graph_summary.json") or {}
         try:
             resolution = float((csum.get("params") or {}).get("resolution") or 1.0)
         except (TypeError, ValueError):
@@ -1080,7 +1072,9 @@ def build_kg(
             webbrowser.open(html_out.resolve().as_uri())
 
     spath = summary_path(workdir)
-    spath.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    spath.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     summary["summary_path"] = str(spath.resolve())
     return summary
 
@@ -1110,7 +1104,10 @@ def kg_is_current(
         return False
     if int(params.get("max_terms") or 0) != int(max_terms):
         return False
-    clusters = Path(workdir) / "clusters" / "clusters.json"
-    if clusters.is_file() and clusters.stat().st_mtime > summary_path(workdir).stat().st_mtime:
+    clusters = clusters_index_dir(workdir) / "clusters.json"
+    if (
+        clusters.is_file()
+        and clusters.stat().st_mtime > summary_path(workdir).stat().st_mtime
+    ):
         return False
     return True

@@ -16,6 +16,7 @@ Stop / noise word lists are editable text files under
 from __future__ import annotations
 
 import csv
+import html as html_lib
 import json
 import re
 import time
@@ -33,6 +34,7 @@ from semantic_corpus.cluster_review.lists_loader import (
 )
 from semantic_corpus.cluster_review.step1 import load_bagit_corpus
 from semantic_corpus.core.exceptions import CorpusError
+from semantic_corpus.pipeline.flat_corpus import phrases_index_dir
 
 DEFAULT_LAN = "en"
 DEFAULT_N = 3
@@ -42,7 +44,7 @@ DEFAULT_METHOD = "tfidf"
 DEFAULT_SCORE_DIGITS = 4
 VALID_METHODS = frozenset({"tfidf", "yake"})
 # Packet / phrase text source order (first non-empty wins).
-PACKET_TEXT_CASCADE = ("xml", "pdf", "json_abstract")
+PACKET_TEXT_CASCADE = ("xml", "pdf", "html", "json_abstract")
 # Phrase JSON shape: 4 uses channel ``uppercase`` (was ``proper`` in schema 3).
 PHRASE_SCHEMA = 4
 VALID_CHANNELS = frozenset({"uppercase", "tfidf", "yake"})
@@ -88,9 +90,7 @@ def _display_rank(form: str) -> Tuple[int, int, int, int]:
     return (has_upper, is_acronym, is_camel, is_title)
 
 
-def prefer_phrase_display(
-    current: Optional[str], candidate: Optional[str]
-) -> str:
+def prefer_phrase_display(current: Optional[str], candidate: Optional[str]) -> str:
     """Pick the better capitalization between two surface forms."""
     cur = " ".join(str(current or "").split())
     cand = " ".join(str(candidate or "").split())
@@ -142,7 +142,9 @@ def attach_phrase_displays(
         existing = item.get("display")
         recovered = select_phrase_display(phrase, text)
         display = prefer_phrase_display(
-            prefer_phrase_display(phrase, existing if isinstance(existing, str) else None),
+            prefer_phrase_display(
+                phrase, existing if isinstance(existing, str) else None
+            ),
             recovered,
         )
         row = dict(item)
@@ -217,7 +219,11 @@ def paper_text_from_metadata(metadata: Dict[str, Any]) -> str:
 
 def find_paper_xml(bag_root: Path, paper_id: str) -> Optional[Path]:
     """Locate full-text XML: ``{id}.xml`` then ``{id}.pdf.xml``, then BAGIT paths."""
-    from semantic_corpus.pipeline.flat_corpus import find_best_xml, find_native_xml, find_pdf_xml
+    from semantic_corpus.pipeline.flat_corpus import (
+        find_best_xml,
+        find_native_xml,
+        find_pdf_xml,
+    )
     from semantic_corpus.repositories._ids import paper_id_stems
     from semantic_corpus.repositories.document_content import is_valid_document_file
 
@@ -278,7 +284,7 @@ def find_paper_pdf(bag_root: Path, paper_id: str) -> Optional[Path]:
 
 def find_paper_html(bag_root: Path, paper_id: str) -> Optional[Path]:
     """Locate Docling/HTML sidecar: flat ``{id}.pdf.html`` then BAGIT html/."""
-    from semantic_corpus.pipeline.flat_corpus import path_pdf_html, paper_stem
+    from semantic_corpus.pipeline.flat_corpus import paper_stem, path_pdf_html
     from semantic_corpus.repositories._ids import paper_id_stems
 
     bag_root = Path(bag_root)
@@ -329,14 +335,38 @@ def _plain_text_from_html(html_path: Path, *, max_chars: int) -> str:
     """Best-effort HTML → plain text (Docling HTML sidecars)."""
     raw = Path(html_path).read_text(encoding="utf-8", errors="replace")
     # Drop script/style blocks, then tags.
-    raw = re.sub(
-        r"(?is)<(script|style)\b[^>]*>.*?</\1>", " ", raw
-    )
+    raw = re.sub(r"(?is)<(script|style)\b[^>]*>.*?</\1>", " ", raw)
     text = re.sub(r"(?s)<[^>]+>", " ", raw)
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) > max_chars:
         text = text[:max_chars]
     return text
+
+
+def find_publisher_html(bag_root: Path, paper_id: str) -> Optional[Path]:
+    """Native publisher HTML packet ``data/packets/{id}.html`` (not Docling)."""
+    from semantic_corpus.pipeline.flat_corpus import packets_dir, paper_stem
+
+    path = Path(packets_dir(bag_root), f"{paper_stem(paper_id)}.html")
+    if path.is_file() and path.stat().st_size > 0:
+        head = path.read_bytes()[:64].lstrip().lower()
+        if not head.startswith((b"{", b"[")):
+            return path
+    return None
+
+
+def _plain_text_from_publisher_html(html_path: Path, *, max_chars: int) -> str:
+    """Article text from a publisher landing page, without site chrome."""
+    raw = Path(html_path).read_text(encoding="utf-8", errors="replace")
+    raw = re.sub(
+        r"(?is)<(script|style|nav|header|footer|form|noscript)\b[^>]*>.*?</\1>",
+        " ",
+        raw,
+    )
+    text = re.sub(r"(?s)<[^>]+>", " ", raw)
+    text = html_lib.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:max_chars]
 
 
 def _ensure_docling_html(
@@ -523,7 +553,9 @@ def extract_plain_text_from_xml(
     # Prefer paragraphs under <body> only; never walk <front> / <back>
     body = root.find(".//{*}body")
     paragraphs = (
-        body.findall(".//{*}p") if body is not None else root.findall(".//{*}body//{*}p")
+        body.findall(".//{*}p")
+        if body is not None
+        else root.findall(".//{*}body//{*}p")
     )
     for p in paragraphs:
         if _paragraph_in_skipped_context(p):
@@ -562,7 +594,8 @@ def build_phrase_input_text(
 
     1. ``{id}.xml`` then ``{id}.pdf.xml`` body (optional ``xml_sections``)
     2. PDF via existing Docling HTML / ``{id}.pdf.html``, or convert when ``use_docling``
-    3. JSON abstract from ``{id}.json`` (legacy ``*_metadata.json``)
+    3. Publisher HTML ``{id}.html`` (SciELO, Redalyc, ... landing pages)
+    4. JSON abstract from ``{id}.json`` (legacy ``*_metadata.json``)
 
     ``include_front_matter=True`` prepends title+abstract even when body comes
     from XML/PDF (legacy option).
@@ -595,8 +628,10 @@ def build_phrase_input_text(
                     max_body_chars=max_body_chars,
                     xml_sections=xml_sections,
                 )
-                if include_front_matter and not meta_text and (
-                    xml_bits.get("title") or xml_bits.get("abstract")
+                if (
+                    include_front_matter
+                    and not meta_text
+                    and (xml_bits.get("title") or xml_bits.get("abstract"))
                 ):
                     meta_text = "\n\n".join(
                         p
@@ -630,6 +665,18 @@ def build_phrase_input_text(
                         cascade_source = "pdf"
                         sources.append("pdf-docling")
 
+        # 2b. Publisher HTML ``{id}.html`` (SciELO, Redalyc, ... landing pages)
+        if not body_text:
+            native_html = find_publisher_html(bag_root, paper_id)
+            if native_html is not None:
+                body_text = _plain_text_from_publisher_html(
+                    native_html, max_chars=max_body_chars
+                )
+                if body_text:
+                    html_path = native_html
+                    cascade_source = "html"
+                    sources.append("publisher-html")
+
         # 3. JSON abstract (metadata)
         if not body_text:
             abstract = abstract_text_from_metadata(metadata)
@@ -656,7 +703,8 @@ def build_phrase_input_text(
         "meta_text": meta_text if include_front_matter else "",
         "body_text": body_text,
         "text_source": "+".join(sources) if sources else "empty",
-        "cascade_source": cascade_source or ("empty" if not body_text else cascade_source),
+        "cascade_source": cascade_source
+        or ("empty" if not body_text else cascade_source),
         "xml_path": str(xml_path.resolve()) if xml_path else "",
         "pdf_path": str(pdf_path.resolve()) if pdf_path else "",
         "html_path": str(html_path.resolve()) if html_path else "",
@@ -1030,9 +1078,7 @@ def write_phrases_summary_csv(
                 score_key = (False, float(score))
             else:
                 score_key = (False, -float(score))
-            return (-int(r["n_papers"]), has_uppercase) + score_key + (
-                r["phrase"],
-            )
+            return (-int(r["n_papers"]), has_uppercase) + score_key + (r["phrase"],)
 
         rows = sorted(term_stats.values(), key=_term_sort_key)
         for row in rows:
@@ -1078,13 +1124,54 @@ def find_phrase_cache(
         else:
             missing.append(paper_id)
     return {
-        "phrases_dir": str(phrases_dir.resolve()) if phrases_dir.exists() else str(phrases_dir),
+        "phrases_dir": str(phrases_dir.resolve())
+        if phrases_dir.exists()
+        else str(phrases_dir),
         "cached_count": len(cached),
         "missing_count": len(missing),
         "cached_ids": cached,
         "missing_ids": missing,
         "ready": len(missing) == 0 and len(paper_ids) > 0,
     }
+
+
+# Token: starts with a letter (any script), then letters / digits / hyphens.
+TFIDF_TOKEN_PATTERN = r"(?u)\b[^\W\d_][\w\-]{1,}\b"
+
+# Corpora mix English with Latin American Spanish / Portuguese (SciELO, Redalyc...).
+TFIDF_STOPWORD_LANGS = ("en", "es", "pt")
+
+_TFIDF_STOP_WORDS: Optional[List[str]] = None
+
+
+def _tfidf_stop_words() -> List[str]:
+    """English (scikit-learn) plus YAKE stopword lists for TFIDF_STOPWORD_LANGS."""
+    global _TFIDF_STOP_WORDS
+    if _TFIDF_STOP_WORDS is not None:
+        return _TFIDF_STOP_WORDS
+    words = set()
+    try:
+        from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+        words |= set(ENGLISH_STOP_WORDS)
+    except ImportError:
+        pass
+    try:
+        import yake
+
+        lists_dir = Path(yake.__file__).parent / "core" / "StopwordsList"
+        for lang in TFIDF_STOPWORD_LANGS:
+            path = lists_dir / f"stopwords_{lang}.txt"
+            if path.is_file():
+                text = path.read_text(encoding="utf-8", errors="ignore")
+                words |= {w.strip().lower() for w in text.splitlines() if w.strip()}
+    except ImportError:
+        pass
+    # Contractions ("aren't") tokenize to fragments; stop those too so
+    # scikit-learn's consistency check stays quiet.
+    words |= {part for w in words for part in re.split(r"\W+", w) if len(part) > 1}
+    _TFIDF_STOP_WORDS = sorted(words)
+    return _TFIDF_STOP_WORDS
 
 
 def _make_yake_extractor(*, lan: str, n: int, top: int) -> Any:
@@ -1116,7 +1203,6 @@ def _require_sklearn() -> Any:
             f"(current python: {sys.executable})"
         ) from exc
     return TfidfVectorizer
-
 
 
 def _preprocess_phrase_text(text: str) -> str:
@@ -1155,19 +1241,13 @@ def proper_phrases_from_text(
         if len(raw.split()) < 2:
             continue
         norm = normalize_phrase(raw)
-        if (
-            not norm
-            or norm in phrase_boilerplate()
-            or norm in scientific_discourse()
-        ):
+        if not norm or norm in phrase_boilerplate() or norm in scientific_discourse():
             continue
         multi_counts[norm] = multi_counts.get(norm, 0) + 1
         multi_display[norm] = prefer_phrase_display(multi_display.get(norm), raw)
 
     skip_acro = acronym_skip()
-    title_skip = (
-        common_titlecase() | phrase_boilerplate() | scientific_discourse()
-    )
+    title_skip = common_titlecase() | phrase_boilerplate() | scientific_discourse()
 
     # Acronyms — always counted unless listed in acronym_skip.txt
     single_counts: Dict[str, int] = {}
@@ -1183,9 +1263,7 @@ def proper_phrases_from_text(
         single_display[norm] = prefer_phrase_display(single_display.get(norm), tok)
 
     # Titlecase tokens not at sentence start (reduces "While"/"These" noise)
-    for match in re.finditer(
-        r"(?<=[a-z0-9,;:])\s+([A-Z][a-z]{2,})\b", text
-    ):
+    for match in re.finditer(r"(?<=[a-z0-9,;:])\s+([A-Z][a-z]{2,})\b", text):
         tok = match.group(1)
         norm = normalize_phrase(tok)
         if not norm or norm in title_skip:
@@ -1322,10 +1400,11 @@ def tfidf_phrases_for_corpus(
     shared_kwargs = dict(
         ngram_range=(1, max(1, n)),
         lowercase=True,
-        stop_words="english",
+        stop_words=_tfidf_stop_words(),
         min_df=min(min_df, n_docs),
         max_df=effective_max_df,
-        token_pattern=r"(?u)\b[a-z][a-z0-9\-]{1,}\b",
+        # Unicode letters: keep Spanish / Portuguese words (exposición, ñandú)
+        token_pattern=TFIDF_TOKEN_PATTERN,
         sublinear_tf=True,
         norm="l2",
     )
@@ -1919,7 +1998,7 @@ def extract_tfidf_phrases(
 
 def load_phrase_index(corpus_dir: Path) -> Optional[Dict[str, Any]]:
     """Load ``phrases/index.json`` if present."""
-    path = Path(corpus_dir, "phrases", "index.json")
+    path = Path(phrases_index_dir(corpus_dir), "index.json")
     if not path.is_file():
         return None
     with open(path, "r", encoding="utf-8") as handle:

@@ -48,6 +48,25 @@ def indexes_dir(workdir: Path) -> Path:
     return Path(workdir) / "data" / "indexes"
 
 
+def _index_subdir(workdir: Path, name: str) -> Path:
+    """Prefer ``data/indexes/<name>/``; fall back to legacy ``<workdir>/<name>/``."""
+    preferred = indexes_dir(workdir) / name
+    legacy = Path(workdir) / name
+    if preferred.is_dir() or not legacy.is_dir():
+        return preferred
+    return legacy
+
+
+def phrases_index_dir(workdir: Path) -> Path:
+    """Phrase caches (``phrases_terms.csv``, ``index.json``, per-paper JSON)."""
+    return _index_subdir(workdir, "phrases")
+
+
+def clusters_index_dir(workdir: Path) -> Path:
+    """Cluster outputs (``clusters.json``, ``graph_summary.json``, ...)."""
+    return _index_subdir(workdir, "clusters")
+
+
 def ensure_packets_dir(workdir: Path) -> Path:
     path = packets_dir(workdir)
     path.mkdir(parents=True, exist_ok=True)
@@ -247,9 +266,7 @@ def is_flat_corpus(workdir: Path) -> bool:
         return True
     pkt = packets_dir(workdir)
     if pkt.is_dir() and (
-        any(pkt.glob("PMC*.json"))
-        or any(pkt.glob("*.xml"))
-        or any(pkt.glob("*.pdf"))
+        any(pkt.glob("PMC*.json")) or any(pkt.glob("*.xml")) or any(pkt.glob("*.pdf"))
     ):
         return True
     if any(workdir.glob("PMC*.json")):

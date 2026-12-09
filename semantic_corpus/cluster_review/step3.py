@@ -19,6 +19,7 @@ from semantic_corpus.cluster_review.step2 import (
     prefer_phrase_display,
 )
 from semantic_corpus.core.exceptions import CorpusError
+from semantic_corpus.pipeline.flat_corpus import clusters_index_dir
 
 DEFAULT_RESOLUTION = 1.0
 DEFAULT_MIN_CLUSTER_PAPERS = 2
@@ -60,9 +61,7 @@ def load_phrase_records(
     """Load per-paper phrase JSON caches (skips index/CSV)."""
     phrases_dir = phrases_dir_for_corpus(corpus_dir)
     if not phrases_dir.is_dir():
-        raise CorpusError(
-            f"No phrases directory at {phrases_dir}. Run Step 2 first."
-        )
+        raise CorpusError(f"No phrases directory at {phrases_dir}. Run Step 2 first.")
     wanted: Optional[Set[str]] = set(paper_ids) if paper_ids is not None else None
     records: List[Dict[str, Any]] = []
     for path in sorted(phrases_dir.glob("*.json")):
@@ -163,9 +162,7 @@ def _detect_communities(
         )
     except TypeError:
         # Older networkx without resolution kwarg
-        communities = nx.community.greedy_modularity_communities(
-            graph, weight="weight"
-        )
+        communities = nx.community.greedy_modularity_communities(graph, weight="weight")
     return [set(c) for c in communities]
 
 
@@ -332,9 +329,7 @@ def build_clusters(
     n_papers = sum(
         1 for _, d in graph.nodes(data=True) if d.get("bipartite") == "paper"
     )
-    n_terms = sum(
-        1 for _, d in graph.nodes(data=True) if d.get("bipartite") == "term"
-    )
+    n_terms = sum(1 for _, d in graph.nodes(data=True) if d.get("bipartite") == "term")
     params = {
         "algorithm": algorithm,
         "resolution": resolution,
@@ -374,7 +369,12 @@ def build_clusters(
             ensure_ascii=False,
         )
     with open(orphans_path, "w", encoding="utf-8") as handle:
-        json.dump({"step": 3, "params": params, **orphans}, handle, indent=2, ensure_ascii=False)
+        json.dump(
+            {"step": 3, "params": params, **orphans},
+            handle,
+            indent=2,
+            ensure_ascii=False,
+        )
     with open(graph_path, "w", encoding="utf-8") as handle:
         json.dump(
             {
@@ -399,7 +399,7 @@ def build_clusters(
 
 def load_clusters(corpus_dir: Path) -> Optional[Dict[str, Any]]:
     """Load ``clusters/clusters.json`` if present."""
-    path = Path(corpus_dir, "clusters", "clusters.json")
+    path = Path(clusters_index_dir(corpus_dir), "clusters.json")
     if not path.is_file():
         return None
     with open(path, "r", encoding="utf-8") as handle:
@@ -408,7 +408,7 @@ def load_clusters(corpus_dir: Path) -> Optional[Dict[str, Any]]:
 
 def load_orphans(corpus_dir: Path) -> Optional[Dict[str, Any]]:
     """Load ``clusters/orphans.json`` if present."""
-    path = Path(corpus_dir, "clusters", "orphans.json")
+    path = Path(clusters_index_dir(corpus_dir), "orphans.json")
     if not path.is_file():
         return None
     with open(path, "r", encoding="utf-8") as handle:
@@ -417,7 +417,7 @@ def load_orphans(corpus_dir: Path) -> Optional[Dict[str, Any]]:
 
 def load_graph_summary(corpus_dir: Path) -> Optional[Dict[str, Any]]:
     """Load ``clusters/graph_summary.json`` if present."""
-    path = Path(corpus_dir, "clusters", "graph_summary.json")
+    path = Path(clusters_index_dir(corpus_dir), "graph_summary.json")
     if not path.is_file():
         return None
     with open(path, "r", encoding="utf-8") as handle:

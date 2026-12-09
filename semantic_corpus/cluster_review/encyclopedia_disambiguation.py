@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 import requests
 
 from semantic_corpus.core.exceptions import CorpusError
+from semantic_corpus.pipeline.flat_corpus import phrases_index_dir
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -46,7 +47,7 @@ def collect_phrase_context_sentences(
         return {}
 
     paper_to_phrases: Dict[str, List[str]] = {}
-    terms_csv = workdir / "phrases" / "phrases_terms.csv"
+    terms_csv = phrases_index_dir(workdir) / "phrases_terms.csv"
     if terms_csv.is_file():
         with open(terms_csv, "r", encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -60,7 +61,7 @@ def collect_phrase_context_sentences(
                     paper_to_phrases.setdefault(pid, []).append(key)
 
     if not paper_to_phrases:
-        phrases_dir = workdir / "phrases"
+        phrases_dir = phrases_index_dir(workdir)
         if phrases_dir.is_dir():
             import json
 
@@ -205,9 +206,8 @@ def _fill_from_title(
     """Update entry fields for a chosen Wikipedia title."""
     out = dict(entry)
     out["wiki_title"] = title
-    out["wiki_url"] = (
-        f"https://{lang}.wikipedia.org/wiki/"
-        + urllib.parse.quote(title.replace(" ", "_"))
+    out["wiki_url"] = f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(
+        title.replace(" ", "_")
     )
     out["display"] = title
     try:

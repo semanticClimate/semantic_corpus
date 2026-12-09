@@ -6,17 +6,21 @@ Set ``PIPELINE_PLACEHOLDER=1`` to force stamp-only behaviour (unit tests).
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Dict, Optional
-
-import os
 
 from semantic_corpus.pipeline.config import (
     DEFAULT_LIMIT,
     ENV_PLACEHOLDER,
     options_from_env,
 )
-from semantic_corpus.pipeline.placeholders import run_placeholder, stamp_path, write_stamp
+from semantic_corpus.pipeline.flat_corpus import clusters_index_dir, phrases_index_dir
+from semantic_corpus.pipeline.placeholders import (
+    run_placeholder,
+    stamp_path,
+    write_stamp,
+)
 
 
 def use_placeholders() -> bool:
@@ -211,9 +215,7 @@ def run_search() -> Dict[str, Any]:
         },
     )
     write_json_atomic(path_search_results(workdir), results)
-    write_corpus_json(
-        workdir, query=opts.query, limit=limit, repository=repo_name
-    )
+    write_corpus_json(workdir, query=opts.query, limit=limit, repository=repo_name)
     _stamp(
         "search",
         {
@@ -254,8 +256,8 @@ def run_paper(
         paper_stem,
     )
     from semantic_corpus.repositories.epmc_streams import (
-        EpmcStreamBoard,
         PREFLIGHT_BOARD,
+        EpmcStreamBoard,
     )
 
     opts = options_from_env()
@@ -278,22 +280,38 @@ def run_paper(
     repo = RepositoryFactory.get_repository(repo_name)
     board = streams
     if board is None:
-        board = PREFLIGHT_BOARD if isinstance(PREFLIGHT_BOARD, EpmcStreamBoard) else None
+        board = (
+            PREFLIGHT_BOARD if isinstance(PREFLIGHT_BOARD, EpmcStreamBoard) else None
+        )
     if board is None:
         board = EpmcStreamBoard()
 
-    from semantic_corpus.core.exceptions import RepositoryError, SemanticCorpusError
+    from semantic_corpus.pipeline.remote_packets import (
+        fetch_generic_packet,
+        supports_packet_streams,
+    )
     from semantic_corpus.repositories.epmc_streams import write_paper_metadata_json
 
     try:
-        result = repo.download_paper(
-            stem,
-            workdir,
-            formats=fmt_list,
-            paper=paper_meta or None,
-            streams=board,
-            use_docling_xml=use_docling_xml,
-        )
+        if supports_packet_streams(repo):
+            result = repo.download_paper(
+                stem,
+                workdir,
+                formats=fmt_list,
+                paper=paper_meta or None,
+                streams=board,
+                use_docling_xml=use_docling_xml,
+            )
+        else:
+            # SciELO, CONICET, Redalyc, ...: base signature → flat packets.
+            result = fetch_generic_packet(
+                repo,
+                stem,
+                workdir,
+                formats=fmt_list,
+                paper_meta=paper_meta,
+                use_docling_xml=use_docling_xml,
+            )
     except Exception as exc:
         # Soft-fail: never abort the doit graph for one paper (e.g. PMID-only).
         meta = dict(paper_meta) if paper_meta else {"paper_id": stem}
@@ -466,9 +484,7 @@ def run_collect() -> Dict[str, Any]:
                     reason="incomplete",
                 )
         except Exception as exc:
-            scroller.add(
-                title=pid, paper_id=pid, status="fail", reason=str(exc)[:80]
-            )
+            scroller.add(title=pid, paper_id=pid, status="fail", reason=str(exc)[:80])
             print(f"[pipeline] collect: paper {pid} failed: {exc}")
     scroller.finish(downloaded=ok, skipped=skipped)
 
@@ -558,7 +574,7 @@ def run_corpus() -> Dict[str, Any]:
         )
     print(f"[pipeline] corpus: loading {workdir}")
     summary = load_corpus(workdir, write_review_if_missing=True)
-    print(f"[pipeline] corpus: ensuring packet indexes")
+    print("[pipeline] corpus: ensuring packet indexes")
     index_summary = _ensure_packet_indexes(workdir)
     counts = index_summary.get("counts") or {}
     paper_count = summary.get("paper_count") or len(list_flat_paper_ids(workdir))
@@ -605,7 +621,7 @@ def run_phrases() -> Dict[str, Any]:
         "phrases",
         {
             "paper_count": summary.get("paper_count"),
-            "index": str(opts.workdir / "phrases" / "index.json"),
+            "index": str(phrases_index_dir(opts.workdir) / "index.json"),
         },
     )
     print(f"[pipeline] phrases: done ({summary.get('paper_count')} papers)")
@@ -685,7 +701,6 @@ def run_pdfs() -> Dict[str, Any]:
     return summary
 
 
-
 def _emit_display_kg(stage: str) -> Optional[Dict[str, Any]]:
     """Write/open display KG after clusters (plain) or encyclopedia (annotated).
 
@@ -763,7 +778,7 @@ def run_clusters() -> Dict[str, Any]:
     extra: Dict[str, Any] = {
         "cluster_count": summary.get("cluster_count"),
         "paper_count": summary.get("paper_count"),
-        "graph_summary": str(opts.workdir / "clusters" / "graph_summary.json"),
+        "graph_summary": str(clusters_index_dir(opts.workdir) / "graph_summary.json"),
         "write_kg": bool(opts.write_kg),
     }
     if kg and kg.get("html_path"):
@@ -870,7 +885,7 @@ def run_step(step: str):
             try:
                 from doit.exceptions import TaskFailed
             except ImportError:
-                raise exc
+                raise exc from None
             return TaskFailed(str(exc))
         raise
 
@@ -906,9 +921,7 @@ def is_step_current(step: str) -> bool:
         from semantic_corpus.cluster_review.packets import packet_index_is_current
         from semantic_corpus.pipeline.flat_corpus import is_bagit_or_packets_corpus
 
-        return is_bagit_or_packets_corpus(workdir) and packet_index_is_current(
-            workdir
-        )
+        return is_bagit_or_packets_corpus(workdir) and packet_index_is_current(workdir)
     if step == "phrases":
         from semantic_corpus.cluster_review.step2 import phrases_dir_for_corpus
 
@@ -944,7 +957,7 @@ def is_step_current(step: str) -> bool:
     if step == "clusters":
         from semantic_corpus.pipeline.flat_corpus import indexes_dir
 
-        legacy = workdir / "clusters" / "graph_summary.json"
+        legacy = Path(workdir) / "clusters" / "graph_summary.json"
         indexed = indexes_dir(workdir) / "clusters" / "graph_summary.json"
         return legacy.is_file() or indexed.is_file()
     return True

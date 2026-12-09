@@ -25,18 +25,18 @@ from semantic_corpus.pipeline.config import (
     DEFAULT_ENCYCLOPEDIA_MIN_SCORE,
     DEFAULT_ENCYCLOPEDIA_SOURCE,
     DEFAULT_KG_LINKS,
-    DEFAULT_KG_OPEN,
-    DEFAULT_WRITE_KG,
-    ENCYCLOPEDIA_SOURCE_CHOICES,
     DEFAULT_KG_MAX_ISLAND,
     DEFAULT_KG_MAX_TERMS,
     DEFAULT_KG_MIN_PAPER_COUNT,
+    DEFAULT_KG_OPEN,
     DEFAULT_LIMIT,
     DEFAULT_PHRASE_METHOD,
     DEFAULT_PHRASE_N,
     DEFAULT_PHRASE_TOP,
     DEFAULT_REPOSITORY,
     DEFAULT_WORKDIR,
+    DEFAULT_WRITE_KG,
+    ENCYCLOPEDIA_SOURCE_CHOICES,
     PipelineOptions,
     apply_env,
     get_from_mode,
@@ -47,6 +47,7 @@ from semantic_corpus.pipeline.config import (
     infer_from_mode,
     options_from_env,
 )
+from semantic_corpus.pipeline.flat_corpus import clusters_index_dir, phrases_index_dir
 from semantic_corpus.pipeline.placeholders import (
     pipeline_dir,
     stamp_exists,
@@ -202,17 +203,13 @@ def _options_from_args(args: argparse.Namespace) -> PipelineOptions:
         cluster_resolution=getattr(
             args, "cluster_resolution", DEFAULT_CLUSTER_RESOLUTION
         ),
-        cluster_algorithm=getattr(
-            args, "cluster_algorithm", DEFAULT_CLUSTER_ALGORITHM
-        ),
-        encyclopedia_lang=getattr(
-            args, "encyclopedia_lang", DEFAULT_ENCYCLOPEDIA_LANG
-        ),
-        max_entries=getattr(
-            args, "max_entries", DEFAULT_ENCYCLOPEDIA_MAX_ENTRIES
-        ),
+        cluster_algorithm=getattr(args, "cluster_algorithm", DEFAULT_CLUSTER_ALGORITHM),
+        encyclopedia_lang=getattr(args, "encyclopedia_lang", DEFAULT_ENCYCLOPEDIA_LANG),
+        max_entries=getattr(args, "max_entries", DEFAULT_ENCYCLOPEDIA_MAX_ENTRIES),
         min_score=getattr(args, "min_score", DEFAULT_ENCYCLOPEDIA_MIN_SCORE),
-        min_paper_count=getattr(args, "min_paper_count", DEFAULT_ENCYCLOPEDIA_MIN_PAPER_COUNT),
+        min_paper_count=getattr(
+            args, "min_paper_count", DEFAULT_ENCYCLOPEDIA_MIN_PAPER_COUNT
+        ),
         encyclopedia_source=getattr(
             args, "encyclopedia_source", DEFAULT_ENCYCLOPEDIA_SOURCE
         ),
@@ -294,7 +291,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     from_mode = get_from_mode()
     if from_mode == "collect" and not get_query() and not get_source():
         print(
-            "Collect requires --query \"…\" (EPMC/other remotes; "
+            'Collect requires --query "…" (EPMC/other remotes; '
             "optional --limit / --repository) or --source <path> "
             "(static documents). "
             "Omit both to use an existing corpus under --workdir.",
@@ -324,14 +321,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         os.environ.pop("PIPELINE_PAPER_ID", None)
 
     # Per-stream EPMC check: JSON down → abort; XML/PDF 500 → continue without that stream.
-    if (
-        (
-            "search" in plan
-            or "collect" in plan
-            or "pdfs" in plan
-        )
-        and (opts.repository or "europe_pmc") == "europe_pmc"
-    ):
+    if ("search" in plan or "collect" in plan or "pdfs" in plan) and (
+        opts.repository or "europe_pmc"
+    ) == "europe_pmc":
         from semantic_corpus.repositories.epmc_diagnostic import (
             EpmcUnavailable,
             epmc_preflight,
@@ -400,7 +392,7 @@ def cmd_encyclopedia(args: argparse.Namespace) -> int:
         f"rebuild_phrases={rebuild_phrases} force={force}"
     )
 
-    if rebuild_phrases or not (workdir / "phrases" / "index.json").is_file():
+    if rebuild_phrases or not (phrases_index_dir(workdir) / "index.json").is_file():
         print(
             f"[pipeline] phrases: method={opts.phrase_method} "
             f"n={opts.phrase_n} top={opts.phrase_top} force={rebuild_phrases or force}"
@@ -419,7 +411,7 @@ def cmd_encyclopedia(args: argparse.Namespace) -> int:
             {
                 "status": "ok",
                 "paper_count": phrase_summary.get("paper_count"),
-                "index": str(workdir / "phrases" / "index.json"),
+                "index": str(phrases_index_dir(workdir) / "index.json"),
             },
         )
         print(
@@ -428,7 +420,10 @@ def cmd_encyclopedia(args: argparse.Namespace) -> int:
             f"{phrase_summary.get('unique_phrases')} unique)"
         )
 
-    if not (workdir / "phrases" / "phrases_terms.csv").is_file() and source == "phrases":
+    if (
+        not (phrases_index_dir(workdir) / "phrases_terms.csv").is_file()
+        and source == "phrases"
+    ):
         print(
             f"missing phrases_terms.csv under {workdir / 'phrases'}; "
             "run with --rebuild-phrases",
@@ -498,7 +493,7 @@ def cmd_kg(args: argparse.Namespace) -> int:
 
     opts = options_from_env()
     workdir = opts.workdir
-    if not (workdir / "clusters" / "clusters.json").is_file():
+    if not (clusters_index_dir(workdir) / "clusters.json").is_file():
         print(
             f"missing clusters/clusters.json under {workdir}; "
             "run: pipeline run --workdir … --target clusters --kg",
@@ -530,8 +525,7 @@ def cmd_kg(args: argparse.Namespace) -> int:
         document_limit=opts.document_limit,
         write_html=True,
         open_browser=False if view else open_browser,
-        title=getattr(args, "html_title", None)
-        or f"Knowledge graph ({workdir.name})",
+        title=getattr(args, "html_title", None) or f"Knowledge graph ({workdir.name})",
     )
     counts = summary.get("counts") or {}
     print(
@@ -611,7 +605,7 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
         "-q",
         default=None,
         help=(
-            'Collect via remote search (EPMC / --repository), '
+            "Collect via remote search (EPMC / --repository), "
             'e.g. "amoc AND insolation"'
         ),
     )
@@ -638,8 +632,7 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
         default=None,
         metavar="PMCID",
         help=(
-            "Restrict lazy PDF fetch to one paper "
-            "(with --target pdfs), e.g. PMC12345"
+            "Restrict lazy PDF fetch to one paper (with --target pdfs), e.g. PMC12345"
         ),
     )
 
@@ -845,9 +838,7 @@ examples:
     p_list = sub.add_parser("list", parents=[common], help="List steps")
     p_list.set_defaults(func=cmd_list)
 
-    p_graph = sub.add_parser(
-        "graph", parents=[common], help="Print dependency edges"
-    )
+    p_graph = sub.add_parser("graph", parents=[common], help="Print dependency edges")
     p_graph.set_defaults(func=cmd_graph)
 
     p_status = sub.add_parser("status", parents=[common], help="Show stamp status")
@@ -856,7 +847,9 @@ examples:
     )
     p_status.set_defaults(func=cmd_status)
 
-    p_forget = sub.add_parser("forget", parents=[common], help="Clear stamps / doit state")
+    p_forget = sub.add_parser(
+        "forget", parents=[common], help="Clear stamps / doit state"
+    )
     p_forget.add_argument(
         "positional_targets", nargs="*", metavar="STEP", help="Steps to forget"
     )

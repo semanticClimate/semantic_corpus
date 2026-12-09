@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import requests
 
 from semantic_corpus.core.exceptions import CorpusError
+from semantic_corpus.pipeline.flat_corpus import clusters_index_dir, phrases_index_dir
 
 TERMINAL_OK = frozenset({"resolved", "ambiguous", "missing"})
 STATUSES = frozenset({"resolved", "ambiguous", "missing", "error"})
@@ -63,7 +64,7 @@ def _scores_from_phrases_terms(
     scores: Dict[str, float] = {}
     displays: Dict[str, str] = {}
     n_papers_map: Dict[str, int] = {}
-    path = workdir / "phrases" / "phrases_terms.csv"
+    path = phrases_index_dir(workdir) / "phrases_terms.csv"
     if not path.is_file():
         return scores, displays, n_papers_map
     with open(path, "r", encoding="utf-8", newline="") as handle:
@@ -103,7 +104,7 @@ def _scores_from_phrase_caches(
 ) -> Tuple[Dict[str, float], Dict[str, str]]:
     scores: Dict[str, float] = {}
     displays: Dict[str, str] = {}
-    phrases_dir = workdir / "phrases"
+    phrases_dir = phrases_index_dir(workdir)
     if not phrases_dir.is_dir():
         return scores, displays
     for cache in sorted(phrases_dir.glob("*.json")):
@@ -148,7 +149,7 @@ def _document_ids_capped(workdir: Path, document_limit: Optional[int]) -> Option
     meta = Path(bag) / "data" / "metadata"
     ids = sorted(_paper_ids_from_metadata_dir(meta))
     if not ids:
-        clusters = _load_json(workdir / "clusters" / "clusters.json") or {}
+        clusters = _load_json(clusters_index_dir(workdir) / "clusters.json") or {}
         seen: set = set()
         for cluster in clusters.get("clusters") or []:
             for pid in cluster.get("paper_ids") or []:
@@ -190,7 +191,7 @@ def select_phrases(
 
     workdir = Path(workdir)
     demoted: set = set()
-    demoted_path = workdir / "clusters" / "demoted_terms.json"
+    demoted_path = clusters_index_dir(workdir) / "demoted_terms.json"
     if demoted_path.is_file():
         raw = _load_json(demoted_path) or {}
         terms = raw.get("terms") or raw.get("demoted") or []
@@ -233,9 +234,7 @@ def select_phrases(
             # If nothing was explicitly keep/exclude, don't filter by review table
             if saw_exclude_or_keep:
                 keep_papers = (
-                    reviewed
-                    if keep_papers is None
-                    else (keep_papers & reviewed)
+                    reviewed if keep_papers is None else (keep_papers & reviewed)
                 )
 
     scores: Dict[str, float] = {}
@@ -245,7 +244,7 @@ def select_phrases(
 
     use_clusters = source in {"auto", "clusters"}
     force_phrases = source == "phrases"
-    clusters_doc = _load_json(workdir / "clusters" / "clusters.json")
+    clusters_doc = _load_json(clusters_index_dir(workdir) / "clusters.json")
     if (
         use_clusters
         and not force_phrases
@@ -286,9 +285,7 @@ def select_phrases(
             phrase_source = "clean"
 
     filtered = [
-        (phrase, score)
-        for phrase, score in scores.items()
-        if score >= float(min_score)
+        (phrase, score) for phrase, score in scores.items() if score >= float(min_score)
     ]
     ranked = sorted(filtered, key=lambda kv: (-kv[1], kv[0]))[: int(max_entries)]
     candidates = []
@@ -382,15 +379,12 @@ def resolve_phrase_wikipedia(
 
         title = str(best.get("title") or "")
         pageid = best.get("pageid")
-        wiki_url = (
-            f"https://{lang}.wikipedia.org/wiki/"
-            + urllib.parse.quote(title.replace(" ", "_"))
+        wiki_url = f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(
+            title.replace(" ", "_")
         )
 
         # Ambiguous if several strong hits and no exact title match
-        exact = any(
-            str(h.get("title") or "").lower() == phrase_cmp for h in hits
-        )
+        exact = any(str(h.get("title") or "").lower() == phrase_cmp for h in hits)
         status = "resolved"
         if len(hits) > 1 and not exact:
             status = "ambiguous"
@@ -417,9 +411,8 @@ def resolve_phrase_wikipedia(
             pp = page.get("pageprops") or {}
             wikidata_id = pp.get("wikibase_item") or wikidata_id
 
-        wiki_url = (
-            f"https://{lang}.wikipedia.org/wiki/"
-            + urllib.parse.quote(str(title).replace(" ", "_"))
+        wiki_url = f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(
+            str(title).replace(" ", "_")
         )
         return {
             **base,
@@ -494,9 +487,7 @@ def build_encyclopedia(
             collect_phrase_context_sentences,
         )
 
-        contexts_by_phrase = collect_phrase_context_sentences(
-            workdir, selected_ids
-        )
+        contexts_by_phrase = collect_phrase_context_sentences(workdir, selected_ids)
 
     existing = load_entries(workdir) or {}
     by_phrase: Dict[str, Dict[str, Any]] = {}
@@ -590,9 +581,7 @@ def build_encyclopedia(
         "max_entries": int(max_entries),
         "min_score": float(min_score),
         "min_paper_count": int(min_paper_count),
-        "document_limit": (
-            int(document_limit) if document_limit is not None else None
-        ),
+        "document_limit": (int(document_limit) if document_limit is not None else None),
         "source": source,
         "phrase_source": phrase_source,
         "selected_count": len(selected_ids),
@@ -620,7 +609,9 @@ def build_encyclopedia(
     out_dir = encyclopedia_dir(workdir)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = entries_path(workdir)
-    path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     doc["entries_path"] = str(path.resolve())
 
     if write_html:
@@ -672,9 +663,7 @@ def encyclopedia_is_current(
     stored_doc_limit = params.get("document_limit")
     if (stored_doc_limit is None) != (document_limit is None):
         return False
-    if document_limit is not None and int(stored_doc_limit or 0) != int(
-        document_limit
-    ):
+    if document_limit is not None and int(stored_doc_limit or 0) != int(document_limit):
         return False
     if require_html:
         from semantic_corpus.cluster_review.encyclopedia_html import html_path

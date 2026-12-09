@@ -58,6 +58,8 @@ def find_metadata_dir(bag_root: Path) -> Path:
     """Locate metadata directory (BAGIT) or flat workdir with ``{id}.json``."""
     bag_root = Path(bag_root)
     candidates = [
+        # Current pipeline layout: data/packets/{id}.json
+        Path(bag_root, "data", "packets"),
         Path(bag_root, "data", "metadata"),
         Path(bag_root, "data", "data", "metadata"),
         Path(bag_root, "metadata"),
@@ -107,7 +109,8 @@ def _paper_ids_from_metadata_dir(metadata_dir: Path) -> List[str]:
             seen.add(pid)
             ids.append(pid)
     # Flat ``{id}.json`` (skip query/search sidecars)
-    skip = {"query", "search_results"}
+    # Workdir sidecars written by ``pipeline search`` are not papers.
+    skip = {"query", "search_results", "corpus"}
     for path in sorted(metadata_dir.glob("*.json")):
         if path.name.endswith("_metadata.json"):
             continue
@@ -156,7 +159,10 @@ def list_demo_corpora(project_root: Optional[Path] = None) -> Dict[str, Path]:
     found: Dict[str, Path] = {}
     for name, rel in DEMO_BAGIT_CORPORA.items():
         path = Path(root, rel)
-        if Path(path, "bagit.txt").is_file() or Path(path, "data", "bagit.txt").is_file():
+        if (
+            Path(path, "bagit.txt").is_file()
+            or Path(path, "data", "bagit.txt").is_file()
+        ):
             found[name] = path.resolve()
     return found
 
@@ -170,14 +176,14 @@ def load_flat_corpus(
     write_review_if_missing: bool = True,
 ) -> Dict[str, Any]:
     """Load a flat workdir corpus (``{id}.json`` / ``.xml`` / ``.pdf`` at root)."""
+    from semantic_corpus.corpus_review.relevance_scorer import score_paper_relevance
+    from semantic_corpus.corpus_review.review_schema import make_review_row
     from semantic_corpus.pipeline.flat_corpus import (
         find_best_xml,
         find_pdf,
         list_flat_paper_ids,
         load_paper_json,
     )
-    from semantic_corpus.corpus_review.relevance_scorer import score_paper_relevance
-    from semantic_corpus.corpus_review.review_schema import make_review_row
 
     corpus_dir = Path(corpus_dir)
     paper_ids = list_flat_paper_ids(corpus_dir)
@@ -343,17 +349,23 @@ def load_bagit_corpus(
             has_pdf = _paper_has_file(bag_root, paper_id, "pdf")
             # Also check nested documents path
             if not has_xml:
-                has_xml = Path(
-                    bag_root, "data", "data", "documents", "xml", f"{paper_id}.xml"
-                ).is_file() or Path(
-                    bag_root, "data", "documents", "xml", f"{paper_id}.xml"
-                ).is_file()
+                has_xml = (
+                    Path(
+                        bag_root, "data", "data", "documents", "xml", f"{paper_id}.xml"
+                    ).is_file()
+                    or Path(
+                        bag_root, "data", "documents", "xml", f"{paper_id}.xml"
+                    ).is_file()
+                )
             if not has_pdf:
-                has_pdf = Path(
-                    bag_root, "data", "data", "documents", "pdf", f"{paper_id}.pdf"
-                ).is_file() or Path(
-                    bag_root, "data", "documents", "pdf", f"{paper_id}.pdf"
-                ).is_file()
+                has_pdf = (
+                    Path(
+                        bag_root, "data", "data", "documents", "pdf", f"{paper_id}.pdf"
+                    ).is_file()
+                    or Path(
+                        bag_root, "data", "documents", "pdf", f"{paper_id}.pdf"
+                    ).is_file()
+                )
             score, matched = score_paper_relevance(
                 metadata, has_xml=(has_xml or has_html), has_pdf=has_pdf
             )
