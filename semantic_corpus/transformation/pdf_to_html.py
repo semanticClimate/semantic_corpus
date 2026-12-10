@@ -451,20 +451,44 @@ def convert_query_directory_pdfs(
     if not query_dir.is_dir():
         raise CorpusError(f"Query directory not found: {query_dir}")
 
-    pdf_files = sorted(query_dir.glob("*.pdf"))
-    if not pdf_files:
+    # Legacy layout: {id}.pdf beside search_results.json → {id}.html / {id}.xml.
+    # Flat packet layout (Europe PMC downloads since the pipeline merge):
+    # data/packets/{id}.pdf → {id}.pdf.html / {id}.pdf.xml, because {id}.xml
+    # there is reserved for the publisher's native XML.
+    jobs = []  # (pdf, html_out, xml_out, existing_html, existing_xml)
+    for pdf_path in sorted(query_dir.glob("*.pdf")):
+        html_path = query_dir / f"{pdf_path.stem}.html"
+        xml_path = query_dir / f"{pdf_path.stem}.xml"
+        jobs.append((pdf_path, html_path, xml_path, [html_path], [xml_path]))
+    packets = query_dir / "data" / "packets"
+    if packets.is_dir():
+        for pdf_path in sorted(packets.glob("*.pdf")):
+            stem = pdf_path.stem
+            html_path = packets / f"{stem}.pdf.html"
+            xml_path = packets / f"{stem}.pdf.xml"
+            jobs.append(
+                (
+                    pdf_path,
+                    html_path,
+                    xml_path,
+                    [html_path, packets / f"{stem}.html"],
+                    [xml_path, packets / f"{stem}.xml"],
+                )
+            )
+    if not jobs:
         return {}
 
     converter = docling_converter or get_docling_converter(do_ocr=do_ocr)
     converted: Dict[str, Dict[str, Optional[Path]]] = {}
 
-    for pdf_path in pdf_files:
+    for pdf_path, html_path, xml_path, have_html, have_xml in jobs:
         paper_id = pdf_path.stem
-        html_path = query_dir / f"{paper_id}.html"
-        xml_path = query_dir / f"{paper_id}.xml"
-
-        needs_html = generate_html and (overwrite or not html_path.exists())
-        needs_xml = generate_xml and (overwrite or not xml_path.exists())
+        needs_html = generate_html and (
+            overwrite or not any(p.exists() for p in have_html)
+        )
+        needs_xml = generate_xml and (
+            overwrite or not any(p.exists() for p in have_xml)
+        )
 
         if not needs_html and not needs_xml:
             converted[paper_id] = {

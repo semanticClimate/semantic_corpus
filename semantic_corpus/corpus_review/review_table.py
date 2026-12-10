@@ -20,14 +20,46 @@ from semantic_corpus.repositories._ids import get_result_paper_id, sanitize_pape
 from semantic_corpus.tools.metadata_processor import MetadataProcessor
 
 
+def _non_empty(path: Path) -> bool:
+    return path.is_file() and path.stat().st_size > 0
+
+
+def _document_dirs(base_dir: Path) -> List[Path]:
+    """Folders that may hold a paper's files, legacy first.
+
+    Downloads used to sit beside ``search_results.json``; since the pipeline
+    merge, Europe PMC (and the pipeline) write flat packets under
+    ``data/packets/``.
+    """
+    return [Path(base_dir), Path(base_dir, "data", "packets")]
+
+
+def _any_document(base_dir: Path, stems: List[str], suffixes: tuple) -> bool:
+    return any(
+        _non_empty(Path(folder, f"{stem}{suffix}"))
+        for folder in _document_dirs(base_dir)
+        for stem in stems
+        for suffix in suffixes
+    )
+
+
 def _paper_file_path(corpus_dir: Path, paper_id: str, ext: str) -> Path:
-    sub = ext
-    return Path(corpus_dir, "data", "documents", sub, f"{paper_id}.{ext}")
+    """BAGIT ``data/documents/<ext>/{id}.<ext>``, else a flat packet file."""
+    legacy = Path(corpus_dir, "data", "documents", ext, f"{paper_id}.{ext}")
+    if legacy.is_file():
+        return legacy
+    packets = Path(corpus_dir, "data", "packets")
+    names = [f"{paper_id}.{ext}"]
+    if ext in ("xml", "html"):
+        names.append(f"{paper_id}.pdf.{ext}")  # Docling output from the PDF
+    for name in names:
+        if _non_empty(packets / name):
+            return packets / name
+    return legacy
 
 
 def _paper_has_file(corpus_dir: Path, paper_id: str, ext: str) -> bool:
-    path = _paper_file_path(corpus_dir, paper_id, ext)
-    return path.is_file() and path.stat().st_size > 0
+    return _non_empty(_paper_file_path(corpus_dir, paper_id, ext))
 
 
 def build_review_rows_from_corpus(
@@ -191,10 +223,14 @@ def build_review_rows_from_search_results(
             )
 
         file_stems = [s for s in (paper_id, file_id, pmcid, pmid, identifier) if s]
-        has_xml = any(Path(xml_dir, f"{stem}.xml").is_file() for stem in file_stems)
-        has_html = any(Path(xml_dir, f"{stem}.html").is_file() for stem in file_stems)
-        pdf_candidates = [Path(xml_dir, f"{stem}.pdf") for stem in file_stems]
-        pdf_file = next((p for p in pdf_candidates if p.is_file()), None)
+        has_xml = _any_document(xml_dir, file_stems, (".xml", ".pdf.xml"))
+        has_html = _any_document(xml_dir, file_stems, (".html", ".pdf.html"))
+        pdf_candidates = [
+            Path(folder, f"{stem}.pdf")
+            for folder in _document_dirs(xml_dir)
+            for stem in file_stems
+        ]
+        pdf_file = next((p for p in pdf_candidates if _non_empty(p)), None)
         has_pdf = pdf_file is not None
         pdf_path = str(pdf_file) if pdf_file is not None else ""
         has_fulltext = has_xml or has_html
