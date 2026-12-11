@@ -99,16 +99,17 @@ If Europe PMC returns **503** (temporary nginx outage), wait and retry, or reuse
 
 ---
 
-### 2.2 CONICET (`conicet`)
+### 2.2 CONICET (`conicet`) — DSpace exemplar
 
 | Profile control | Declarative intent | Notes (today → target) |
 |-----------------|--------------------|-------------------------|
-| `capability` | `html_ir_search` | DSpace-style HTML search + item pages (in-tree scraper) |
+| `capability` | `html_ir_search` + **`dspace_discover`** (class **E**) | DSpace-style HTML search + item pages; filter syntax shared with other DSpace IRs — [dspace_syntax.md](dspace_syntax.md) |
 | `base_url` | CONICET Digital site root | Institutional IR |
-| `search_path` / `search_url` | Simple search endpoint | `query` + `rpp` style params today |
+| `search_path` / `search_url` | `/discover` | `query` + `rpp` today; + filter triples target |
 | `query_param` | `query` | Free text |
 | `boolean` | `degraded` \| `strip_wrapper` | Today: wrappers like quotes/`()` stripped; **not** full EPMC Boolean—profile must declare this |
-| `date_mode` | `unsupported` → later `local_filter` or remote if discovered | **Today dates are ignored** in adapter; declarative profile should warn if pilot sets dates |
+| `filters` | list of DSpace triples | Target: e.g. `type` / `equals` / `Tesis` — **not** inside `query_string` |
+| `date_mode` | `unsupported` → later facet filter or `local_filter` | **Today dates are ignored** in adapter; prefer DSpace date facet when mapped |
 | `rpp` / page size | min(limit, site cap) | e.g. cap 20 per request today |
 | `item_link_css_or_xpath` | hit list → item URLs | Declarative extractors (target) |
 | `metadata_map` | citation_* meta tags → fields | Title, date, PDF URL, handle → `paper_id` |
@@ -117,14 +118,32 @@ If Europe PMC returns **503** (temporary nginx outage), wait and retry, or reuse
 | `user_agent` | required honest UA | Scraping-sensitive |
 | `timing_hooks` | search HTML + per-item fetch | Usually slower than EPMC |
 
-**Pilot sketch:**
+**Pilot sketch (theses on climate justice — DSpace filter):**
+
+```yaml
+query_name: conicet_climate_justice_theses
+repository: conicet
+query_string: justicia climatica
+limit: 10
+formats: [pdf, metadata]
+timing: summary
+fail_fast: false
+corpus_name: conicet_climate_justice_theses
+# DSpace facet (target wire; see dspace_syntax.md)
+dspace:
+  filters:
+    - filtertype: type
+      filter_relational_operator: equals
+      filter: Tesis
+```
+
+**Pilot sketch (simple text only — works with today’s adapter):**
 
 ```yaml
 query_name: conicet_cambio_climatico
 repository: conicet
 query_string: cambio climatico
 limit: 10
-# start_date / end_date: omit until profile date_mode supports them
 formats: [pdf, metadata]
 timing: summary
 fail_fast: false

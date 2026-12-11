@@ -18,6 +18,7 @@ What each in-tree adapter actually does with `query` / pilot `query_string` toda
 | **B — free-text search param** | `q` / `query` / `search` = bag of words or phrase | Partial or none; often AND-ish |
 | **C — free-text + strip wrappers** | Same as B after `strip("()\"' ")` | **Degraded** — EPMC-style `(…) OR …` broken |
 | **D — path / local match** | Query in URL path and/or client-side term filter | Not real boolean |
+| **E — DSpace discover** | `/discover` + `query` + **filter triples** (`filtertype` / `filter_relational_operator` / `filter`) | Text search degraded; **facets** for type/date/author — see [dspace_syntax.md](dspace_syntax.md) |
 
 ---
 
@@ -29,9 +30,10 @@ What each in-tree adapter actually does with `query` / pilot `query_string` toda
 | **arXiv** | A | `search_query=`; optional `(query) AND (cat:x OR cat:y)` | Via arXiv DSL / not pilot dates in adapter | **Native** (arXiv Lucene-like: `ti:`, `au:`, `AND`/`OR`) | Categories via kwargs |
 | **OpenAlex** | B (+ filters) | `search=` free text; dates as `filter=from_publication_date:…,to_publication_date:…` | **Yes** (separate filters) | Soft / relevance search — **not** EPMC boolean | Good for simple keywords |
 | **SciELO** | B | `q=` + `count`/`from`/`output`/`format` | **Ignored** | Untyped free text (portal) | No stable date API in adapter |
-| **CONICET** | C | `query=` + `rpp` on `/discover` | **Ignored** | **Degraded** (wrappers stripped) | DSpace-style HTML |
-| **Kerwa** | C | `query=` + `rpp` (+ kwargs) | via kwargs if any | **Degraded** | Same strip pattern as CONICET |
-| **UChile** | C | `query=` + `rpp` | — | **Degraded** | Same strip |
+| **CONICET** | C + **E** | `query=` + `rpp` on `/discover`; target: DSpace **filter triples** (e.g. `type`=`Tesis`) | **Ignored** today | **Degraded** text; facets via filters | Reference DSpace IR — [dspace_syntax.md](dspace_syntax.md) |
+| **Kerwa** | C (+ E if DSpace) | `query=` + `rpp` (+ kwargs) | via kwargs if any | **Degraded** | Same strip; reuse E filters when site is DSpace |
+| **UChile** | C (+ E if DSpace) | `query=` + `rpp` | — | **Degraded** | Same strip; E when applicable |
+
 | **UNAL** | C | REST `query=` + `size`; HTML fallback `query` + `spc.rpp` | kwargs | **Degraded** | Strip then REST/HTML |
 | **UNAM** | C | `q=` | kwargs | **Degraded** | Strip |
 | **USP** | C | `search[]=` + optional `filter[]` (faculty / thesis vs papers) | — | **Degraded** strip; filters are **structured**, not boolean text | Good candidate for structured simple query |
@@ -68,6 +70,7 @@ So: **simple keyword / single-phrase + external dates + limit** is the unificati
 | `A OR B` | EPMC/arXiv native; OpenAlex ≈ weaker; IRs → two searches + merge **or** refuse |
 | `A AND B` | Native where supported; IRs ≈ space-separated (implicit AND) if lucky |
 | Fielded (`HAS_FT:Y`, `ti:`, OpenAlex filters) | Profile-specific extras, not shared `query_string` |
+| Document type / author / date **facets** on DSpace | Class **E** filter triples — [dspace_syntax.md](dspace_syntax.md) |
 | Redalyc path encoding / USP `filter[]` | Profile structured params |
 
 ---

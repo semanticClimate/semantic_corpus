@@ -57,9 +57,11 @@ Existing adapters under `semantic_corpus/repositories/` (EPMC, OpenAlex, SciELO,
 ## Docs
 
 - **Content stream (MediaWiki templates):** [content_stream_template.md](content_stream_template.md) · sources in [`templates/mediawiki/`](../../../semantic_corpus/repositories/templates/mediawiki/)  
+- **DSpace discover / filter syntax** (CONICET exemplar; reusable IR class): [dspace_syntax.md](dspace_syntax.md)  
 - **Strategy** (declarative engine, pygetpapers succession, HTTP states, timing): [strategy.md](strategy.md)  
 - **Three target examples** (EPMC, CONICET, Shodhganga): [target_examples.md](target_examples.md)  
 - **Declarative controls** for those three: [declarative_controls.md](declarative_controls.md)  
+- **Query schemas** (capability classes A–E): [query_schemas.md](query_schemas.md)  
 - **Team demo** (EPMC limit-2 CLI): [epmc_declarative_demo.md](epmc_declarative_demo.md)  
 - **Module docs** (source lists): [`semantic_corpus/repositories/docs/`](../../../semantic_corpus/repositories/docs/) — [latin_america.md](../../../semantic_corpus/repositories/docs/latin_america.md), [south_asia.md](../../../semantic_corpus/repositories/docs/south_asia.md)  
 - **Transport / schema** (cross-module): [transport_format.md](../../transport_format.md)

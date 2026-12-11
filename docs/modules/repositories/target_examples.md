@@ -13,7 +13,7 @@ For design, docs, timing demos, and JOSS evidence we standardise on **three targ
 | # | Profile id | Source | Region / role | Why it is a target example |
 |---|------------|--------|---------------|----------------------------|
 | 1 | `epmc` / Europe PMC | [Europe PMC](https://europepmc.org/) | Global OA articles (API-friendly) | pygetpapers-strong; Boolean + dates; reference for declarative search and corpus hand-off |
-| 2 | `conicet` / CONICET | CONICET digital / DSpace-style IR ([adapter in tree](../../../semantic_corpus/repositories/conicet.py)) | Latin America / Argentina | Existing GS adapter; institutional / national research outputs; stress HTML/IR realities (e.g. 403, pagination) vs pure REST |
+| 2 | `conicet` / CONICET | CONICET digital / **DSpace** IR ([adapter in tree](../../../semantic_corpus/repositories/conicet.py)) | Latin America / Argentina | Existing adapter; **exemplar for DSpace discover + filter triples** ([dspace_syntax.md](dspace_syntax.md)); institutional outputs; HTML/IR realities vs pure REST |
 | 3 | `shodhganga` / Shodhganga | [Shodhganga](https://shodhganga.inflibnet.ac.in/) (INFLIBNET) | South Asia / India **PhD theses** | Planned expansion; thesis-shaped personal corpora; see [south_asia.md](south_asia.md) |
 
 ```mermaid

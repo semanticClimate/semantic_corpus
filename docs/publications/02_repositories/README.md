@@ -14,8 +14,8 @@ A **declarative** approach to **document downloading, cleaning, and structuring*
 
 - [modules/repositories/overview.md](../../modules/repositories/overview.md)  
 - [modules/repositories/strategy.md](../../modules/repositories/strategy.md)  
-- [modules/repositories/content_stream_template.md](../../modules/repositories/content_stream_template.md)
-
+- [modules/repositories/content_stream_template.md](../../modules/repositories/content_stream_template.md)  
+- [modules/repositories/dspace_syntax.md](../../modules/repositories/dspace_syntax.md) — DSpace discover/filters (CONICET exemplar)
 ## Slack blurb (optional)
 
 > JOSS paper in planning: declarative repository harvest → clean/structure → content stream (lead: Larisa). Looking for demo pilots and co-authors familiar with EPMC or institutional OA sources.
