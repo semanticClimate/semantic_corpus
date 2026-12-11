@@ -43,6 +43,6 @@ SC believes that public scientific knowledge should be enhanced, human readable/
  * 2024 Egon and PMR protoype MediaWiki for IPCC KG (**slide**) 
  * 2026 SW+LO announce ClimateKG (?? **slide** ??)
  * 2026 AMI framework for scoping KGs **slide**
-   - Neel AR6 captions + glossary => 1200 * 900 bipartiteKG **slide**
+   - Neel AR6 captions + glossary => 1310 * 920 bipartiteKG **slide**
    - Larisa clustering/KGs for Argentine climate science **slide**
  * 2026 OKFN sponsor chatbot for Climate Academy and IPCC sources Aleena and Udita **slide**
