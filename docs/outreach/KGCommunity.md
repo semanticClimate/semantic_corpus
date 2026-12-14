@@ -37,12 +37,13 @@ SC believes that public scientific knowledge should be enhanced, human readable/
  
 ## Story 2019-2026:
 
+ (OK = we have a slide)
  * 2019 Gita and Peter co-found semantic climate.   
  * 2020 IPCC AR6 WG1/2/3 and SR/OCC/CCL/15 -> html_with_ids 
- * 2021 Simon IPCC Glossary + Wikipedia => 500 pp book (Simon) (**slide**) => KG (Shweata) (**slide**)
- * 2024 Egon and PMR protoype MediaWiki for IPCC KG (**slide**) 
- * 2026 SW+LO announce ClimateKG (?? **slide** ??)
- * 2026 AMI framework for scoping KGs **slide**
-   - Neel AR6 captions + glossary => 1310 * 920 bipartiteKG **slide**
-   - Larisa clustering/KGs for Argentine climate science **slide**
- * 2026 OKFN sponsor chatbot for Climate Academy and IPCC sources Aleena and Udita **slide**
+ * 2021 Simon IPCC Glossary + Wikipedia => 500 pp book (Simon) (**slide**) (OK)  => KG (Shweata) (**slide**) (OK)
+ * 2024 Egon and PMR protoype MediaWiki for IPCC KG (**slide**) ?OK (PMR)
+ * 2026 SW+LO announce ClimateKG (?? **slide** ??) OK
+ * 2026 AMI framework for scoping KGs **slide** PMR to create
+   - Neel AR6 captions + glossary => 1310 * 920 bipartiteKG **slide** (OK) 
+   - Larisa clustering/KGs for Argentine climate science **slide** (OK)
+ * 2026 OKFN sponsor chatbot for Climate Academy and IPCC sources Aleena and Udita **slide** OK - Renu
