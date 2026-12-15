@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d6" for="edge" attr.name="edge_type" attr.type="string"/>
+<key id="d5" for="node" attr.name="text" attr.type="string"/>
+<key id="d4" for="node" attr.name="citation_label" attr.type="string"/>
+<key id="d3" for="node" attr.name="paper_id" attr.type="string"/>
+<key id="d2" for="node" attr.name="label" attr.type="string"/>
+<key id="d1" for="node" attr.name="node_type" attr.type="string"/>
+<key id="d0" for="node" attr.name="bipartite" attr.type="long"/>
+<graph edgedefault="undirected"><node id="adaptation">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">adaptation</data>
+</node>
+<node id="biodiversity">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">biodiversity</data>
+</node>
+<node id="climate change">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">climate change</data>
+</node>
+<node id="climate refugia">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">climate refugia</data>
+</node>
+<node id="ecosystem services">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">ecosystem services</data>
+</node>
+<node id="ecosystem-based adaptation">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">ecosystem-based adaptation</data>
+</node>
+<node id="freshwater ecosystems">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">freshwater ecosystems</data>
+</node>
+<node id="habitat connectivity">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">habitat connectivity</data>
+</node>
+<node id="maladaptation">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">maladaptation</data>
+</node>
+<node id="residual risk">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">residual risk</data>
+</node>
+<node id="river flow">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">river flow</data>
+</node>
+<node id="vulnerable people">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">vulnerable people</data>
+</node>
+<node id="water-related adaptation">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">water-related adaptation</data>
+</node>
+<node id="wetland">
+  <data key="d0">0</data>
+  <data key="d1">term</data>
+  <data key="d2">wetland</data>
+</node>
+<node id="ipcc_ar6_wgii_ch02#figcaption-001">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-001</data>
+  <data key="d3">ipcc_ar6_wgii_ch02</data>
+  <data key="d4">IPCC AR6 WGII Chapter 2 (2022)</data>
+  <data key="d5">Figure 2.1 | Overview of observed impacts of climate change on terrestrial and freshwater ecosystems, including species range shifts, phenology changes, and ris</data>
+</node>
+<node id="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-002</data>
+  <data key="d3">ipcc_ar6_wgii_ch02</data>
+  <data key="d4">IPCC AR6 WGII Chapter 2 (2022)</data>
+  <data key="d5">Figure 2.3 | Changes in freshwater ecosystems and river flow under warming, with implications for aquatic biodiversity, wetland integrity, and water-related eco</data>
+</node>
+<node id="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-003</data>
+  <data key="d3">ipcc_ar6_wgii_ch02</data>
+  <data key="d4">IPCC AR6 WGII Chapter 2 (2022)</data>
+  <data key="d5">Figure 2.x (adaptation summary) | Ecosystem-based adaptation and protection of climate refugia can increase resilience of biodiversity and ecosystem services; r</data>
+</node>
+<node id="ipcc_ar6_wgii_ch04#figcaption-001">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-001</data>
+  <data key="d3">ipcc_ar6_wgii_ch04</data>
+  <data key="d4">IPCC AR6 WGII Chapter 4 (2022)</data>
+  <data key="d5">Figure 4.27 | Top panel: location of case studies of water-related adaptation responses (996 data points from 319 studies). In these data points, at least one p</data>
+</node>
+<node id="ipcc_ar6_wgii_ch04#figcaption-002">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-002</data>
+  <data key="d3">ipcc_ar6_wgii_ch04</data>
+  <data key="d4">IPCC AR6 WGII Chapter 4 (2022)</data>
+  <data key="d5">Figure 4.28 | Projected effectiveness of adaptation options in returning the system to a study-specific baseline state relative to the projected climate impact,</data>
+</node>
+<node id="ipcc_ar6_wgii_ch04#figcaption-003">
+  <data key="d0">1</data>
+  <data key="d1">caption</data>
+  <data key="d2">figcaption-003</data>
+  <data key="d3">ipcc_ar6_wgii_ch04</data>
+  <data key="d4">IPCC AR6 WGII Chapter 4 (2022)</data>
+  <data key="d5">Figure 4.31 | Examples of regional studies where communities experienced negative impacts despite or beyond implemented adaptation. Panels indicate the climate </data>
+</node>
+<edge source="adaptation" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="adaptation" target="ipcc_ar6_wgii_ch04#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="adaptation" target="ipcc_ar6_wgii_ch04#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="adaptation" target="ipcc_ar6_wgii_ch04#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="biodiversity" target="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="biodiversity" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="climate change" target="ipcc_ar6_wgii_ch02#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="climate refugia" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="ecosystem services" target="ipcc_ar6_wgii_ch02#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="ecosystem services" target="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="ecosystem services" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="ecosystem-based adaptation" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="freshwater ecosystems" target="ipcc_ar6_wgii_ch02#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="freshwater ecosystems" target="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="habitat connectivity" target="ipcc_ar6_wgii_ch02#figcaption-003">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="maladaptation" target="ipcc_ar6_wgii_ch04#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="residual risk" target="ipcc_ar6_wgii_ch04#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="river flow" target="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="vulnerable people" target="ipcc_ar6_wgii_ch04#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="water-related adaptation" target="ipcc_ar6_wgii_ch04#figcaption-001">
+  <data key="d6">occurs_in</data>
+</edge>
+<edge source="wetland" target="ipcc_ar6_wgii_ch02#figcaption-002">
+  <data key="d6">occurs_in</data>
+</edge>
+</graph></graphml>
