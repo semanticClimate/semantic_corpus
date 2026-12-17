@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2215-38962026000200008",
+  "phrases": [
+    {
+      "phrase": "agradecimientos agradecemos",
+      "display": "Agradecimientos Agradecemos",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "conclusiones los",
+      "display": "Conclusiones Los",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "pimienta barrios",
+      "display": "Pimienta Barrios",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "control company",
+      "display": "Control Company",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "estados unidos",
+      "display": "Estados Unidos",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "lorena vargas",
+      "display": "Lorena Vargas",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "pionner ohaus",
+      "display": "Pionner Ohaus",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "figura",
+      "display": "Figura",
+      "score": 1.13,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "sbn",
+      "display": "SBN",
+      "score": 1.12,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "agave",
+      "display": "Agave",
+      "score": 1.07,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "epidermis",
+      "score": 0.0549,
+      "channel": "tfidf",
+      "display": "epidermis"
+    },
+    {
+      "phrase": "estomas",
+      "score": 0.0441,
+      "channel": "tfidf",
+      "display": "estomas"
+    },
+    {
+      "phrase": "nopal",
+      "score": 0.0423,
+      "channel": "tfidf",
+      "display": "Nopal"
+    },
+    {
+      "phrase": "grosor",
+      "score": 0.0417,
+      "channel": "tfidf",
+      "display": "Grosor"
+    },
+    {
+      "phrase": "sábila",
+      "score": 0.041,
+      "channel": "tfidf",
+      "display": "Sábila"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

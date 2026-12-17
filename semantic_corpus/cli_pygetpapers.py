@@ -12,12 +12,10 @@ Usage examples (quoting preserved by the shell until argparse):
 
 from __future__ import annotations
 
-import argparse
 import shlex
 import sys
 from dataclasses import dataclass, field
 from typing import List, Optional, Sequence
-
 
 # Flags we understand from pygetpapers → semantic_corpus
 _SUPPORTED = {
@@ -102,9 +100,7 @@ def _tokenize_tokens(raw: Sequence[str]) -> List[str]:
     # Drop a leading bare "--" (common when users write: --pygetpapers -- -q ...)
     if tokens and tokens[0] == "--":
         tokens = tokens[1:]
-    if len(tokens) == 1 and (
-        " " in tokens[0] or tokens[0].startswith("pygetpapers")
-    ):
+    if len(tokens) == 1 and (" " in tokens[0] or tokens[0].startswith("pygetpapers")):
         tokens = shlex.split(tokens[0])
     # Drop leading binary name if pasted
     if tokens and tokens[0] in ("pygetpapers", "pygetpapers.py"):

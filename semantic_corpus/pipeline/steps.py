@@ -61,7 +61,7 @@ STEP_DOCS: Dict[str, str] = {
     ),
     "mediawiki": (
         "Export encyclopedia entries as MediaWiki pages → "
-        "encyclopedia/mediawiki/import.xml (+ pages/*.wiki); offline"
+        "encyclopedia/mediawiki/import.xml (+ pages/*.wiki, preview/*.html); offline"
     ),
 }
 

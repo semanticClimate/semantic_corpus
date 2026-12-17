@@ -1,0 +1,108 @@
+{
+  "paper_id": "S1850-66662026000100064",
+  "phrases": [
+    {
+      "phrase": "desarrollo sostenible",
+      "display": "Desarrollo Sostenible",
+      "score": 1.7,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "prosser bravo",
+      "display": "Prosser Bravo",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "antofagasta and calama",
+      "display": "Antofagasta and Calama",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "en calama",
+      "display": "En Calama",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "bernadita valenzuela guerrero",
+      "display": "Bernadita Valenzuela Guerrero",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "environmental education",
+      "display": "Environmental Education",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "tatiana morales silva",
+      "display": "Tatiana Morales Silva",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "calama",
+      "display": "CALAMA",
+      "score": 1.25,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "antofagasta",
+      "display": "Antofagasta",
+      "score": 1.22,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "ods",
+      "display": "ODS",
+      "score": 1.14,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "representaciones",
+      "score": 0.0467,
+      "channel": "tfidf",
+      "display": "Representaciones"
+    },
+    {
+      "phrase": "estudiantes",
+      "score": 0.0398,
+      "channel": "tfidf",
+      "display": "ESTUDIANTES"
+    },
+    {
+      "phrase": "educación",
+      "score": 0.0383,
+      "channel": "tfidf",
+      "display": "Educación"
+    },
+    {
+      "phrase": "des",
+      "score": 0.0373,
+      "channel": "tfidf",
+      "display": "des"
+    },
+    {
+      "phrase": "educación ambiental",
+      "score": 0.0366,
+      "channel": "tfidf",
+      "display": "Educación Ambiental"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

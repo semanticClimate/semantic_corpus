@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock
 
-import pytest
 import requests
 
 from semantic_corpus.repositories.epmc_streams import (
@@ -44,6 +42,7 @@ def test_xml_500_is_logged_stream_stays_active(tmp_path: Path, monkeypatch):
         "_download_pdf",
         lambda self, *a, **k: _GOOD_PDF,
     )
+
     def _fake_docling(pdf, xml, **k):
         Path(xml).parent.mkdir(parents=True, exist_ok=True)
         Path(xml).write_bytes(_GOOD_XML)
@@ -136,16 +135,12 @@ def test_skip_existing_xml_and_pdf_no_network(tmp_path: Path, monkeypatch):
     pkt.mkdir(parents=True)
     (pkt / "PMC9.xml").write_bytes(_GOOD_XML)
     (pkt / "PMC9.pdf").write_bytes(_GOOD_PDF)
-    (pkt / "PMC9.json").write_text(
-        '{"pmcid":"PMC9","abstract":"x"}', encoding="utf-8"
-    )
+    (pkt / "PMC9.json").write_text('{"pmcid":"PMC9","abstract":"x"}', encoding="utf-8")
 
     def _boom(*a, **k):
         raise AssertionError("network should not be called when files exist")
 
-    monkeypatch.setattr(
-        "semantic_corpus.repositories.europe_pmc.requests.get", _boom
-    )
+    monkeypatch.setattr("semantic_corpus.repositories.europe_pmc.requests.get", _boom)
     monkeypatch.setattr(EuropePMCRepository, "_download_pdf", _boom)
 
     board = EpmcStreamBoard()

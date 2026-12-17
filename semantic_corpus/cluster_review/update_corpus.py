@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from semantic_corpus.cluster_review.step1 import (
-    find_metadata_dir,
     find_review_table,
     load_bagit_corpus,
     resolve_bagit_root,
@@ -226,17 +225,12 @@ def update_bagit_formats(
                 dest.unlink(missing_ok=True)
                 replaced_invalid += 1
 
-            if (
-                not force
-                and is_valid_pdf(dest, min_bytes=min_pdf_bytes)
-            ):
+            if not force and is_valid_pdf(dest, min_bytes=min_pdf_bytes):
                 status = "skipped"
                 skipped += 1
             else:
                 if not pmcid:
-                    raise CorpusError(
-                        f"Cannot derive PMCID from paper_id {paper_id!r}"
-                    )
+                    raise CorpusError(f"Cannot derive PMCID from paper_id {paper_id!r}")
                 _download_europe_pmc_pdf(pmcid, dest)
                 if not is_valid_pdf(dest, min_bytes=min_pdf_bytes):
                     if dest.is_file():

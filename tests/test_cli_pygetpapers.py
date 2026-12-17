@@ -50,9 +50,7 @@ class TestParsePygetpapers:
         assert any("search only" in w for w in t.warnings)
 
     def test_pasted_command_string(self) -> None:
-        t = parse_pygetpapers_argv(
-            ['pygetpapers -q "AMOC AND India" -k 50 -o out -x']
-        )
+        t = parse_pygetpapers_argv(['pygetpapers -q "AMOC AND India" -k 50 -o out -x'])
         assert t.query == "AMOC AND India"
         assert t.limit == 50
         assert t.formats == ["xml"]
@@ -85,9 +83,7 @@ class TestRunTranslation:
             calls["limit"] = args.limit
             calls["output"] = args.output
 
-        monkeypatch.setattr(
-            "semantic_corpus.cli.search_papers_command", fake_search
-        )
+        monkeypatch.setattr("semantic_corpus.cli.search_papers_command", fake_search)
         code = run_pygetpapers_translation(
             ["-q", "AMOC AND India", "-k", "3", "-o", str(temp_dir), "-n"]
         )

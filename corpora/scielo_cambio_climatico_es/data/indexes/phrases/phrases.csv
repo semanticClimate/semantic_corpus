@@ -1,0 +1,151 @@
+paper_id,rank,phrase,display,score,channel,source
+S1317-05702026000100132,1,desarrollo sostenible,Desarrollo Sostenible,1.9,uppercase,extracted
+S1317-05702026000100132,2,secretaria general comunidad andina,Secretaria General Comunidad Andina,1.3,uppercase,extracted
+S1317-05702026000100132,3,parlamento europeo,Parlamento Europeo,1.3,uppercase,extracted
+S1317-05702026000100132,4,parques nacionales naturales,Parques Nacionales Naturales,1.2,uppercase,extracted
+S1317-05702026000100132,5,plan regional integral,Plan Regional Integral,1.2,uppercase,extracted
+S1317-05702026000100132,6,desarrollo rural,Desarrollo Rural,1.2,uppercase,extracted
+S1317-05702026000100132,7,en colombia,En Colombia,1.2,uppercase,extracted
+S1317-05702026000100132,8,car,CAR,1.56,uppercase,extracted
+S1317-05702026000100132,9,colombia,Colombia,1.21,uppercase,extracted
+S1317-05702026000100132,10,or,OR,1.18,uppercase,extracted
+S1317-05702026000100132,11,páramos,Páramos,0.046,tfidf,extracted
+S1317-05702026000100132,12,reconversión,Reconversión,0.0401,tfidf,extracted
+S1317-05702026000100132,13,páramo,Páramo,0.0388,tfidf,extracted
+S1317-05702026000100132,14,reconversión productiva,Reconversión productiva,0.0376,tfidf,extracted
+S1317-05702026000100132,15,agricultura precisión,agricultura precisión,0.0361,tfidf,extracted
+S1850-66662026000100064,1,desarrollo sostenible,Desarrollo Sostenible,1.7,uppercase,extracted
+S1850-66662026000100064,2,prosser bravo,Prosser Bravo,1.3,uppercase,extracted
+S1850-66662026000100064,3,antofagasta and calama,Antofagasta and Calama,1.2,uppercase,extracted
+S1850-66662026000100064,4,en calama,En Calama,1.2,uppercase,extracted
+S1850-66662026000100064,5,bernadita valenzuela guerrero,Bernadita Valenzuela Guerrero,1.1,uppercase,extracted
+S1850-66662026000100064,6,environmental education,Environmental Education,1.1,uppercase,extracted
+S1850-66662026000100064,7,tatiana morales silva,Tatiana Morales Silva,1.1,uppercase,extracted
+S1850-66662026000100064,8,calama,CALAMA,1.25,uppercase,extracted
+S1850-66662026000100064,9,antofagasta,Antofagasta,1.22,uppercase,extracted
+S1850-66662026000100064,10,ods,ODS,1.14,uppercase,extracted
+S1850-66662026000100064,11,representaciones,Representaciones,0.0467,tfidf,extracted
+S1850-66662026000100064,12,estudiantes,ESTUDIANTES,0.0398,tfidf,extracted
+S1850-66662026000100064,13,educación,Educación,0.0383,tfidf,extracted
+S1850-66662026000100064,14,des,des,0.0373,tfidf,extracted
+S1850-66662026000100064,15,educación ambiental,Educación Ambiental,0.0366,tfidf,extracted
+S2215-38962026000100009,1,puerto viejo,Puerto Viejo,3.1,uppercase,extracted
+S2215-38962026000100009,2,costa rica,Costa Rica,2.3,uppercase,extracted
+S2215-38962026000100009,3,caribe sur,Caribe Sur,1.9,uppercase,extracted
+S2215-38962026000100009,4,universidad nacional,Universidad Nacional,1.6,uppercase,extracted
+S2215-38962026000100009,5,en puerto viejo,En Puerto Viejo,1.4,uppercase,extracted
+S2215-38962026000100009,6,en manzanillo,En Manzanillo,1.3,uppercase,extracted
+S2215-38962026000100009,7,southern caribbean,Southern Caribbean,1.2,uppercase,extracted
+S2215-38962026000100009,8,gandoca,Gandoca,1.3,uppercase,extracted
+S2215-38962026000100009,9,manzanillo,Manzanillo,1.3,uppercase,extracted
+S2215-38962026000100009,10,puerto,Puerto,1.27,uppercase,extracted
+S2215-38962026000100009,11,erosión costera,Erosión costera,0.0503,tfidf,extracted
+S2215-38962026000100009,12,costera,costera,0.0485,tfidf,extracted
+S2215-38962026000100009,13,playa,playa,0.0479,tfidf,extracted
+S2215-38962026000100009,14,erosión,Erosión,0.046,tfidf,extracted
+S2215-38962026000100009,15,viejo,Viejo,0.0414,tfidf,extracted
+S2215-38962026000200002,1,costa rica,Costa Rica,2.7,uppercase,extracted
+S2215-38962026000200002,2,servicios forestales,Servicios Forestales,1.3,uppercase,extracted
+S2215-38962026000200002,3,universidad nacional,Universidad Nacional,1.3,uppercase,extracted
+S2215-38962026000200002,4,durbin watson,Durbin Watson,1.2,uppercase,extracted
+S2215-38962026000200002,5,fuste ramas,Fuste Ramas,1.2,uppercase,extracted
+S2215-38962026000200002,6,king in costa rica william fonseca,King in Costa Rica William Fonseca,1.1,uppercase,extracted
+S2215-38962026000200002,7,mount makiling forest reserve,Mount Makiling Forest Reserve,1.1,uppercase,extracted
+S2215-38962026000200002,8,dap,DAP,1.36,uppercase,extracted
+S2215-38962026000200002,9,costa,Costa,1.21,uppercase,extracted
+S2215-38962026000200002,10,rica,Rica,1.21,uppercase,extracted
+S2215-38962026000200002,11,biomasa,Biomasa,0.0522,tfidf,extracted
+S2215-38962026000200002,12,carbono,Carbono,0.0458,tfidf,extracted
+S2215-38962026000200002,13,biomasa carbono,biomasa carbono,0.045,tfidf,extracted
+S2215-38962026000200002,14,fuste,Fuste,0.045,tfidf,extracted
+S2215-38962026000200002,15,árbol,árbol,0.0444,tfidf,extracted
+S2215-38962026000200008,1,agradecimientos agradecemos,Agradecimientos Agradecemos,1.1,uppercase,extracted
+S2215-38962026000200008,2,conclusiones los,Conclusiones Los,1.1,uppercase,extracted
+S2215-38962026000200008,3,pimienta barrios,Pimienta Barrios,1.1,uppercase,extracted
+S2215-38962026000200008,4,control company,Control Company,1.1,uppercase,extracted
+S2215-38962026000200008,5,estados unidos,Estados Unidos,1.1,uppercase,extracted
+S2215-38962026000200008,6,lorena vargas,Lorena Vargas,1.1,uppercase,extracted
+S2215-38962026000200008,7,pionner ohaus,Pionner Ohaus,1.1,uppercase,extracted
+S2215-38962026000200008,8,figura,Figura,1.13,uppercase,extracted
+S2215-38962026000200008,9,sbn,SBN,1.12,uppercase,extracted
+S2215-38962026000200008,10,agave,Agave,1.07,uppercase,extracted
+S2215-38962026000200008,11,epidermis,epidermis,0.0549,tfidf,extracted
+S2215-38962026000200008,12,estomas,estomas,0.0441,tfidf,extracted
+S2215-38962026000200008,13,nopal,Nopal,0.0423,tfidf,extracted
+S2215-38962026000200008,14,grosor,Grosor,0.0417,tfidf,extracted
+S2215-38962026000200008,15,sábila,Sábila,0.041,tfidf,extracted
+S2250-61012026000100201,1,greenhouse sense and control kit,Greenhouse Sense and Control Kit,1.7,uppercase,extracted
+S2250-61012026000100201,2,green house and sense control kit,Green House and Sense Control Kit,1.2,uppercase,extracted
+S2250-61012026000100201,3,desarrollo sostenible,Desarrollo Sostenible,1.2,uppercase,extracted
+S2250-61012026000100201,4,huerto automatizado importancia,Huerto Automatizado Importancia,1.1,uppercase,extracted
+S2250-61012026000100201,5,huertos automatizados opiniones,Huertos Automatizados Opiniones,1.1,uppercase,extracted
+S2250-61012026000100201,6,percepciones percepciones,Percepciones Percepciones,1.1,uppercase,extracted
+S2250-61012026000100201,7,universidad metropolitana,Universidad Metropolitana,1.1,uppercase,extracted
+S2250-61012026000100201,8,gsck,GSCK,1.28,uppercase,extracted
+S2250-61012026000100201,9,control,Control,1.09,uppercase,extracted
+S2250-61012026000100201,10,kit,Kit,1.09,uppercase,extracted
+S2250-61012026000100201,11,huertos,Huertos,0.0559,tfidf,extracted
+S2250-61012026000100201,12,estudiantes,estudiantes,0.0551,tfidf,extracted
+S2250-61012026000100201,13,automatizados,Automatizados,0.0551,tfidf,extracted
+S2250-61012026000100201,14,huertos automatizados,Huertos Automatizados,0.0542,tfidf,extracted
+S2250-61012026000100201,15,estudiantado,estudiantado,0.0485,tfidf,extracted
+S2697-36502026000100160,1,la figura,La Figura,1.5,uppercase,extracted
+S2697-36502026000100160,2,universidad nacional federico villarreal,Universidad Nacional Federico Villarreal,1.3,uppercase,extracted
+S2697-36502026000100160,3,convergencia temperatura tendencia,Convergencia Temperatura Tendencia,1.1,uppercase,extracted
+S2697-36502026000100160,4,cristian german hinojosa pedraza,Cristian German Hinojosa Pedraza,1.1,uppercase,extracted
+S2697-36502026000100160,5,soil adjusted vegetation index,Soil Adjusted Vegetation Index,1.1,uppercase,extracted
+S2697-36502026000100160,6,andean shrubland ecosystem,Andean Shrubland Ecosystem,1.1,uppercase,extracted
+S2697-36502026000100160,7,effects of climate change,Effects of Climate Change,1.1,uppercase,extracted
+S2697-36502026000100160,8,savi,SAVI,1.62,uppercase,extracted
+S2697-36502026000100160,9,figura,Figura,1.06,uppercase,extracted
+S2697-36502026000100160,10,lima,Lima,1.05,uppercase,extracted
+S2697-36502026000100160,11,matorral,matorral,0.0541,tfidf,extracted
+S2697-36502026000100160,12,andino,andino,0.0541,tfidf,extracted
+S2697-36502026000100160,13,matorral andino,matorral andino,0.0537,tfidf,extracted
+S2697-36502026000100160,14,precipitación,Precipitación,0.0472,tfidf,extracted
+S2697-36502026000100160,15,ecosistema,ecosistema,0.0431,tfidf,extracted
+S2739-00632026000403025,1,obando zegarra,Obando Zegarra,1.4,uppercase,extracted
+S2739-00632026000403025,2,van praag,Van Praag,1.4,uppercase,extracted
+S2739-00632026000403025,3,web of science,Web of Science,1.3,uppercase,extracted
+S2739-00632026000403025,4,latin america,Latin America,1.2,uppercase,extracted
+S2739-00632026000403025,5,nadia valentina de la barra guerra,Nadia Valentina De La Barra Guerra,1.1,uppercase,extracted
+S2739-00632026000403025,6,lima metropolitana vulnerabilidad,Lima Metropolitana Vulnerabilidad,1.1,uppercase,extracted
+S2739-00632026000403025,7,mantaro inundaciones cuencas,Mantaro Inundaciones Cuencas,1.1,uppercase,extracted
+S2739-00632026000403025,8,prisma,PRISMA,1.16,uppercase,extracted
+S2739-00632026000403025,9,grd,GRD,1.1,uppercase,extracted
+S2739-00632026000403025,10,latina,Latina,1.09,uppercase,extracted
+S2739-00632026000403025,11,estatal,estatal,0.0498,tfidf,extracted
+S2739-00632026000403025,12,resiliencia estatal,Resiliencia estatal,0.0465,tfidf,extracted
+S2739-00632026000403025,13,riesgo,Riesgo,0.0459,tfidf,extracted
+S2739-00632026000403025,14,desastres,Desastres,0.0448,tfidf,extracted
+S2739-00632026000403025,15,resiliencia,Resiliencia,0.0427,tfidf,extracted
+S2960-24672026000100302,1,one health,One Health,1.2,uppercase,extracted
+S2960-24672026000100302,2,una salud,Una Salud,1.2,uppercase,extracted
+S2960-24672026000100302,3,comunicaciones breves,Comunicaciones Breves,1.1,uppercase,extracted
+S2960-24672026000100302,4,abstract the,Abstract The,1.1,uppercase,extracted
+S2960-24672026000100302,5,bu figueroa,Bu Figueroa,1.1,uppercase,extracted
+S2960-24672026000100302,6,resumen el,Resumen El,1.1,uppercase,extracted
+S2960-24672026000100302,7,chagas,Chagas,1.04,uppercase,extracted
+S2960-24672026000100302,8,ops,OPS,1.04,uppercase,extracted
+S2960-24672026000100302,9,venezuela,Venezuela,1.04,uppercase,extracted
+S2960-24672026000100302,10,salud,Salud,0.0581,tfidf,extracted
+S2960-24672026000100302,11,parásitos,parásitos,0.0576,tfidf,extracted
+S2960-24672026000100302,12,reemergencia,reemergencia,0.0546,tfidf,extracted
+S2960-24672026000100302,13,parasitarias,parasitarias,0.0528,tfidf,extracted
+S2960-24672026000100302,14,enfermedades parasitarias,enfermedades parasitarias,0.0509,tfidf,extracted
+S2960-24672026000100302,15,enfermedades,Enfermedades,0.0506,tfidf,extracted
+S2960-24672026000102003,1,universitaria americana,Universitaria Americana,2.0,uppercase,extracted
+S2960-24672026000102003,2,solar mono,Solar Mono,1.3,uppercase,extracted
+S2960-24672026000102003,3,bustinza vargas,Bustinza Vargas,1.2,uppercase,extracted
+S2960-24672026000102003,4,american university corporation,American University Corporation,1.1,uppercase,extracted
+S2960-24672026000102003,5,inversor cargador growatt,Inversor Cargador Growatt,1.1,uppercase,extracted
+S2960-24672026000102003,6,john paul zavala torres,John Paul Zavala Torres,1.1,uppercase,extracted
+S2960-24672026000102003,7,abstract introduction,Abstract Introduction,1.1,uppercase,extracted
+S2960-24672026000102003,8,cop,COP,1.16,uppercase,extracted
+S2960-24672026000102003,9,pv,PV,1.14,uppercase,extracted
+S2960-24672026000102003,10,americana,Americana,1.1,uppercase,extracted
+S2960-24672026000102003,11,solar,Solar,0.0466,tfidf,extracted
+S2960-24672026000102003,12,energética,energética,0.0466,tfidf,extracted
+S2960-24672026000102003,13,universitaria,Universitaria,0.0423,tfidf,extracted
+S2960-24672026000102003,14,institución,institución,0.0413,tfidf,extracted
+S2960-24672026000102003,15,corporación universitaria,Corporación Universitaria,0.0401,tfidf,extracted

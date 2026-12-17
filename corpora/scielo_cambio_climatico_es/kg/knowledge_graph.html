@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Knowledge graph (scielo_cambio_climatico_es)</title>
+  <script src="https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    header {
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    header .titles h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+    header .titles p { margin: 4px 0 0; font-size: 0.85rem; color: #64748b; }
+    #controls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: min(420px, 100%);
+    }
+    #controls label {
+      font-size: 0.8rem;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #controls input[type=range] { width: 100%; }
+    #status { font-size: 0.75rem; color: #64748b; min-height: 1.1em; }
+    #status.err { color: #b91c1c; }
+    #mynetwork { width: 100%; height: calc(100vh - 96px); position: relative; }
+    #tooltip {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      max-width: min(420px, 80vw);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+      white-space: normal;
+    }
+    div.vis-tooltip { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="titles">
+      <h1>Knowledge graph (scielo_cambio_climatico_es)</h1>
+      <p id="stats">0 nodes · 0 edges — drag, zoom, hover</p>
+    </div>
+    <div id="controls">
+      <label>
+        <span>Louvain resolution (lower = aggregate)</span>
+        <span id="resValue">1</span>
+      </label>
+      <input id="resSlider" type="range" min="0.2" max="2.5" step="0.05" value="1"/>
+      <div id="status">Open via <code>pipeline kg --view</code> for live rebuild</div>
+    </div>
+  </header>
+  <div id="mynetwork"></div>
+  <div id="tooltip"></div>
+  <script>
+    const payload = {"nodes": [], "edges": [], "title": "Knowledge graph (scielo_cambio_climatico_es)", "resolution": 1.0};
+    const nodes = new vis.DataSet(payload.nodes);
+    const edges = new vis.DataSet(payload.edges);
+    const container = document.getElementById('mynetwork');
+    const tip = document.getElementById('tooltip');
+    const stats = document.getElementById('stats');
+    const statusEl = document.getElementById('status');
+    const slider = document.getElementById('resSlider');
+    const resValue = document.getElementById('resValue');
+    const apiEnabled = location.protocol === 'http:' || location.protocol === 'https:';
+
+    const network = new vis.Network(
+      container,
+      { nodes, edges },
+      {
+        nodes: {
+          shape: 'dot',
+          font: { size: 14, color: '#0f172a' },
+          borderWidth: 2,
+          scaling: { min: 8, max: 36 }
+        },
+        edges: {
+          color: { color: '#94a3b8', highlight: '#2563eb' },
+          smooth: { type: 'continuous' }
+        },
+        groups: {
+          Paper: { color: { background: '#fdba74', border: '#c2410c' } },
+          Term: { color: { background: '#93c5fd', border: '#1d4ed8' } },
+          Encyclopedia: { color: { background: '#86efac', border: '#15803d' } }
+        },
+        physics: {
+          stabilization: true,
+          barnesHut: {
+            gravitationalConstant: -2500,
+            springLength: 95,
+            springConstant: 0.04
+          }
+        },
+        interaction: { hover: true, navigationButtons: true }
+      }
+    );
+
+    function showTip(html, evt) {
+      if (!html) {
+        tip.style.display = 'none';
+        return;
+      }
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      const pad = 14;
+      let x = (evt && evt.clientX != null ? evt.clientX : 0) + pad;
+      let y = (evt && evt.clientY != null ? evt.clientY : 0) + pad;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+      const rect = tip.getBoundingClientRect();
+      if (rect.right > window.innerWidth - 8) {
+        tip.style.left = Math.max(8, window.innerWidth - rect.width - 8) + 'px';
+      }
+      if (rect.bottom > window.innerHeight - 8) {
+        tip.style.top = Math.max(8, window.innerHeight - rect.height - 8) + 'px';
+      }
+    }
+
+    network.on('hoverNode', function (params) {
+      const node = nodes.get(params.node);
+      const html = (node && (node.tooltip || node.label)) || '';
+      showTip(html, params.event && params.event.srcEvent);
+    });
+    network.on('blurNode', function () { tip.style.display = 'none'; });
+    network.on('dragStart', function () { tip.style.display = 'none'; });
+    container.addEventListener('mousemove', function (evt) {
+      if (tip.style.display === 'block') showTip(tip.innerHTML, evt);
+    });
+
+    function setStatus(msg, isErr) {
+      statusEl.textContent = msg || '';
+      statusEl.className = isErr ? 'err' : '';
+    }
+
+    function applyGraph(data) {
+      nodes.clear();
+      edges.clear();
+      nodes.add(data.nodes || []);
+      edges.add(data.edges || []);
+      const c = data.counts || {};
+      const n = c.nodes != null ? c.nodes : (data.nodes || []).length;
+      const e = c.edges != null ? c.edges : (data.edges || []).length;
+      const extra = [];
+      if (c.clusters != null) extra.push(c.clusters + ' clusters');
+      if (c.islands != null) extra.push(c.islands + ' islands');
+      stats.textContent = n + ' nodes · ' + e + ' edges'
+        + (extra.length ? ' · ' + extra.join(' · ') : '')
+        + ' — drag, zoom, hover';
+      const t = data.timing_ms || {};
+      setStatus(
+        'resolution=' + data.resolution
+        + (t.total != null ? ' · rebuilt in ' + t.total + ' ms' : '')
+      );
+      network.fit({ animation: false });
+    }
+
+    let debounceTimer = null;
+    let inflight = 0;
+    async function fetchResolution(res) {
+      if (!apiEnabled) {
+        setStatus('Slider needs pipeline kg --view (file:// has no API)', true);
+        return;
+      }
+      const my = ++inflight;
+      setStatus('rebuilding at resolution=' + res + '…');
+      try {
+        const resp = await fetch('/api/graph?resolution=' + encodeURIComponent(res));
+        const data = await resp.json();
+        if (my !== inflight) return;
+        if (!resp.ok || !data.ok) {
+          setStatus((data && data.error) || ('HTTP ' + resp.status), true);
+          return;
+        }
+        applyGraph(data);
+      } catch (err) {
+        if (my !== inflight) return;
+        setStatus(String(err), true);
+      }
+    }
+
+    slider.addEventListener('input', function () {
+      resValue.textContent = slider.value;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function () {
+        fetchResolution(slider.value);
+      }, 150);
+    });
+
+    if (apiEnabled) {
+      setStatus('Live API ready — drag the slider to re-cluster');
+    } else {
+      slider.disabled = true;
+      setStatus('Open via pipeline kg --view for live rebuild', true);
+    }
+  </script>
+</body>
+</html>

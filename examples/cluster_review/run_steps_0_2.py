@@ -18,7 +18,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from semantic_corpus.cluster_review import (
     DEFAULT_METHOD,
@@ -30,7 +30,6 @@ from semantic_corpus.cluster_review import (
 )
 from semantic_corpus.core.exceptions import CorpusError, RepositoryError
 from semantic_corpus.utils import get_project_temp_dir
-
 
 DEFAULT_QUERY = "AMOC AND India"
 DEFAULT_QUERY_NAME = "amoc_india_2026"
@@ -325,11 +324,7 @@ def run_step1(
     _step_result(1, f"{summary.get('paper_count')} papers from {corpus_dir}")
     LOG.debug(
         "  summary=%s",
-        {
-            k: v
-            for k, v in summary.items()
-            if k not in ("rows", "papers", "paper_ids")
-        },
+        {k: v for k, v in summary.items() if k not in ("rows", "papers", "paper_ids")},
     )
     if LOG.isEnabledFor(logging.DEBUG):
         for paper in (summary.get("papers") or [])[:10]:
@@ -506,9 +501,7 @@ def main() -> int:
         return 1
 
     done_path = (
-        combined["step2"].get("phrases_dir")
-        if "step2" in combined
-        else str(corpus_dir)
+        combined["step2"].get("phrases_dir") if "step2" in combined else str(corpus_dir)
     )
     if LOG.isEnabledFor(logging.INFO):
         LOG.info("Done: corpus=%s", corpus_dir)
@@ -521,9 +514,7 @@ def main() -> int:
         out = Path(args.json_summary)
         out.parent.mkdir(parents=True, exist_ok=True)
         serializable: Dict[str, Any] = {
-            k: v
-            for k, v in combined.items()
-            if k not in ("step0", "step1", "step2")
+            k: v for k, v in combined.items() if k not in ("step0", "step1", "step2")
         }
         for key in ("step0", "step1", "step2"):
             if key not in combined:

@@ -1,0 +1,209 @@
+<html>
+  <head>
+    <style>
+        /* Entry box styling */
+        div[role="ami_entry"] {
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* Disambiguation entry styling - different background color */
+        div[role="ami_entry"][data-category="disambiguation"] {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+        }
+        
+        /* Wikidata category styling */
+        .wikidata-category {
+            font-weight: bold;
+            color: #666;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        /* Link spacing */
+        .link-spacer {
+            margin: 0 10px;
+        }
+        
+        /* Wikipedia and Wikidata links */
+        .wikipedia-link, .wikidata-link {
+            margin-right: 10px;
+            text-decoration: none;
+            color: #0066cc;
+        }
+        
+        .wikipedia-link:hover, .wikidata-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* No Wikipedia/Wikidata indicators */
+        .no-wikipedia, .no-wikidata {
+            color: #999;
+            font-style: italic;
+            margin-right: 10px;
+        }
+        
+        /* First sentence (definition) highlighting - ONLY the first sentence */
+        .first_sentence_definition {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2c3e50;
+            background-color: #e8f4f8;
+            border-left: 4px solid #0066cc;
+            padding: 4px 8px;
+            border-radius: 3px;
+            display: inline;
+        }
+        
+        /* Description paragraph styling - regular text, NOT highlighted */
+        .wpage_first_para {
+            margin: 10px 0;
+            padding: 8px;
+            color: #333;
+            font-weight: normal;
+        }
+        
+        /* First sentence within paragraphs - ensure paragraph itself is NOT highlighted */
+        p.wpage_first_para {
+            margin: 12px 0;
+            padding: 10px;
+            color: #333;
+            font-weight: normal;
+            background-color: transparent;
+            border: none;
+        }
+        
+        /* Only highlight the span inside the paragraph */
+        p.wpage_first_para .first_sentence_definition {
+            font-weight: bold;
+            background-color: #e8f4f8;
+            border-left: 4px solid #0066cc;
+            padding: 4px 8px;
+        }
+        
+        /* Wikipedia image link */
+        .wikipedia-image-link {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 8px 12px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #0066cc;
+        }
+        
+        .wikipedia-image-link:hover {
+            background-color: #e0e0e0;
+            text-decoration: underline;
+        }
+        
+        /* Entry checkboxes container */
+        .entry-checkboxes {
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #f0f0f0;
+            border-radius: 3px;
+        }
+        
+        /* Checkbox wrapper */
+        .entry-checkbox-wrapper {
+            margin: 5px 0;
+        }
+        
+        /* Disambiguation wrapper */
+        .disambiguation-wrapper {
+            margin: 5px 0;
+            padding: 10px;
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+        }
+        
+        /* Disambiguation label */
+        .disambiguation-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #856404;
+        }
+        
+        /* Disambiguation checkbox wrapper */
+        .disambiguation-checkbox-wrapper {
+            margin: 5px 0;
+            padding: 3px 0;
+        }
+        
+        /* Disambiguation checkbox */
+        .disambiguation-checkbox {
+            margin-right: 5px;
+        }
+        
+        /* Disambiguation checkbox label */
+        .disambiguation-checkbox-wrapper label {
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        /* Disambiguation checkbox label link */
+        .disambiguation-checkbox-wrapper label a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .disambiguation-checkbox-wrapper label a:hover {
+            text-decoration: underline;
+        }
+        </style>
+  </head>
+  <body>
+    <div role="ami_encyclopedia" title="Encyclopedia (scielo_cambio_climatico_es)" data-metadata="{&#10;  &quot;created&quot;: &quot;2026-12-16T04:27:59Z&quot;,&#10;  &quot;last_edited&quot;: &quot;2026-12-16T04:28:06Z&quot;,&#10;  &quot;title&quot;: &quot;Encyclopedia (scielo_cambio_climatico_es)&quot;,&#10;  &quot;version&quot;: &quot;1.0.0&quot;,&#10;  &quot;actions&quot;: [],&#10;  &quot;hidden_entries&quot;: [],&#10;  &quot;disambiguation_selections&quot;: [],&#10;  &quot;merge_operations&quot;: [],&#10;  &quot;sort_history&quot;: [],&#10;  &quot;statistics&quot;: {}&#10;}">
+      <div role="ami_entry" class="encyclopedia-entry" data-entry-id="Q800" term="Costa Rica" wikidataID="Q800" data-category="true_wikipedia"><div class="entry-checkboxes" data-category="true_wikipedia"><div class="entry-checkbox-wrapper"><input type="checkbox" class="merge-synonyms-checkbox" data-entry-id="Q800" data-wikidata-id="Q800" id="merge_Q800" checked="checked"/><label for="merge_Q800">Merge synonyms</label></div></div><a href="https://es.wikipedia.org/wiki/Costa_Rica" class="wikipedia-link">Costa Rica</a><span class="link-spacer"> </span><a href="https://www.wikidata.org/wiki/Q800" class="wikidata-link">Q800</a><ul class="synonym_list"><li>Costa Rica</li><li>costa rica</li></ul><p class="wpage_first_para">
+  <span typeof="mw:File">
+    <a href="https://es.wikipedia.org/wiki/Archivo:Costa_Rica_in_Central_America.svg" class="mw-file-description">
+      <img resource="https://es.wikipedia.org/wiki/Archivo:Costa_Rica_in_Central_America.svg" src="//thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Costa_Rica_in_Central_America.svg/250px-Costa_Rica_in_Central_America.svg.png?utm_source=es.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" decoding="async" loading="lazy" srcset="//thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Costa_Rica_in_Central_America.svg/500px-Costa_Rica_in_Central_America.svg.png?utm_source=es.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x" data-file-width="690" data-file-height="690" data-file-type="drawing" height="250" width="250" class="mw-file-element"/>
+    </a>
+  </span>
+  <br/>
+  <small>
+    <span style="margin: 0; padding-bottom: 1px; padding-right: 1em; font-size: 90%; display: block;">
+      <span style="padding: 0.1em .5em 0; border: 1px solid; border-color: var(--border-color-emphasized,#202122);; background-color:#FDFBEA; color:var(--color-base,#202122);"> <span style="font-size: 0">color #FDFBEA</span></span>
+      <span typeof="mw:Entity">&#160;</span>
+      <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Am&#233;rica_Central" title="Am&#233;rica Central">Am&#233;rica Central</a>
+    </span>
+    <span style="margin: 0; padding-bottom: 1px; padding-right: 1em; font-size: 90%; display: block;"><span style="padding: 0.1em .5em 0; border: 1px solid; border-color: var(--border-color-emphasized,#202122);; background-color:#C12838; color:var(--color-base,#202122);"> <span style="font-size: 0">color #C12838</span></span><span typeof="mw:Entity">&#160;</span>Territorio soberano de Costa Rica</span>
+    <span style="margin: 0; padding-bottom: 1px; padding-right: 1em; font-size: 90%; display: block;">
+      <span style="padding: 0.1em .5em 0; border: 1px solid; border-color: var(--border-color-emphasized,#202122);; background-color:#C1283840; color:var(--color-base,#202122);"> <span style="font-size: 0">color #C1283840</span></span>
+      <span typeof="mw:Entity">&#160;</span>
+      <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Zona_econ&#243;mica_exclusiva" title="Zona econ&#243;mica exclusiva">Zona econ&#243;mica exclusiva</a>
+    </span>
+  </small>
+  <br/>
+  <a class="mw-kartographer-map notheme noviewer mw-file-description mw-kartographer-container center" style="min-width: 300px; min-height: 250px;" data-mw-kartographer="mapframe" data-style="osm-intl" data-width="300" data-height="250" data-zoom="6" data-lat="9.5" data-lon="-84" href="/wiki/Especial:Map/6/9.5/-84/es" typeof="mw:Extension/mapframe" about="#mwt6" data-overlays="[&quot;_8259e67a9bf09916e0e2a7f9c0f9b83b28a1d1ae&quot;]" id="mwCA" data-mw="{&quot;name&quot;:&quot;mapframe&quot;,&quot;attrs&quot;:{&quot;align&quot;:&quot;center&quot;,&quot;frameless&quot;:&quot;1&quot;,&quot;height&quot;:&quot;250&quot;,&quot;latitude&quot;:&quot;9.5&quot;,&quot;longitude&quot;:&quot;-84&quot;,&quot;width&quot;:&quot;300&quot;,&quot;zoom&quot;:&quot;6&quot;},&quot;body&quot;:{&quot;extsrc&quot;:&quot;[{\&quot;properties\&quot;:{\&quot;fill-opacity\&quot;:0.1,\&quot;title\&quot;:\&quot;geoshape1\&quot;,\&quot;fill\&quot;:\&quot;#4D87CA\&quot;},\&quot;type\&quot;:\&quot;ExternalData\&quot;,\&quot;service\&quot;:\&quot;geoshape\&quot;,\&quot;ids\&quot;:\&quot;Q800\&quot;}]&quot;}}">
+    <img class="mw-file-element" src="https://maps.wikimedia.org/img/osm-intl,6,9.5,-84,300x250.png?lang=es&amp;domain=es.wikipedia.org&amp;title=Costa_Rica&amp;revid=176606842&amp;groups=_8259e67a9bf09916e0e2a7f9c0f9b83b28a1d1ae&amp;parser=parsoid" width="300" height="250" decoding="async" srcset="https://maps.wikimedia.org/img/osm-intl,6,9.5,-84,300x250@2x.png?lang=es&amp;domain=es.wikipedia.org&amp;title=Costa_Rica&amp;revid=176606842&amp;groups=_8259e67a9bf09916e0e2a7f9c0f9b83b28a1d1ae&amp;parser=parsoid 2x" typeof="mw:LocalizedAttrs" id="mwCQ" alt="Mapa" data-mw-i18n="{&quot;alt&quot;:{&quot;lang&quot;:&quot;x-page&quot;,&quot;key&quot;:&quot;kartographer-static-mapframe-alt&quot;,&quot;params&quot;:[]}}"/>
+  </a>
+</p>
+
+</div>
+      <div role="ami_entry" class="encyclopedia-entry" data-entry-id="Q131201" term="Desarrollo sostenible" wikidataID="Q131201" data-category="true_wikipedia"><div class="entry-checkboxes" data-category="true_wikipedia"><div class="entry-checkbox-wrapper"><input type="checkbox" class="merge-synonyms-checkbox" data-entry-id="Q131201" data-wikidata-id="Q131201" id="merge_Q131201" checked="checked"/><label for="merge_Q131201">Merge synonyms</label></div></div><a href="https://es.wikipedia.org/wiki/Desarrollo_sostenible" class="wikipedia-link">Desarrollo sostenible</a><span class="link-spacer"> </span><a href="https://www.wikidata.org/wiki/Q131201" class="wikidata-link">Q131201</a><ul class="synonym_list"><li>desarrollo sostenible</li><li>Desarrollo sostenible</li></ul><p id="mwDg" class="wpage_first_para">El <b id="mwDw">desarrollo sostenible</b>, tambi&#233;n llamado <b id="mwEA">desarrollo sustentable</b>, es un <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Principio_organizador" title="Principio organizador" id="mwEQ">principio organizador</a> para alcanzar los objetivos de <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Desarrollo_humano" title="Desarrollo humano" id="mwEg">desarrollo humano</a> mientras se preserva la capacidad de los sistemas naturales para proporcionar recursos y <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Servicios_del_ecosistema" title="Servicios del ecosistema" id="mwEw">servicios ecosist&#233;micos</a> esenciales para la <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Sociedad" title="Sociedad" id="mwFA">sociedad</a> y la <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Econom&#237;a" title="Econom&#237;a" id="mwFQ">econom&#237;a</a>, tomando en cuenta la <a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Patrimonio_cultural" title="Patrimonio cultural" id="mwFg">preservaci&#243;n de sitios hist&#243;ricos y culturales</a>. Su objetivo principal es satisfacer las necesidades actuales sin comprometer la capacidad de las generaciones futuras para satisfacer las suyas.</p>
+
+
+</div>
+      <div role="ami_entry" class="encyclopedia-entry" data-entry-id="Q366354" term="Universidad Nacional" wikidataID="Q366354" data-category="true_wikipedia"><div class="entry-checkboxes" data-category="true_wikipedia"><div class="entry-checkbox-wrapper"><input type="checkbox" class="merge-synonyms-checkbox" data-entry-id="Q366354" data-wikidata-id="Q366354" id="merge_Q366354" checked="checked"/><label for="merge_Q366354">Merge synonyms</label></div></div><a href="https://es.wikipedia.org/wiki/Universidad_Nacional" class="wikipedia-link">Universidad Nacional</a><span class="link-spacer"> </span><a href="https://www.wikidata.org/wiki/Q366354" class="wikidata-link">Q366354</a><ul class="synonym_list"><li>Universidad Nacional</li><li>universidad nacional</li></ul><p id="mwAw" class="wpage_first_para"><b id="mwBA">Universidad Nacional</b> puede referirse a:</p>
+
+
+</div>
+      <div role="ami_entry" class="encyclopedia-entry" data-entry-id="Q398627" term="Figura" wikidataID="Q398627" data-category="true_wikipedia"><div class="entry-checkboxes" data-category="true_wikipedia"><div class="entry-checkbox-wrapper"><input type="checkbox" class="merge-synonyms-checkbox" data-entry-id="Q398627" data-wikidata-id="Q398627" id="merge_Q398627" checked="checked"/><label for="merge_Q398627">Merge synonyms</label></div></div><a href="https://es.wikipedia.org/wiki/Figura" class="wikipedia-link">Figura</a><span class="link-spacer"> </span><a href="https://www.wikidata.org/wiki/Q398627" class="wikidata-link">Q398627</a><ul class="synonym_list"><li>figura</li><li>Figura</li></ul><p id="mwAw" class="wpage_first_para">El t&#233;rmino <b id="mwBA">Figura</b> hace referencia a varios art&#237;culos en Wikipedia:</p>
+
+
+</div>
+      <div role="ami_entry" class="encyclopedia-entry" data-entry-id="Q299874" term="Estudiantes" wikidataID="Q299874" data-category="true_wikipedia"><div class="entry-checkboxes" data-category="true_wikipedia"><div class="entry-checkbox-wrapper"><input type="checkbox" class="merge-synonyms-checkbox" data-entry-id="Q299874" data-wikidata-id="Q299874" id="merge_Q299874" checked="checked"/><label for="merge_Q299874">Merge synonyms</label></div></div><a href="https://es.wikipedia.org/wiki/Estudiantes" class="wikipedia-link">Estudiantes</a><span class="link-spacer"> </span><a href="https://www.wikidata.org/wiki/Q299874" class="wikidata-link">Q299874</a><ul class="synonym_list"><li>estudiantes</li><li>Estudiantes</li></ul><p id="mwAw" class="wpage_first_para">El t&#233;rmino <b id="mwBA">estudiantes</b>, adem&#225;s del plural de <b id="mwBQ"><a rel="mw:WikiLink" href="https://es.wikipedia.org/wiki/Estudiante" title="Estudiante" id="mwBg">estudiante</a></b>, es el nombre de varios clubes deportivos del mundo hispanohablante:</p>
+
+
+</div>
+    </div>
+  </body>
+</html>

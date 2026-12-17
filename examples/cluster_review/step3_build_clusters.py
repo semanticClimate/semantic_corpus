@@ -67,11 +67,7 @@ def main() -> None:
         resolution=args.resolution,
         min_cluster_papers=args.min_cluster_papers,
     )
-    printable = {
-        k: v
-        for k, v in summary.items()
-        if k not in ("clusters", "orphans")
-    }
+    printable = {k: v for k, v in summary.items() if k not in ("clusters", "orphans")}
     print(json.dumps(printable, indent=2, ensure_ascii=False))
     print(
         f"Clusters: {summary['cluster_count']} · "

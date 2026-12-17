@@ -496,6 +496,8 @@ def cmd_encyclopedia(args: argparse.Namespace) -> int:
             f"[pipeline] mediawiki: pages={mw_counts.get('pages')} "
             f"redirects={mw_counts.get('redirects')} → {mw.get('xml_path')}"
         )
+        if mw.get("preview_index"):
+            print(f"[pipeline] mediawiki preview: {mw['preview_index']}")
     selected = int(counts.get("selected") or 0)
     errors = int(counts.get("error") or 0)
     if selected and errors == selected:
@@ -939,7 +941,7 @@ examples:
         action="store_true",
         help=(
             "Also export MediaWiki pages "
-            "(encyclopedia/mediawiki/import.xml + pages/*.wiki)"
+            "(encyclopedia/mediawiki/import.xml + pages/*.wiki + preview/*.html)"
         ),
     )
     p_enc.add_argument(

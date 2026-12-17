@@ -1,10 +1,10 @@
 """Build PRISMA-like screening flow counts from query run and review table."""
 
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import json
 import yaml
 
 from semantic_corpus.core.exceptions import CorpusError
@@ -204,8 +204,10 @@ def _artefact(
     exists: Optional[bool] = None,
 ) -> Dict[str, Any]:
     path_obj = Path(path) if path is not None else None
-    present = exists if exists is not None else (
-        path_obj.is_file() or path_obj.is_dir() if path_obj else False
+    present = (
+        exists
+        if exists is not None
+        else (path_obj.is_file() or path_obj.is_dir() if path_obj else False)
     )
     return {
         "role": role,
@@ -247,9 +249,7 @@ def build_prisma_flow(
         record = load_query_run_record(query_run_path)
 
     query_name = (
-        record.get("query_name")
-        or (rows[0].get("query_name") if rows else "")
-        or ""
+        record.get("query_name") or (rows[0].get("query_name") if rows else "") or ""
     )
     query_string = (
         record.get("query_string")
@@ -348,9 +348,7 @@ def build_prisma_flow(
 
     exclusions: List[Dict[str, Any]] = []
     if n_beyond_limit:
-        exclusions.append(
-            {"reason": PRISMA_REASON_BEYOND_LIMIT, "n": n_beyond_limit}
-        )
+        exclusions.append({"reason": PRISMA_REASON_BEYOND_LIMIT, "n": n_beyond_limit})
     n_fulltext_unavailable = max(0, n_retrieved - n_with_fulltext)
     if downloaded_count is not None:
         if n_download_failed:
@@ -365,13 +363,9 @@ def build_prisma_flow(
             }
         )
     if n_exclude:
-        exclusions.append(
-            {"reason": PRISMA_REASON_MANUAL_EXCLUDE, "n": n_exclude}
-        )
+        exclusions.append({"reason": PRISMA_REASON_MANUAL_EXCLUDE, "n": n_exclude})
     if n_still_review:
-        exclusions.append(
-            {"reason": PRISMA_REASON_PENDING_REVIEW, "n": n_still_review}
-        )
+        exclusions.append({"reason": PRISMA_REASON_PENDING_REVIEW, "n": n_still_review})
 
     artefacts = [
         _artefact(

@@ -23,7 +23,6 @@ from semantic_corpus.classification.unsupervised import (
 from semantic_corpus.core.exceptions import CorpusError
 from semantic_corpus.corpus_review.review_schema import make_review_row
 
-
 AIR_DOCS = {
     "p1": "Air quality index and PM2.5 pollution in Delhi India respiratory health",
     "p2": "Ambient air pollution particulate matter exposure mortality in India cities",
@@ -36,9 +35,15 @@ class TestUnsupervised:
     def test_cluster_documents_separates_topics(self) -> None:
         assignments = cluster_documents(AIR_DOCS, n_clusters=2, seed=1)
         assert len(assignments) == 4
-        assert assignments["p1"] == assignments["p2"], "air docs should cluster together"
-        assert assignments["p3"] == assignments["p4"], "climate docs should cluster together"
-        assert assignments["p1"] != assignments["p3"], "topics should be separate clusters"
+        assert assignments["p1"] == assignments["p2"], (
+            "air docs should cluster together"
+        )
+        assert assignments["p3"] == assignments["p4"], (
+            "climate docs should cluster together"
+        )
+        assert assignments["p1"] != assignments["p3"], (
+            "topics should be separate clusters"
+        )
 
     def test_cluster_is_deterministic(self) -> None:
         first = cluster_documents(AIR_DOCS, n_clusters=2, seed=7)
@@ -97,7 +102,9 @@ class TestEncyclopediaVocabularies:
             writer.writerow(["climate change", "61", "No"])
             writer.writerow(["adaptation", "48", "No"])
         categories = load_encyclopedia_categories(tmp_path, min_count=2)
-        assert "ipcc" in categories, f"expected clean category name, got {list(categories)}"
+        assert "ipcc" in categories, (
+            f"expected clean category name, got {list(categories)}"
+        )
         assert "climate change" in categories["ipcc"]
 
     def test_missing_encyclopedia_dir_raises(self, tmp_path: Path) -> None:

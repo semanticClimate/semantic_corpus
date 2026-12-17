@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2697-36502026000100160",
+  "phrases": [
+    {
+      "phrase": "la figura",
+      "display": "La Figura",
+      "score": 1.5,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "universidad nacional federico villarreal",
+      "display": "Universidad Nacional Federico Villarreal",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "convergencia temperatura tendencia",
+      "display": "Convergencia Temperatura Tendencia",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "cristian german hinojosa pedraza",
+      "display": "Cristian German Hinojosa Pedraza",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "soil adjusted vegetation index",
+      "display": "Soil Adjusted Vegetation Index",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "andean shrubland ecosystem",
+      "display": "Andean Shrubland Ecosystem",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "effects of climate change",
+      "display": "Effects of Climate Change",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "savi",
+      "display": "SAVI",
+      "score": 1.62,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "figura",
+      "display": "Figura",
+      "score": 1.06,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "lima",
+      "display": "Lima",
+      "score": 1.05,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "matorral",
+      "score": 0.0541,
+      "channel": "tfidf",
+      "display": "matorral"
+    },
+    {
+      "phrase": "andino",
+      "score": 0.0541,
+      "channel": "tfidf",
+      "display": "andino"
+    },
+    {
+      "phrase": "matorral andino",
+      "score": 0.0537,
+      "channel": "tfidf",
+      "display": "matorral andino"
+    },
+    {
+      "phrase": "precipitación",
+      "score": 0.0472,
+      "channel": "tfidf",
+      "display": "Precipitación"
+    },
+    {
+      "phrase": "ecosistema",
+      "score": 0.0431,
+      "channel": "tfidf",
+      "display": "ecosistema"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

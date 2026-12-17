@@ -121,9 +121,7 @@ def create_corpus_from_query(
     if show_title_feed:
         scroller = CollectTitleScroller(limit=int(limit))
 
-    def _handle_paper(
-        paper: Dict[str, Any], status: str, reason: str = ""
-    ) -> None:
+    def _handle_paper(paper: Dict[str, Any], status: str, reason: str = "") -> None:
         nonlocal total_skipped
         if status == "skip":
             total_skipped += 1

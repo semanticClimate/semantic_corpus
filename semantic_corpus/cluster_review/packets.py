@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from semantic_corpus.core.exceptions import CorpusError
 
@@ -48,9 +48,7 @@ def build_packet_index(workdir: Path) -> Dict[str, Any]:
         workdir / "data" / "bagit.txt"
     ).is_file()
     if not has_bag and not is_flat_corpus(workdir):
-        raise CorpusError(
-            f"No corpus at {workdir}; collect documents first"
-        )
+        raise CorpusError(f"No corpus at {workdir}; collect documents first")
 
     summary = load_corpus(workdir, write_review_if_missing=False)
     bag_root = Path(summary.get("bag_root") or workdir)

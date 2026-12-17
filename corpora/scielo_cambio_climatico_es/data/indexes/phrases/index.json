@@ -1,0 +1,97 @@
+{
+  "step": 2,
+  "corpus_dir": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es",
+  "bag_root": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es",
+  "phrases_dir": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "paper_count": 10,
+  "papers_from_cache": 0,
+  "papers_extracted": 10,
+  "papers_empty_text": 0,
+  "total_phrase_mentions": 150,
+  "unique_phrases": 144,
+  "elapsed_s": 21.8797,
+  "paper_ids": [
+    "S1317-05702026000100132",
+    "S1850-66662026000100064",
+    "S2215-38962026000100009",
+    "S2215-38962026000200002",
+    "S2215-38962026000200008",
+    "S2250-61012026000100201",
+    "S2697-36502026000100160",
+    "S2739-00632026000403025",
+    "S2960-24672026000100302",
+    "S2960-24672026000102003"
+  ],
+  "papers": [
+    {
+      "paper_id": "S1317-05702026000100132",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S1317-05702026000100132.json"
+    },
+    {
+      "paper_id": "S1850-66662026000100064",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S1850-66662026000100064.json"
+    },
+    {
+      "paper_id": "S2215-38962026000100009",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2215-38962026000100009.json"
+    },
+    {
+      "paper_id": "S2215-38962026000200002",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2215-38962026000200002.json"
+    },
+    {
+      "paper_id": "S2215-38962026000200008",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2215-38962026000200008.json"
+    },
+    {
+      "paper_id": "S2250-61012026000100201",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2250-61012026000100201.json"
+    },
+    {
+      "paper_id": "S2697-36502026000100160",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2697-36502026000100160.json"
+    },
+    {
+      "paper_id": "S2739-00632026000403025",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2739-00632026000403025.json"
+    },
+    {
+      "paper_id": "S2960-24672026000100302",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2960-24672026000100302.json"
+    },
+    {
+      "paper_id": "S2960-24672026000102003",
+      "phrase_count": 15,
+      "source": "extracted",
+      "cache_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\data\\indexes\\phrases\\S2960-24672026000102003.json"
+    }
+  ]
+}

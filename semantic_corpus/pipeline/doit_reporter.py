@@ -61,7 +61,9 @@ def status_label_from_disk(workdir, paper_id: str) -> str:
     return "cached"
 
 
-def status_label_for_result(result: Optional[Dict[str, Any]], workdir, paper_id: str) -> str:
+def status_label_for_result(
+    result: Optional[Dict[str, Any]], workdir, paper_id: str
+) -> str:
     if isinstance(result, dict):
         explicit = str(result.get("status_label") or "").strip()
         if explicit:

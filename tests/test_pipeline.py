@@ -18,7 +18,6 @@ from semantic_corpus.pipeline.steps import (
     required_steps,
 )
 
-
 doit = pytest.importorskip(
     "doit",
     reason="pipeline tests need doit — pip install 'semantic_corpus[test]' or pip install doit",
@@ -294,9 +293,7 @@ def test_options_max_entries_and_kg_links():
     with pytest.raises(ValueError, match="max-entries"):
         PipelineOptions(workdir=P("."), from_mode="existing", max_entries=0)
     with pytest.raises(ValueError, match="kg-links"):
-        PipelineOptions(
-            workdir=P("."), from_mode="existing", kg_links="clusters,nope"
-        )
+        PipelineOptions(workdir=P("."), from_mode="existing", kg_links="clusters,nope")
 
 
 def test_cli_encyclopedia_max_entries_and_kg_flag(tmp_path: Path):
@@ -361,7 +358,7 @@ def test_cli_invalid_kg_links_rejected(tmp_path: Path):
 
 def test_doit_db_lives_in_pipeline_dir(tmp_path: Path, monkeypatch):
     """Flat corpora keep the doit DB beside step stamps under pipeline/."""
-    from semantic_corpus.pipeline.config import apply_env, PipelineOptions
+    from semantic_corpus.pipeline.config import PipelineOptions, apply_env
     from semantic_corpus.pipeline.placeholders import doit_db_path
 
     workdir = tmp_path / "corpora" / "agri"

@@ -1,0 +1,226 @@
+{
+  "step": "encyclopedia",
+  "workdir": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es",
+  "params": {
+    "lang": "es",
+    "max_entries": 100,
+    "min_score": 0.0,
+    "min_paper_count": 2,
+    "document_limit": null,
+    "source": "phrases",
+    "phrase_source": "phrases_terms",
+    "selected_count": 5,
+    "phrase_fingerprint": "8fc878c3d385f310",
+    "disambiguate": true
+  },
+  "entries": [
+    {
+      "phrase": "costa rica",
+      "display": "Costa Rica",
+      "wiki_lang": "es",
+      "wiki_title": "Costa Rica",
+      "wiki_pageid": 719,
+      "wiki_url": "https://es.wikipedia.org/wiki/Costa_Rica",
+      "wikidata_id": "Q800",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q800",
+      "candidates": [
+        {
+          "title": "Costa Rica",
+          "pageid": 719,
+          "snippet": "<span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span>, oficialmente República de <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span>, es un Estado soberano organizado como una república presidencialista unitaria compuesta por 7 provincias"
+        },
+        {
+          "title": "Presidente de Costa Rica",
+          "pageid": 328231,
+          "snippet": "El presidente de <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span> es el jefe de Estado y jefe de Gobierno de la República de <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span>. El presidente dirige el poder ejecutivo del Gobierno"
+        },
+        {
+          "title": "Constitución Política de Costa Rica",
+          "pageid": 181999,
+          "snippet": "La Constitución Política de <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span> de 1949 es la ley fundamental vigente en <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span> y fue aprobada el 7 de noviembre de 1949, como un nuevo proyecto"
+        },
+        {
+          "title": "Asamblea Legislativa de Costa Rica",
+          "pageid": 8996176,
+          "snippet": "República de <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span> (también conocida como el Parlamento Nacional o el Congreso de los Diputados) es el poder legislativo en <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span> y el órgano"
+        },
+        {
+          "title": "Vicepresidentes de Costa Rica",
+          "pageid": 4780238,
+          "snippet": "En <span class=\"searchmatch\">Costa</span> <span class=\"searchmatch\">Rica</span>, de conformidad con la Constitución de 1949, existen dos vicepresidentes de elección popular, elegidos junto con el Presidente de la República"
+        }
+      ],
+      "fetched_at": "2026-12-16T04:27:49.592718+00:00",
+      "status": "resolved"
+    },
+    {
+      "phrase": "desarrollo sostenible",
+      "display": "Desarrollo sostenible",
+      "wiki_lang": "es",
+      "wiki_title": "Desarrollo sostenible",
+      "wiki_pageid": 1645720,
+      "wiki_url": "https://es.wikipedia.org/wiki/Desarrollo_sostenible",
+      "wikidata_id": "Q131201",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q131201",
+      "candidates": [
+        {
+          "title": "Desarrollo sostenible",
+          "pageid": 1645720,
+          "snippet": "El <span class=\"searchmatch\">desarrollo</span> <span class=\"searchmatch\">sostenible</span>, también llamado <span class=\"searchmatch\">desarrollo</span> sustentable, es un principio organizador para alcanzar los objetivos de <span class=\"searchmatch\">desarrollo</span> humano mientras"
+        },
+        {
+          "title": "Agenda 2030 para el Desarrollo Sostenible",
+          "pageid": 7015811,
+          "snippet": "La Agenda 2030 para el <span class=\"searchmatch\">Desarrollo</span> <span class=\"searchmatch\">Sostenible</span> o Objetivos de <span class=\"searchmatch\">Desarrollo</span> <span class=\"searchmatch\">Sostenible</span> (ODS), también denominados Objetivos Globales, son un conjunto de diecisiete"
+        },
+        {
+          "title": "Consejo Empresarial Mundial para el Desarrollo Sostenible",
+          "pageid": 1289564,
+          "snippet": "éxito empresarial y el <span class=\"searchmatch\">desarrollo</span> <span class=\"searchmatch\">sostenible</span>. Innovación y <span class=\"searchmatch\">desarrollo</span> de la tecnología son cruciales para el <span class=\"searchmatch\">desarrollo</span> <span class=\"searchmatch\">sostenible</span>. Proporcionan soluciones"
+        },
+        {
+          "title": "Ministerio de Ecología, Desarrollo Sostenible, Transporte y Vivienda",
+          "pageid": 4619656,
+          "snippet": "El Ministerio de Ecología, <span class=\"searchmatch\">Desarrollo</span> <span class=\"searchmatch\">Sostenible</span> y Energía​ (Francés: Ministère de l&#039;Écologie, du Développement durable et de l&#039;énergie, MEDDE) fue un"
+        },
+        {
+          "title": "Ministerio de Ambiente y Desarrollo Sostenible",
+          "pageid": 2446283,
+          "snippet": "El Ministerio de Ambiente y <span class=\"searchmatch\">Desarrollo</span> <span class=\"searchmatch\">Sostenible</span> (Minambiente - MMADS) es uno de los ministerios actuales del poder ejecutivo de Colombia. Su función"
+        }
+      ],
+      "fetched_at": "2026-12-16T04:27:51.371088+00:00",
+      "status": "resolved"
+    },
+    {
+      "phrase": "universidad nacional",
+      "display": "Universidad Nacional",
+      "wiki_lang": "es",
+      "wiki_title": "Universidad Nacional",
+      "wiki_pageid": 2725532,
+      "wiki_url": "https://es.wikipedia.org/wiki/Universidad_Nacional",
+      "wikidata_id": "Q366354",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q366354",
+      "candidates": [
+        {
+          "title": "Universidad Nacional",
+          "pageid": 2725532,
+          "snippet": "<span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> puede referirse a: <span class=\"searchmatch\">Universidades</span> <span class=\"searchmatch\">Nacionales</span> de Argentina <span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> Abierta (Venezuela) <span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> Agraria de"
+        },
+        {
+          "title": "Universidad Tecnológica Nacional",
+          "pageid": 159557,
+          "snippet": "La <span class=\"searchmatch\">Universidad</span> Tecnológica <span class=\"searchmatch\">Nacional</span> (UTN) es una <span class=\"searchmatch\">universidad</span> pública <span class=\"searchmatch\">nacional</span> de Argentina, continuación de la <span class=\"searchmatch\">Universidad</span> Obrera <span class=\"searchmatch\">Nacional</span>. Es la única"
+        },
+        {
+          "title": "Universidad Nacional de Tucumán",
+          "pageid": 106865,
+          "snippet": "<span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> de Tucumán (UNT) es una <span class=\"searchmatch\">universidad</span> pública argentina con sede central en la ciudad de San Miguel de Tucumán. Es la <span class=\"searchmatch\">universidad</span> pública"
+        },
+        {
+          "title": "Universidad Nacional de Córdoba",
+          "pageid": 5041028,
+          "snippet": "La <span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> de Córdoba (UNC) es una <span class=\"searchmatch\">universidad</span> pública de Argentina. Tiene sede en Córdoba Capital, en la provincia de Córdoba. Se fundó el"
+        },
+        {
+          "title": "Universidad Nacional Autónoma de México",
+          "pageid": 5528230,
+          "snippet": "La <span class=\"searchmatch\">Universidad</span> <span class=\"searchmatch\">Nacional</span> Autónoma de México (UNAM) es una <span class=\"searchmatch\">universidad</span> pública mexicana destacada. Mantiene una tasa de aceptación muy selectiva; debido"
+        }
+      ],
+      "fetched_at": "2026-12-16T04:27:52.843988+00:00",
+      "status": "resolved"
+    },
+    {
+      "phrase": "figura",
+      "display": "Figura",
+      "wiki_lang": "es",
+      "wiki_title": "Figura",
+      "wiki_pageid": 704039,
+      "wiki_url": "https://es.wikipedia.org/wiki/Figura",
+      "wikidata_id": "Q398627",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q398627",
+      "candidates": [
+        {
+          "title": "Figura",
+          "pageid": 704039,
+          "snippet": "El término <span class=\"searchmatch\">Figura</span> hace referencia a varios artículos en Wikipedia: <span class=\"searchmatch\">Figura</span> literaria En la literatura, las <span class=\"searchmatch\">figuras</span> literarias o retóricas son palabras o"
+        },
+        {
+          "title": "Figura literaria",
+          "pageid": 473637,
+          "snippet": "que la <span class=\"searchmatch\">figura</span> lógica por antonomasia es la antítesis. Como variantes de esta, se encuentran la cohabitación, la paradoja y el oxímoron. Las <span class=\"searchmatch\">figuras</span> de definición"
+        },
+        {
+          "title": "Figura geométrica",
+          "pageid": 2103589,
+          "snippet": "componentes.​ Es una <span class=\"searchmatch\">figura</span> de dimensión cero, es decir que no posee longitud, anchura ni altura; en este caso la única <span class=\"searchmatch\">figura</span> geométrica que lo cumple"
+        },
+        {
+          "title": "Figura musical",
+          "pageid": 100921,
+          "snippet": "multimedia sobre <span class=\"searchmatch\">Figura</span> musical. Wikcionario tiene definiciones y otra información sobre <span class=\"searchmatch\">figura</span>. «<span class=\"searchmatch\">Figuras</span> musicales» en Teoria.com «Pulso, <span class=\"searchmatch\">figuras</span> y compás»:"
+        },
+        {
+          "title": "Figura de vértice",
+          "pageid": 236889,
+          "snippet": "En geometría, una <span class=\"searchmatch\">figura</span> de vértice, en términos generales, es la <span class=\"searchmatch\">figura</span> que queda a la vista cuando se corta una esquina de un poliedro o politopo. Elíjase"
+        }
+      ],
+      "fetched_at": "2026-12-16T04:27:54.829195+00:00",
+      "status": "resolved"
+    },
+    {
+      "phrase": "estudiantes",
+      "display": "Estudiantes",
+      "wiki_lang": "es",
+      "wiki_title": "Estudiantes",
+      "wiki_pageid": 6986978,
+      "wiki_url": "https://es.wikipedia.org/wiki/Estudiantes",
+      "wikidata_id": "Q299874",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q299874",
+      "candidates": [
+        {
+          "title": "Estudiantes",
+          "pageid": 6986978,
+          "snippet": "Atlético <span class=\"searchmatch\">Estudiantes</span> (fútbol femenino) Club Atlético <span class=\"searchmatch\">Estudiantes</span> (Paraná) (1898-), un club deportivo de la ciudad de Paraná. Club Atlético <span class=\"searchmatch\">Estudiantes</span> (Santiago"
+        },
+        {
+          "title": "Club Estudiantes de Baloncesto",
+          "pageid": 48948,
+          "snippet": "El Club <span class=\"searchmatch\">Estudiantes</span> de Baloncesto, denominado por motivos de patrocinio Movistar <span class=\"searchmatch\">Estudiantes</span>, y coloquialmente <span class=\"searchmatch\">Estudiantes</span> o Estu, es un club de baloncesto"
+        },
+        {
+          "title": "Club Estudiantes de La Plata",
+          "pageid": 124641,
+          "snippet": "Lartigue.​ Tomó el nombre de «Club Atlético <span class=\"searchmatch\">Estudiantes</span>» debido a que sus veinte socios fundadores eran <span class=\"searchmatch\">estudiantes</span> universitarios. Desde su constitución,"
+        },
+        {
+          "title": "Asociación Atlética Estudiantes",
+          "pageid": 1397162,
+          "snippet": "La Asociación Atlética <span class=\"searchmatch\">Estudiantes</span>, también conocida como <span class=\"searchmatch\">Estudiantes</span> de Río Cuarto, es una entidad deportiva de Argentina, de la ciudad de Río Cuarto"
+        },
+        {
+          "title": "Club Atlético Estudiantes",
+          "pageid": 498048,
+          "snippet": "El Club Atlético <span class=\"searchmatch\">Estudiantes</span>, también conocido como <span class=\"searchmatch\">Estudiantes</span> de Buenos Aires o <span class=\"searchmatch\">Estudiantes</span> de Caseros, es un club deportivo argentino que tiene su sede"
+        }
+      ],
+      "fetched_at": "2026-12-16T04:27:56.525549+00:00",
+      "status": "resolved"
+    }
+  ],
+  "counts": {
+    "selected": 5,
+    "written": 5,
+    "fetched": 5,
+    "cached": 0,
+    "error": 0,
+    "resolved": 5,
+    "ambiguous": 0,
+    "missing": 0,
+    "disambiguated": 0
+  },
+  "entries_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\encyclopedia\\entries.json",
+  "html_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\encyclopedia\\encyclopedia.html"
+}

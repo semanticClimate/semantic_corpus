@@ -35,9 +35,13 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_METHOD,
         help=f"Extractor (default: {DEFAULT_METHOD})",
     )
-    parser.add_argument("--n", type=int, default=DEFAULT_N, help="Max n-gram (default 3)")
+    parser.add_argument(
+        "--n", type=int, default=DEFAULT_N, help="Max n-gram (default 3)"
+    )
     parser.add_argument("--top", type=int, default=15, help="Phrases per paper")
-    parser.add_argument("--force", action="store_true", help="Ignore cache and re-extract")
+    parser.add_argument(
+        "--force", action="store_true", help="Ignore cache and re-extract"
+    )
     parser.add_argument("--no-cache", action="store_true", help="Do not read cache")
     parser.add_argument(
         "--clear-cache",
@@ -92,11 +96,7 @@ def main() -> None:
         force=args.force,
         progress_callback=_progress,
     )
-    printable = {
-        k: v
-        for k, v in summary.items()
-        if k not in ("papers", "paper_ids")
-    }
+    printable = {k: v for k, v in summary.items() if k not in ("papers", "paper_ids")}
     print(json.dumps(printable, indent=2, ensure_ascii=False))
     print(
         f"Phrases: {summary['total_phrase_mentions']} mentions, "

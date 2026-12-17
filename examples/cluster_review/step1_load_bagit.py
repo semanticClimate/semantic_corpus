@@ -56,11 +56,7 @@ def main() -> None:
         query_name=args.query_name,
         query_string=args.query_string,
     )
-    printable = {
-        k: v
-        for k, v in summary.items()
-        if k not in ("rows", "papers")
-    }
+    printable = {k: v for k, v in summary.items() if k not in ("rows", "papers")}
     print(json.dumps(printable, indent=2, ensure_ascii=False))
     print(f"Papers: {summary['paper_count']}")
     for paper in summary.get("papers", [])[:5]:

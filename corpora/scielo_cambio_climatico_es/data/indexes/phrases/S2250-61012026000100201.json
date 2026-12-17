@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2250-61012026000100201",
+  "phrases": [
+    {
+      "phrase": "greenhouse sense and control kit",
+      "display": "Greenhouse Sense and Control Kit",
+      "score": 1.7,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "green house and sense control kit",
+      "display": "Green House and Sense Control Kit",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "desarrollo sostenible",
+      "display": "Desarrollo Sostenible",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "huerto automatizado importancia",
+      "display": "Huerto Automatizado Importancia",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "huertos automatizados opiniones",
+      "display": "Huertos Automatizados Opiniones",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "percepciones percepciones",
+      "display": "Percepciones Percepciones",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "universidad metropolitana",
+      "display": "Universidad Metropolitana",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "gsck",
+      "display": "GSCK",
+      "score": 1.28,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "control",
+      "display": "Control",
+      "score": 1.09,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "kit",
+      "display": "Kit",
+      "score": 1.09,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "huertos",
+      "score": 0.0559,
+      "channel": "tfidf",
+      "display": "Huertos"
+    },
+    {
+      "phrase": "estudiantes",
+      "score": 0.0551,
+      "channel": "tfidf",
+      "display": "estudiantes"
+    },
+    {
+      "phrase": "automatizados",
+      "score": 0.0551,
+      "channel": "tfidf",
+      "display": "Automatizados"
+    },
+    {
+      "phrase": "huertos automatizados",
+      "score": 0.0542,
+      "channel": "tfidf",
+      "display": "Huertos Automatizados"
+    },
+    {
+      "phrase": "estudiantado",
+      "score": 0.0485,
+      "channel": "tfidf",
+      "display": "estudiantado"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

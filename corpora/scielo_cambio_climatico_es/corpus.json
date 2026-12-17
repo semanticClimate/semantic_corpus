@@ -1,0 +1,8 @@
+{
+  "layout": "bagit_packets",
+  "packets": "data/packets",
+  "indexes": "data/indexes",
+  "query": "cambio climático",
+  "limit": 10,
+  "repository": "scielo"
+}

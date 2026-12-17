@@ -4,10 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 import requests
 
-from semantic_corpus.core.exceptions import RepositoryError
 from semantic_corpus.repositories._ids import (
     existing_document_paths,
     paper_documents_present,
@@ -39,13 +37,15 @@ def test_looks_like_rejects_error_json():
 def test_looks_like_accepts_jats_doctype_article():
     """EPMC often omits <?xml …?> and leads with <!DOCTYPE article …>."""
     jats = (
-        b"\n<!DOCTYPE article\n  PUBLIC \"-//NLM//DTD JATS "
+        b'\n<!DOCTYPE article\n  PUBLIC "-//NLM//DTD JATS '
         b"(Z39.96) Journal Archiving and Interchange DTD with MathML3 "
         b'v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">\n'
         b'<article article-type="research-article"><body><p>x</p></body></article>'
     )
     assert looks_like_fulltext_xml(jats) is True
-    assert looks_like_fulltext_xml(b"<!DOCTYPE html><html><body>x</body></html>") is False
+    assert (
+        looks_like_fulltext_xml(b"<!DOCTYPE html><html><body>x</body></html>") is False
+    )
     assert looks_like_fulltext_xml(b"<html><body>x</body></html>") is False
 
 
@@ -170,7 +170,7 @@ def test_download_purges_stub_and_does_not_rewrite_error(tmp_path: Path, monkeyp
 def test_download_saves_jats_doctype_article(tmp_path: Path, monkeypatch):
     jats = (
         b'<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96)//EN" "JATS.dtd">\n'
-        b'<article><body><p>full text</p></body></article>'
+        b"<article><body><p>full text</p></body></article>"
     )
 
     class FakeResponse:

@@ -19,11 +19,10 @@ from semantic_corpus.repositories.epmc_streams import (
     STREAM_PDF,
     STREAM_XML,
     EpmcStreamBoard,
-    print_stream_board,
 )
 from semantic_corpus.repositories.europe_pmc import (
-    EuropePMCRepository,
     SEARCH_TIMEOUT_SECONDS,
+    EuropePMCRepository,
 )
 
 # Stable open-access article used only to probe full-text health.
@@ -64,7 +63,9 @@ class EpmcDiagnostic:
 
     @property
     def all_streams_ok(self) -> bool:
-        return all(self.board.is_active(n) for n in (STREAM_JSON, STREAM_XML, STREAM_PDF))
+        return all(
+            self.board.is_active(n) for n in (STREAM_JSON, STREAM_XML, STREAM_PDF)
+        )
 
     @property
     def blocking(self) -> List[ProbeResult]:
@@ -168,7 +169,9 @@ def _probe_json_search() -> ProbeResult:
     try:
         response = requests.get(url, params=params, timeout=_TIMEOUT)
     except requests.Timeout:
-        return ProbeResult(STREAM_JSON, False, None, explain_status(None, kind="timeout"))
+        return ProbeResult(
+            STREAM_JSON, False, None, explain_status(None, kind="timeout")
+        )
     except requests.RequestException:
         return ProbeResult(
             STREAM_JSON, False, None, explain_status(None, kind="connection")
@@ -196,7 +199,9 @@ def _probe_xml(pmcid: str = _PROBE_PMCID) -> ProbeResult:
     try:
         response = requests.get(url, timeout=_TIMEOUT)
     except requests.Timeout:
-        return ProbeResult(STREAM_XML, False, None, explain_status(None, kind="timeout"))
+        return ProbeResult(
+            STREAM_XML, False, None, explain_status(None, kind="timeout")
+        )
     except requests.RequestException:
         return ProbeResult(
             STREAM_XML, False, None, explain_status(None, kind="connection")

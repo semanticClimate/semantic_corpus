@@ -104,7 +104,9 @@ def main() -> None:
             st.caption(f"Source step: {active.get('step')}")
             st.divider()
             st.caption("Update BAGIT with additional files (any stage)")
-            force_pdf = st.checkbox("Force re-download PDFs", value=False, key="upd_force")
+            force_pdf = st.checkbox(
+                "Force re-download PDFs", value=False, key="upd_force"
+            )
             if st.button("Update corpus files (PDF)", use_container_width=True):
                 corpus_dir = _corpus_dir_from_active()
                 if corpus_dir is None:
@@ -276,7 +278,9 @@ def _render_step1() -> None:
         return
 
     st.write("### Summary")
-    st.json({k: v for k, v in summary.items() if k not in ("rows", "papers", "paper_ids")})
+    st.json(
+        {k: v for k, v in summary.items() if k not in ("rows", "papers", "paper_ids")}
+    )
 
     st.write("### Update corpus files")
     st.caption(
@@ -311,7 +315,9 @@ def _render_step2() -> None:
     corpus_dir = _corpus_dir_from_active()
     demos = list_demo_corpora()
     if corpus_dir is None:
-        st.warning("No active corpus. Load one in Step 1 (or create in Step 0), or pick a path below.")
+        st.warning(
+            "No active corpus. Load one in Step 1 (or create in Step 0), or pick a path below."
+        )
         demo_names = ["(choose path below)"] + sorted(demos.keys())
         choice = st.selectbox("Demo corpus", demo_names, key="step2_demo")
         corpus_path = st.text_input(
@@ -323,14 +329,18 @@ def _render_step2() -> None:
             corpus_dir = Path(corpus_path.strip())
     else:
         st.info(f"Active corpus: `{corpus_dir}`")
-        override = st.text_input("Or override corpus path", value=str(corpus_dir), key="step2_override")
+        override = st.text_input(
+            "Or override corpus path", value=str(corpus_dir), key="step2_override"
+        )
         corpus_dir = Path(override.strip()) if override.strip() else corpus_dir
 
     col1, col2, col3 = st.columns(3)
     with col1:
         n = st.number_input("Max n-gram", min_value=1, max_value=5, value=DEFAULT_N)
     with col2:
-        top = st.number_input("Top phrases / paper", min_value=1, max_value=50, value=15)
+        top = st.number_input(
+            "Top phrases / paper", min_value=1, max_value=50, value=15
+        )
     with col3:
         force = st.checkbox("Force re-extract (ignore cache)", value=False)
     method = st.selectbox(
@@ -474,13 +484,7 @@ def _render_step2() -> None:
         return
 
     st.write("### Summary")
-    st.json(
-        {
-            k: v
-            for k, v in summary.items()
-            if k not in ("papers", "paper_ids")
-        }
-    )
+    st.json({k: v for k, v in summary.items() if k not in ("papers", "paper_ids")})
 
     papers = summary.get("papers") or []
     if not papers:
@@ -612,13 +616,7 @@ def _render_step3() -> None:
             return
 
     st.write("### Graph summary")
-    st.json(
-        {
-            k: v
-            for k, v in summary.items()
-            if k not in ("clusters", "orphans")
-        }
-    )
+    st.json({k: v for k, v in summary.items() if k not in ("clusters", "orphans")})
 
     clusters = summary.get("clusters") or []
     st.write(f"### Clusters ({len(clusters)})")

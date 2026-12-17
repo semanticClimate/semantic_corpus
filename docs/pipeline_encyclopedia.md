@@ -274,6 +274,11 @@ Outputs under `encyclopedia/mediawiki/`:
   `export-0.11.xsd`). Import with `Special:Import` or
   `php maintenance/importDump.php import.xml`.
 - `pages/<Title>.wiki`: the same wikitext, one file per page.
+- `preview/index.html` (+ one `.html` per page): a local, MediaWiki-styled
+  view of `import.xml`, readable in any browser without installing a wiki.
+  It renders the import file itself, so it shows what `Special:Import` would
+  load. For an existing export, regenerate it with
+  `python -m semantic_corpus.cluster_review.mediawiki_preview <workdir>`.
 
 Pages:
 

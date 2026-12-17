@@ -1,0 +1,271 @@
+{
+  "step": "index",
+  "workdir": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es",
+  "params": {
+    "mode": "degenerate_body_per_paper",
+    "priority": [
+      "source_numbers",
+      "containment",
+      "sequence"
+    ]
+  },
+  "counts": {
+    "containers": 10,
+    "packets": 10
+  },
+  "containers": [
+    {
+      "id": "paper:S1317-05702026000100132",
+      "kind": "paper",
+      "paper_id": "S1317-05702026000100132",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S1317-05702026000100132:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S1850-66662026000100064",
+      "kind": "paper",
+      "paper_id": "S1850-66662026000100064",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S1850-66662026000100064:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2215-38962026000100009",
+      "kind": "paper",
+      "paper_id": "S2215-38962026000100009",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2215-38962026000100009:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2215-38962026000200002",
+      "kind": "paper",
+      "paper_id": "S2215-38962026000200002",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2215-38962026000200002:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2215-38962026000200008",
+      "kind": "paper",
+      "paper_id": "S2215-38962026000200008",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2215-38962026000200008:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2250-61012026000100201",
+      "kind": "paper",
+      "paper_id": "S2250-61012026000100201",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2250-61012026000100201:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2697-36502026000100160",
+      "kind": "paper",
+      "paper_id": "S2697-36502026000100160",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2697-36502026000100160:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2739-00632026000403025",
+      "kind": "paper",
+      "paper_id": "S2739-00632026000403025",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2739-00632026000403025:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2960-24672026000100302",
+      "kind": "paper",
+      "paper_id": "S2960-24672026000100302",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2960-24672026000100302:body"
+        ],
+        "backmatter": []
+      }
+    },
+    {
+      "id": "paper:S2960-24672026000102003",
+      "kind": "paper",
+      "paper_id": "S2960-24672026000102003",
+      "regions": {
+        "frontmatter": [],
+        "body": [
+          "packet:S2960-24672026000102003:body"
+        ],
+        "backmatter": []
+      }
+    }
+  ],
+  "packets": [
+    {
+      "id": "packet:S1317-05702026000100132:body",
+      "packet_type": "body",
+      "label": "S1317-05702026000100132",
+      "parent_id": "paper:S1317-05702026000100132",
+      "paper_id": "S1317-05702026000100132",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S1317-05702026000100132",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S1850-66662026000100064:body",
+      "packet_type": "body",
+      "label": "S1850-66662026000100064",
+      "parent_id": "paper:S1850-66662026000100064",
+      "paper_id": "S1850-66662026000100064",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S1850-66662026000100064",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2215-38962026000100009:body",
+      "packet_type": "body",
+      "label": "S2215-38962026000100009",
+      "parent_id": "paper:S2215-38962026000100009",
+      "paper_id": "S2215-38962026000100009",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2215-38962026000100009",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2215-38962026000200002:body",
+      "packet_type": "body",
+      "label": "S2215-38962026000200002",
+      "parent_id": "paper:S2215-38962026000200002",
+      "paper_id": "S2215-38962026000200002",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2215-38962026000200002",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2215-38962026000200008:body",
+      "packet_type": "body",
+      "label": "S2215-38962026000200008",
+      "parent_id": "paper:S2215-38962026000200008",
+      "paper_id": "S2215-38962026000200008",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2215-38962026000200008",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2250-61012026000100201:body",
+      "packet_type": "body",
+      "label": "S2250-61012026000100201",
+      "parent_id": "paper:S2250-61012026000100201",
+      "paper_id": "S2250-61012026000100201",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2250-61012026000100201",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2697-36502026000100160:body",
+      "packet_type": "body",
+      "label": "S2697-36502026000100160",
+      "parent_id": "paper:S2697-36502026000100160",
+      "paper_id": "S2697-36502026000100160",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2697-36502026000100160",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2739-00632026000403025:body",
+      "packet_type": "body",
+      "label": "S2739-00632026000403025",
+      "parent_id": "paper:S2739-00632026000403025",
+      "paper_id": "S2739-00632026000403025",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2739-00632026000403025",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2960-24672026000100302:body",
+      "packet_type": "body",
+      "label": "S2960-24672026000100302",
+      "parent_id": "paper:S2960-24672026000100302",
+      "paper_id": "S2960-24672026000100302",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2960-24672026000100302",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    },
+    {
+      "id": "packet:S2960-24672026000102003:body",
+      "packet_type": "body",
+      "label": "S2960-24672026000102003",
+      "parent_id": "paper:S2960-24672026000102003",
+      "paper_id": "S2960-24672026000102003",
+      "storage": "in_container",
+      "address": {
+        "scheme": "bagit_paper",
+        "paper_id": "S2960-24672026000102003",
+        "note": "degenerate whole-paper body packet (v1)"
+      }
+    }
+  ],
+  "written_at": "2026-12-16T04:27:25.859536+00:00"
+}

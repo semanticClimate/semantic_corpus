@@ -166,9 +166,7 @@ class TestHelpers:
         assert rows[1]["display"] == "NegE"
 
     def test_paper_text_from_metadata(self) -> None:
-        text = paper_text_from_metadata(
-            {"title": "Title A", "abstract": "Abstract B"}
-        )
+        text = paper_text_from_metadata({"title": "Title A", "abstract": "Abstract B"})
         assert "Title A" in text
         assert "Abstract B" in text
 
@@ -468,10 +466,7 @@ class TestExtractYakePhrases:
         assert "paper_id,phrase_count,top_phrases" in paper_summary
 
         terms = Path(summary["phrases_terms_csv"]).read_text(encoding="utf-8")
-        assert (
-            "best_uppercase,n_uppercase,best_tfidf,n_tfidf,best_yake,n_yake"
-            in terms
-        )
+        assert "best_uppercase,n_uppercase,best_tfidf,n_tfidf,best_yake,n_yake" in terms
         assert "best_score,score_channel,paper_ids" in terms
         assert "yake" in terms
 
@@ -517,9 +512,7 @@ class TestExtractYakePhrases:
     def test_clear_all_caches(
         self, mini_bagit: Path, fake_extractor: FakeYakeExtractor
     ) -> None:
-        first = extract_yake_phrases(
-            mini_bagit, force=True, extractor=fake_extractor
-        )
+        first = extract_yake_phrases(mini_bagit, force=True, extractor=fake_extractor)
         phrases_dir = Path(first["phrases_dir"])
         assert phrases_dir.is_dir()
         assert list(phrases_dir.glob("*.json"))
@@ -548,23 +541,21 @@ class TestExtractTfidfPhrases:
         assert summary["papers_extracted"] == 2
         assert Path(summary["phrases_csv"]).is_file()
         channels = {
-            p.get("channel")
-            for paper in summary["papers"]
-            for p in paper["phrases"]
+            p.get("channel") for paper in summary["papers"] for p in paper["phrases"]
         }
         assert channels <= {"uppercase", "tfidf"}
         assert "uppercase" in channels or "tfidf" in channels
-        terms_header = Path(summary["phrases_terms_csv"]).read_text(
-            encoding="utf-8"
-        ).splitlines()[0]
+        terms_header = (
+            Path(summary["phrases_terms_csv"])
+            .read_text(encoding="utf-8")
+            .splitlines()[0]
+        )
         assert "best_uppercase" in terms_header and "score_channel" in terms_header
 
     def test_tfidf_cache_roundtrip(self, mini_bagit: Path) -> None:
         pytest.importorskip("sklearn")
         extract_tfidf_phrases(mini_bagit, force=True, top=10)
-        second = extract_tfidf_phrases(
-            mini_bagit, use_cache=True, force=False, top=10
-        )
+        second = extract_tfidf_phrases(mini_bagit, use_cache=True, force=False, top=10)
         assert second["papers_from_cache"] == 2
         assert second["papers_extracted"] == 0
 

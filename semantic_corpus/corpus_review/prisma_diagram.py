@@ -120,35 +120,43 @@ def render_prisma_mermaid(flow: Dict[str, Any]) -> str:
         exclusion_lines = ["none"]
     exclusion_block = "<br/>".join(exclusion_lines)
 
-    artefact_block = "<br/>".join(
-        _escape_mermaid_label(line, max_len=110) for line in _artefact_lines(flow)
-    ) or "(no artefacts)"
-    provenance_block = "<br/>".join(
-        _escape_mermaid_label(line, max_len=110) for line in _provenance_short(flow)
-    ) or "(none)"
-    download_block = "<br/>".join(
-        _escape_mermaid_label(line, max_len=140)
-        for line in _download_status_lines(flow)
-    ) or "download check not run"
+    artefact_block = (
+        "<br/>".join(
+            _escape_mermaid_label(line, max_len=110) for line in _artefact_lines(flow)
+        )
+        or "(no artefacts)"
+    )
+    provenance_block = (
+        "<br/>".join(
+            _escape_mermaid_label(line, max_len=110) for line in _provenance_short(flow)
+        )
+        or "(none)"
+    )
+    download_block = (
+        "<br/>".join(
+            _escape_mermaid_label(line, max_len=140)
+            for line in _download_status_lines(flow)
+        )
+        or "download check not run"
+    )
 
     lines = [
         "flowchart TD",
         f'  ID["IDENTIFICATION<br/>repository: {repo}'
-        f'<br/>raw query: {query}{dates}'
-        f'<br/>limit: {limit_text}'
-        f'<br/>records identified: {n_identified}'
+        f"<br/>raw query: {query}{dates}"
+        f"<br/>limit: {limit_text}"
+        f"<br/>records identified: {n_identified}"
         f'<br/>{hitcount_note}"]',
         f'  RET["RETRIEVED / DOWNLOAD CUTOFF'
-        f'<br/>retrieved: {n_retrieved}'
-        f'<br/>full text on disk: {n_fulltext}'
+        f"<br/>retrieved: {n_retrieved}"
+        f"<br/>full text on disk: {n_fulltext}"
         f'<br/>xml={n_xml} pdf={n_pdf} html={n_html}"]',
         f'  DL["Download check<br/>{download_block}"]',
-        f'  SCR["MANUAL FILTERING (eligibility)'
-        f'<br/>screened: {n_screened}"]',
+        f'  SCR["MANUAL FILTERING (eligibility)<br/>screened: {n_screened}"]',
         f'  INC["FINAL TABLE'
-        f'<br/>include: {n_include}'
-        f'<br/>still review: {n_still_review}'
-        f'<br/>exclude: {n_exclude}'
+        f"<br/>include: {n_include}"
+        f"<br/>still review: {n_still_review}"
+        f"<br/>exclude: {n_exclude}"
         f'<br/>final table rows: {n_final}"]',
         f'  EX["Exclusions<br/>{exclusion_block}"]',
         f'  ART["Local artefacts<br/>{artefact_block}"]',
@@ -185,15 +193,20 @@ def render_prisma_dot(flow: Dict[str, Any]) -> str:
         f"{item.get('reason')}: {item.get('n', 0)}" for item in exclusions
     ] or ["none"]
     exclusion_label = "\\n".join(_escape_dot_label(line) for line in exclusion_lines)
-    artefact_label = "\\n".join(
-        _escape_dot_label(line) for line in _artefact_lines(flow, max_path=64)
-    ) or "(none)"
-    provenance_label = "\\n".join(
-        _escape_dot_label(line) for line in _provenance_short(flow)
-    ) or "(none)"
-    download_label = "\\n".join(
-        _escape_dot_label(line) for line in _download_status_lines(flow)
-    ) or "download check not run"
+    artefact_label = (
+        "\\n".join(
+            _escape_dot_label(line) for line in _artefact_lines(flow, max_path=64)
+        )
+        or "(none)"
+    )
+    provenance_label = (
+        "\\n".join(_escape_dot_label(line) for line in _provenance_short(flow))
+        or "(none)"
+    )
+    download_label = (
+        "\\n".join(_escape_dot_label(line) for line in _download_status_lines(flow))
+        or "download check not run"
+    )
 
     return "\n".join(
         [
@@ -225,8 +238,8 @@ def render_prisma_dot(flow: Dict[str, Any]) -> str:
             "  RET -> DL;",
             "  DL -> SCR;",
             "  SCR -> INC;",
-            '  RET -> EX [style=dashed];',
-            '  SCR -> EX [style=dashed];',
+            "  RET -> EX [style=dashed];",
+            "  SCR -> EX [style=dashed];",
             "  ID -> ART [style=dotted];",
             "  INC -> PROV [style=dotted];",
             "}",

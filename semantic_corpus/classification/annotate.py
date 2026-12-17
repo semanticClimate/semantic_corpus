@@ -39,9 +39,7 @@ def documents_from_search_results(search_results_path: Path) -> Dict[str, str]:
         pmid = paper.get("pmid") or ""
         identifier = pmcid or pmid
         paper_id = f"europe_pmc_{identifier}" if identifier else "europe_pmc_unknown"
-        text = " ".join(
-            [paper.get("title") or "", paper.get("abstract") or ""]
-        ).strip()
+        text = " ".join([paper.get("title") or "", paper.get("abstract") or ""]).strip()
         documents[paper_id] = text
     return documents
 
@@ -67,9 +65,7 @@ def annotate_rows_with_clusters(
     if documents is None:
         documents = documents_from_review_rows(rows)
 
-    assignments = cluster_documents(
-        documents, n_clusters=n_clusters, seed=seed
-    )
+    assignments = cluster_documents(documents, n_clusters=n_clusters, seed=seed)
     cluster_terms = top_terms_per_cluster(documents, assignments)
 
     for row in rows:
@@ -105,9 +101,7 @@ def annotate_rows_with_encyclopedia(
     if documents is None:
         documents = documents_from_review_rows(rows)
 
-    results = classify_by_vocabularies(
-        documents, categories, min_score=min_score
-    )
+    results = classify_by_vocabularies(documents, categories, min_score=min_score)
 
     for row in rows:
         paper_id = row.get("paper_id") or ""

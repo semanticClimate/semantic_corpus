@@ -41,9 +41,7 @@ def _mini_clusters(root: Path, *, with_phrases_terms: bool = False) -> Path:
             }
         ],
     }
-    (root / "clusters" / "clusters.json").write_text(
-        json.dumps(doc), encoding="utf-8"
-    )
+    (root / "clusters" / "clusters.json").write_text(json.dumps(doc), encoding="utf-8")
     if with_phrases_terms:
         phrases = root / "phrases"
         phrases.mkdir(exist_ok=True)
@@ -97,7 +95,9 @@ def test_links_from_clusters_bipartite(tmp_path: Path):
     kinds = {n["kind"] for n in nodes}
     assert kinds == {"paper", "term"}
     assert any(e["link_source"] == "clusters" for e in edges)
-    assert any(e["from"].startswith("paper:") or e["to"].startswith("paper:") for e in edges)
+    assert any(
+        e["from"].startswith("paper:") or e["to"].startswith("paper:") for e in edges
+    )
 
 
 def test_paper_node_tooltip_uses_title(tmp_path: Path):
@@ -117,16 +117,12 @@ def test_paper_node_tooltip_uses_title(tmp_path: Path):
 
 def test_select_kg_terms_filters_by_paper_count_and_cap(tmp_path: Path):
     workdir = _mini_clusters(tmp_path / "corp", with_phrases_terms=True)
-    allowed, n_map, source = select_kg_terms(
-        workdir, min_paper_count=2, max_terms=10
-    )
+    allowed, n_map, source = select_kg_terms(workdir, min_paper_count=2, max_terms=10)
     assert source == "phrases_terms"
     assert allowed == {"amoc", "north atlantic"}
     assert n_map["amoc"] == 2
 
-    allowed_cap, _, _ = select_kg_terms(
-        workdir, min_paper_count=1, max_terms=1
-    )
+    allowed_cap, _, _ = select_kg_terms(workdir, min_paper_count=1, max_terms=1)
     assert allowed_cap == {"amoc"}  # highest n_papers then score
 
 
@@ -151,8 +147,7 @@ def test_build_kg_writes_html(tmp_path: Path):
     assert summary["params"]["min_paper_count"] == 2
     assert summary["params"]["max_terms"] == 10
     assert "rare phrase" not in {
-        n["id"]
-        for n in json.loads(Path(summary["graph_path"]).read_text())["nodes"]
+        n["id"] for n in json.loads(Path(summary["graph_path"]).read_text())["nodes"]
     }
 
 

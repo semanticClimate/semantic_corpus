@@ -16,7 +16,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 
@@ -228,7 +227,9 @@ def serve_kg(
         )
     url = f"http://{host}:{bound_port}/knowledge_graph.html"
     print(f"[kg-view] interactive viewer at {url}")
-    print("[kg-view] resolution slider → GET /api/graph?resolution=… (Louvain + KG rebuild)")
+    print(
+        "[kg-view] resolution slider → GET /api/graph?resolution=… (Louvain + KG rebuild)"
+    )
     if open_browser:
         webbrowser.open(url)
     if block:

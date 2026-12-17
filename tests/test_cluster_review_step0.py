@@ -111,13 +111,13 @@ class TestCreateCorpusFromQueryHappyPath:
         assert Path(summary["query_dir"], "review", "review_table.json").is_file()
         assert Path(corpus_dir, "bagit.txt").is_file()
 
-        results = json.loads(Path(summary["search_results_path"]).read_text(encoding="utf-8"))
+        results = json.loads(
+            Path(summary["search_results_path"]).read_text(encoding="utf-8")
+        )
         assert len(results) == 3
         assert results[0]["pmcid"].startswith("PMC")
 
-    def test_skip_bagit(
-        self, temp_dir: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_skip_bagit(self, temp_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "semantic_corpus.cluster_review.step0.run_repository_search",
             _fake_search_download,

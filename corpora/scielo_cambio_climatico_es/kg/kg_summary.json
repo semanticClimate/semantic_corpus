@@ -1,0 +1,38 @@
+{
+  "step": "kg",
+  "workdir": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es",
+  "graph_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\kg\\graph.json",
+  "islands_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\kg\\islands.json",
+  "params": {
+    "kg_links": [
+      "clusters",
+      "wikipedia"
+    ],
+    "kg_links_used": [
+      "clusters",
+      "wikipedia"
+    ],
+    "kg_links_skipped": [],
+    "max_island": 20,
+    "min_paper_count": 2,
+    "max_terms": 40,
+    "document_limit": null,
+    "term_filter_source": "phrases_terms",
+    "terms_selected": 5,
+    "synonym_groups": 0,
+    "terms_merged": 0,
+    "encyclopedia_dropped": 0
+  },
+  "counts": {
+    "nodes": 0,
+    "edges": 0,
+    "papers": 0,
+    "terms": 0,
+    "encyclopedia": 0,
+    "islands": 0,
+    "synonym_groups": 0,
+    "terms_merged": 0
+  },
+  "written_at": "2026-12-16T04:28:15.235156+00:00",
+  "html_path": "C:\\Users\\laris\\Downloads\\semanticClimate\\semantic_corpus\\corpora\\scielo_cambio_climatico_es\\kg\\knowledge_graph.html"
+}

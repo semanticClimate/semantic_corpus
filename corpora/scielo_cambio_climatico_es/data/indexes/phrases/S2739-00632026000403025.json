@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2739-00632026000403025",
+  "phrases": [
+    {
+      "phrase": "obando zegarra",
+      "display": "Obando Zegarra",
+      "score": 1.4,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "van praag",
+      "display": "Van Praag",
+      "score": 1.4,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "web of science",
+      "display": "Web of Science",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "latin america",
+      "display": "Latin America",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "nadia valentina de la barra guerra",
+      "display": "Nadia Valentina De La Barra Guerra",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "lima metropolitana vulnerabilidad",
+      "display": "Lima Metropolitana Vulnerabilidad",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "mantaro inundaciones cuencas",
+      "display": "Mantaro Inundaciones Cuencas",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "prisma",
+      "display": "PRISMA",
+      "score": 1.16,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "grd",
+      "display": "GRD",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "latina",
+      "display": "Latina",
+      "score": 1.09,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "estatal",
+      "score": 0.0498,
+      "channel": "tfidf",
+      "display": "estatal"
+    },
+    {
+      "phrase": "resiliencia estatal",
+      "score": 0.0465,
+      "channel": "tfidf",
+      "display": "Resiliencia estatal"
+    },
+    {
+      "phrase": "riesgo",
+      "score": 0.0459,
+      "channel": "tfidf",
+      "display": "Riesgo"
+    },
+    {
+      "phrase": "desastres",
+      "score": 0.0448,
+      "channel": "tfidf",
+      "display": "Desastres"
+    },
+    {
+      "phrase": "resiliencia",
+      "score": 0.0427,
+      "channel": "tfidf",
+      "display": "Resiliencia"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

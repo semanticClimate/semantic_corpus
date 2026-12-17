@@ -69,11 +69,7 @@ def entries_to_ami_dicts(
         phrase = str(item.get("phrase") or "").strip()
         if not phrase:
             continue
-        display = str(
-            item.get("display")
-            or item.get("wiki_title")
-            or phrase
-        ).strip()
+        display = str(item.get("display") or item.get("wiki_title") or phrase).strip()
         wiki_url = item.get("wiki_url") or ""
         wikidata_id = item.get("wikidata_id") or ""
         if status == "missing":

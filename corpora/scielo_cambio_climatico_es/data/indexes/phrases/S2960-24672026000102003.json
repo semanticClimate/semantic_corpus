@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2960-24672026000102003",
+  "phrases": [
+    {
+      "phrase": "universitaria americana",
+      "display": "Universitaria Americana",
+      "score": 2.0,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "solar mono",
+      "display": "Solar Mono",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "bustinza vargas",
+      "display": "Bustinza Vargas",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "american university corporation",
+      "display": "American University Corporation",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "inversor cargador growatt",
+      "display": "Inversor Cargador Growatt",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "john paul zavala torres",
+      "display": "John Paul Zavala Torres",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "abstract introduction",
+      "display": "Abstract Introduction",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "cop",
+      "display": "COP",
+      "score": 1.16,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "pv",
+      "display": "PV",
+      "score": 1.14,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "americana",
+      "display": "Americana",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "solar",
+      "score": 0.0466,
+      "channel": "tfidf",
+      "display": "Solar"
+    },
+    {
+      "phrase": "energética",
+      "score": 0.0466,
+      "channel": "tfidf",
+      "display": "energética"
+    },
+    {
+      "phrase": "universitaria",
+      "score": 0.0423,
+      "channel": "tfidf",
+      "display": "Universitaria"
+    },
+    {
+      "phrase": "institución",
+      "score": 0.0413,
+      "channel": "tfidf",
+      "display": "institución"
+    },
+    {
+      "phrase": "corporación universitaria",
+      "score": 0.0401,
+      "channel": "tfidf",
+      "display": "Corporación Universitaria"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

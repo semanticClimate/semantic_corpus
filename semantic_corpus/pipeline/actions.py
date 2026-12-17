@@ -911,6 +911,8 @@ def run_mediawiki() -> Dict[str, Any]:
         f"redirects={counts.get('redirects')} "
         f"categories={counts.get('categories')} → {summary.get('xml_path')}"
     )
+    if summary.get("preview_index"):
+        print(f"[pipeline] mediawiki preview: {summary['preview_index']}")
     return summary
 
 

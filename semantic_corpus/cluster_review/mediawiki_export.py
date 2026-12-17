@@ -352,8 +352,13 @@ def build_mediawiki(
     *,
     lang: Optional[str] = None,
     write_pages: bool = True,
+    preview: bool = True,
 ) -> Dict[str, Any]:
-    """Write ``encyclopedia/mediawiki/import.xml`` (+ ``pages/*.wiki``)."""
+    """Write ``encyclopedia/mediawiki/import.xml`` (+ ``pages/*.wiki``).
+
+    With ``preview`` (default) also render ``preview/*.html``, a local
+    MediaWiki-style view of the same pages (see ``mediawiki_preview``).
+    """
     workdir = Path(workdir)
     entries_path = workdir / "encyclopedia" / "entries.json"
     doc = _load_json(entries_path)
@@ -447,9 +452,16 @@ def build_mediawiki(
     xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
     xml_path.write_bytes(xml_bytes)
 
+    preview_index: Optional[str] = None
+    if preview:
+        from semantic_corpus.cluster_review.mediawiki_preview import build_preview
+
+        preview_index = build_preview(workdir, xml_path=xml_path)["index_path"]
+
     return {
         "xml_path": str(xml_path),
         "pages_dir": str(pages_dir) if write_pages else None,
+        "preview_index": preview_index,
         "lang": lang,
         "corpus": corpus,
         "counts": counts,

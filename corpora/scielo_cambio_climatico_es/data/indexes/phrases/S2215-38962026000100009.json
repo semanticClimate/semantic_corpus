@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2215-38962026000100009",
+  "phrases": [
+    {
+      "phrase": "puerto viejo",
+      "display": "Puerto Viejo",
+      "score": 3.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "costa rica",
+      "display": "Costa Rica",
+      "score": 2.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "caribe sur",
+      "display": "Caribe Sur",
+      "score": 1.9,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "universidad nacional",
+      "display": "Universidad Nacional",
+      "score": 1.6,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "en puerto viejo",
+      "display": "En Puerto Viejo",
+      "score": 1.4,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "en manzanillo",
+      "display": "En Manzanillo",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "southern caribbean",
+      "display": "Southern Caribbean",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "gandoca",
+      "display": "Gandoca",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "manzanillo",
+      "display": "Manzanillo",
+      "score": 1.3,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "puerto",
+      "display": "Puerto",
+      "score": 1.27,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "erosión costera",
+      "score": 0.0503,
+      "channel": "tfidf",
+      "display": "Erosión costera"
+    },
+    {
+      "phrase": "costera",
+      "score": 0.0485,
+      "channel": "tfidf",
+      "display": "costera"
+    },
+    {
+      "phrase": "playa",
+      "score": 0.0479,
+      "channel": "tfidf",
+      "display": "playa"
+    },
+    {
+      "phrase": "erosión",
+      "score": 0.046,
+      "channel": "tfidf",
+      "display": "Erosión"
+    },
+    {
+      "phrase": "viejo",
+      "score": 0.0414,
+      "channel": "tfidf",
+      "display": "Viejo"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

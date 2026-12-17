@@ -1,0 +1,108 @@
+{
+  "paper_id": "S2960-24672026000100302",
+  "phrases": [
+    {
+      "phrase": "one health",
+      "display": "One Health",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "una salud",
+      "display": "Una Salud",
+      "score": 1.2,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "comunicaciones breves",
+      "display": "Comunicaciones Breves",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "abstract the",
+      "display": "Abstract The",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "bu figueroa",
+      "display": "Bu Figueroa",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "resumen el",
+      "display": "Resumen El",
+      "score": 1.1,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "chagas",
+      "display": "Chagas",
+      "score": 1.04,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "ops",
+      "display": "OPS",
+      "score": 1.04,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "venezuela",
+      "display": "Venezuela",
+      "score": 1.04,
+      "channel": "uppercase"
+    },
+    {
+      "phrase": "salud",
+      "score": 0.0581,
+      "channel": "tfidf",
+      "display": "Salud"
+    },
+    {
+      "phrase": "parásitos",
+      "score": 0.0576,
+      "channel": "tfidf",
+      "display": "parásitos"
+    },
+    {
+      "phrase": "reemergencia",
+      "score": 0.0546,
+      "channel": "tfidf",
+      "display": "reemergencia"
+    },
+    {
+      "phrase": "parasitarias",
+      "score": 0.0528,
+      "channel": "tfidf",
+      "display": "parasitarias"
+    },
+    {
+      "phrase": "enfermedades parasitarias",
+      "score": 0.0509,
+      "channel": "tfidf",
+      "display": "enfermedades parasitarias"
+    },
+    {
+      "phrase": "enfermedades",
+      "score": 0.0506,
+      "channel": "tfidf",
+      "display": "Enfermedades"
+    }
+  ],
+  "phrase_count": 15,
+  "text_source": "publisher-html",
+  "params": {
+    "method": "tfidf",
+    "lan": null,
+    "n": 3,
+    "top": 15,
+    "text_fields": "xml_body",
+    "include_front_matter": false,
+    "max_body_chars": 50000,
+    "phrase_schema": 4
+  },
+  "elapsed_s": 1.9826
+}

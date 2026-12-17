@@ -96,9 +96,7 @@ def main() -> None:
 
     if args.encyclopedia_dir:
         categories = load_encyclopedia_categories(Path(args.encyclopedia_dir))
-        results = annotate_rows_with_encyclopedia(
-            rows, categories, documents=documents
-        )
+        results = annotate_rows_with_encyclopedia(rows, categories, documents=documents)
         classified = sum(1 for r in results.values() if r["category"])
         print(
             f"Supervised: {len(categories)} categories, "

@@ -40,6 +40,7 @@ def test_diagnostic_all_ok(monkeypatch):
 
     def fake_get(url, *args, **kwargs):
         if "fullTextXML" in str(url):
+
             class XmlOK:
                 status_code = 200
                 content = b'<?xml version="1.0"?><article/>'

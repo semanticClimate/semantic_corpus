@@ -75,7 +75,8 @@ def top_terms_per_cluster(
     clusters = sorted(set(assignments.get(doc_id, 0) for doc_id in doc_ids))
     for cluster_index in clusters:
         row_indices = [
-            i for i, doc_id in enumerate(doc_ids)
+            i
+            for i, doc_id in enumerate(doc_ids)
             if assignments.get(doc_id, 0) == cluster_index
         ]
         if not row_indices:

@@ -66,9 +66,7 @@ def main() -> None:
         else Path(get_project_temp_dir(), "queries", args.query_name)
     )
     corpus_dir = (
-        Path(args.corpus_dir)
-        if args.corpus_dir
-        else Path("corpora", args.query_name)
+        Path(args.corpus_dir) if args.corpus_dir else Path("corpora", args.query_name)
     )
 
     print("Step 0: create_corpus_from_query")

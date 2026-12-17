@@ -20,9 +20,7 @@ class CorpusError(SemanticCorpusError):
 class RepositoryError(SemanticCorpusError):
     """Exception raised for repository-related errors."""
 
-    def __init__(
-        self, message: str, *, status_code: Optional[int] = None
-    ) -> None:
+    def __init__(self, message: str, *, status_code: Optional[int] = None) -> None:
         self.status_code = status_code
         super().__init__(message)
 

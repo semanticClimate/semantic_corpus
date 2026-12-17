@@ -106,9 +106,7 @@ class EpmcStreamBoard:
             counts[err.stream] = counts.get(err.stream, 0) + 1
         return counts
 
-    def error_counts_by_status(
-        self, stream: Optional[str] = None
-    ) -> Dict[int, int]:
+    def error_counts_by_status(self, stream: Optional[str] = None) -> Dict[int, int]:
         """Map HTTP status → count (optionally for one stream)."""
         counts: Dict[int, int] = {}
         for err in self.http_errors:
@@ -118,16 +116,12 @@ class EpmcStreamBoard:
             counts[code] = counts.get(code, 0) + 1
         return counts
 
-    def format_status_counts(
-        self, stream: Optional[str] = None
-    ) -> str:
+    def format_status_counts(self, stream: Optional[str] = None) -> str:
         """Compact status tallies, e.g. ``500(3), 403(5)``."""
         counts = self.error_counts_by_status(stream)
         if not counts:
             return ""
-        return ", ".join(
-            f"{code}({counts[code]})" for code in sorted(counts)
-        )
+        return ", ".join(f"{code}({counts[code]})" for code in sorted(counts))
 
     def active_names(self) -> List[str]:
         return [n for n, s in self.streams.items() if s.active]
@@ -202,18 +196,14 @@ class EpmcStreamBoard:
                 if e.stream == STREAM_XML and e.status_code >= 500
             ]
             if xml_5xx:
-                sample = ", ".join(
-                    (e.paper_id or "?") for e in xml_5xx[-8:]
-                )
+                sample = ", ".join((e.paper_id or "?") for e in xml_5xx[-8:])
                 lines.append(f"│ Recent XML 5xx: {sample}")
         lines.append("│")
         if not self.is_active(STREAM_JSON):
             lines.append("│ JSON/search is down — cannot collect papers.")
         elif final:
             if self.http_errors:
-                lines.append(
-                    "│ Finished — see HTTP tallies above; full log on disk."
-                )
+                lines.append("│ Finished — see HTTP tallies above; full log on disk.")
             else:
                 lines.append("│ Finished — no HTTP errors logged.")
         else:
@@ -268,7 +258,7 @@ def write_paper_metadata_json(
     paper: dict,
 ) -> Path:
     """Persist search/metadata JSON as flat ``{id}.json`` (skip if present)."""
-    from semantic_corpus.pipeline.flat_corpus import path_json, paper_stem
+    from semantic_corpus.pipeline.flat_corpus import paper_stem, path_json
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

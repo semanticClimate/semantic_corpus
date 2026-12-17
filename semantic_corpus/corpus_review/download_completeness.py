@@ -104,9 +104,7 @@ def check_download_completeness(
     complete = n_missing == 0 and len(papers) > 0
 
     if len(papers) == 0:
-        message = (
-            f"{DOWNLOAD_INCOMPLETE_PREFIX}: no retrieved papers to check."
-        )
+        message = f"{DOWNLOAD_INCOMPLETE_PREFIX}: no retrieved papers to check."
         status = DOWNLOAD_STATUS_INCOMPLETE
         complete = False
     elif complete:
@@ -126,10 +124,7 @@ def check_download_completeness(
         )
         extra = ""
         if downloaded_count is not None:
-            extra = (
-                f" query_run.downloaded_count={downloaded_count}/"
-                f"{len(papers)}."
-            )
+            extra = f" query_run.downloaded_count={downloaded_count}/{len(papers)}."
         message = (
             f"{DOWNLOAD_INCOMPLETE_PREFIX}: expected {n_expected} files "
             f"({len(papers)} papers × formats {formats_list}); "
