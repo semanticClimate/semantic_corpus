@@ -43,6 +43,38 @@ We deliberately choose **hypothesis-free, descriptive indicators**: relative fre
 
 Many informetric studies emphasise citation or attention indicators. We present an open software framework for **content-based** metrics that stay deliberately simple and descriptive: relative occurrence of scientific terms, frequency of foreign-language words within a single-subject corpus, and phrase overlap between small document slices. The pipeline links three modules: **`repositories`** (declarative, limited harvest from open sources), **`corpus`** (local collections and sectioned `indexed_text`), and **`phrases_kg`** (term/phrase inventories and lightweight document–term structures). Pilots use fixed queries and small `limit`s so results are reproducible on a laptop and serve as **software demonstrations** rather than hypothesis tests. We report tables such as term rates per thousand tokens, non-English token share, and Jaccard overlap of top phrases across two sources. The contribution is a practical, content-first metrics pathway that others can rerun and extend without requiring a world corpus or cloud large-language-model services.
 
+```mermaid
+flowchart TB
+  Q["query"]
+  DL["downloads"]
+  SPEC["declarative parser specs\n(external)"]
+
+  subgraph repos["repos"]
+    EX["exemplars: SciELO · CONICET · IPCC"]
+  end
+
+  MWS["MWS — textblocks\n(papers · chapters · captions · paragraphs)"]
+
+  WM["wikimedia\nWikipedia annotator"]
+  CORP["corpus\nbrowse / human-filter"]
+  PKG["phrases_kg"]
+  KG["knowledge graph"]
+  CB["chatbot"]
+
+  Q --> repos
+  DL --> repos
+  SPEC -.-> repos
+  repos --> MWS
+
+  MWS --> WM
+  WM -->|enriched| MWS
+
+  MWS --> CORP
+  MWS -->|phrases + components| PKG
+  PKG --> KG
+  KG --> CB
+```
+
 We look forward to your closer examination of this plan.
 
 With kind regards,  
