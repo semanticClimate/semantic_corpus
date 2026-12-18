@@ -40,12 +40,16 @@ Reform Movements	Calls for decolonizing citations and supporting regional indexe
 
 # Neocolonialist publishing
 
-The Neo-Colonial Political Economy of Scholarly Publishing: Its UKUS Origins, Maxwell’s Role, and Implications for Sub-Saharan Africa
+*The Neo-Colonial Political Economy of Scholarly Publishing: Its UKUS Origins, Maxwell’s Role, and Implications for Sub-Saharan Africa*
+
 Eve Gray
+
 Senior Research Associate, Intellectual Property Unit, Faculty of Law, University of
 Cape Town
+
 https://orcid.org/0000-0002-2176-0143
-Abstract
+
+## Abstract
 The prevailing dynamics of today’s global scholarly publishing ecosystem were
 largely established by UK and US publishing interests in the years immediately after
 the Second World War. With a central role played by publisher Robert Maxwell,
