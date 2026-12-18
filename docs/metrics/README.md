@@ -32,11 +32,12 @@ I asked CursorAI "are journal metrics neocolonial"? We can argue that the bigges
 ## Summary of the Debate
 
 
-||Dimension|	Neocolonial Critique|	Institutional Defense||
+|Dimension|	Neocolonial Critique|	Institutional Defense|
+|---------|---------------------|----------------------|
 |Control & Ownership|	Monopolized by for-profit Western publishers (Clarivate, Elsevier).	|Provides centralized, standardized infrastructure for global indexing.|
-Language & Scope	Enforces English dominance and prioritizes Western research agendas.	Facilitates a single global lingua franca for cross-border collaboration.
-Local Relevance	Penalizes research focused on local problems in the Global South.	Measures broad, international reach and cross-disciplinary visibility.
-Reform Movements	Calls for decolonizing citations and supporting regional indexes (e.g., SciELO).	Reform initiatives (like DORA) focus on curbing metric misuse in hiring.
+|Language & Scope|	Enforces English dominance and prioritizes Western research agendas.|	Facilitates a single global lingua franca for cross-border collaboration.
+|Local Relevance|	Penalizes research focused on local problems in the Global South.|	Measures broad, international reach and cross-disciplinary visibility.
+|Reform Movements|	Calls for decolonizing citations and supporting regional indexes (e.g., SciELO).|	Reform initiatives (like DORA) focus on curbing metric misuse in hiring.
 
 # Neocolonialist publishing
 
