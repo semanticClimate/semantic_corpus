@@ -38,4 +38,26 @@ Language & Scope	Enforces English dominance and prioritizes Western research age
 Local Relevance	Penalizes research focused on local problems in the Global South.	Measures broad, international reach and cross-disciplinary visibility.
 Reform Movements	Calls for decolonizing citations and supporting regional indexes (e.g., SciELO).	Reform initiatives (like DORA) focus on curbing metric misuse in hiring.
 
+# Neocolonialist publishing
+
+The Neo-Colonial Political Economy of Scholarly Publishing: Its UKUS Origins, Maxwell’s Role, and Implications for Sub-Saharan Africa
+Eve Gray
+Senior Research Associate, Intellectual Property Unit, Faculty of Law, University of
+Cape Town
+https://orcid.org/0000-0002-2176-0143
+Abstract
+The prevailing dynamics of today’s global scholarly publishing ecosystem were
+largely established by UK and US publishing interests in the years immediately after
+the Second World War. With a central role played by publisher Robert Maxwell,
+the two nations that emerged victorious from the war were able to dilute the power
+of German-language academic publishing—dominant before the war—and bring
+English-language scholarship, and in particular English-language journals, to the
+fore. Driven by intertwined nationalist, commercial, and technological ambitions,
+English-language academic journals and impact metrics gained preeminence through
+narratives grounded in ideas of “global” reach and values of “excellence”—while “local”
+scholarly publishing in sub-Saharan Africa, as in much of the developing world, was
+marginalised. These dynamics established in the post-war era still largely hold true
+today, and need to be dismantled in the interests of more equitable global scholarship
+and socio-economic development.
+
 
