@@ -64,4 +64,7 @@ marginalised. These dynamics established in the post-war era still largely hold 
 today, and need to be dismantled in the interests of more equitable global scholarship
 and socio-economic development.
 
+# Possibly related
+
+https://blog.scielo.org/en/2026/12/09/universities-the-sdgs-and-open-science-what-does-unifesps-scientific-output-reveal-about-its-commitment-to-the-sdgs/
 
