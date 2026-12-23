@@ -185,3 +185,49 @@ Giovannacci et al. [metrics3030020](https://doi.org/10.3390/metrics3030020); Zie
 ## One-sentence pitch
 
 **An open, small-pilot framework (`repositories` + `corpus` + `phrases_kg`) for hypothesis-free content metrics—scientific term rates, foreign-language word share, and phrase overlap—on bounded OA corpora, without citation or patent analysis.**
+
+# Correspondence with MDPI
+
+## 2026-12-08
+
+Everyone - this is my letter to "Metrics". Please comment rapidly. 
+
+Dear Mr. Sun 
+
+I have discussed your offer with my colleagues (copied) and can offer you an abstract of what we would submit. I think it will be novel, useful, and easy to implement. The working title is "AMI " - the name of our mascot.
+
+Title" AMI: an automatic, lightweight toolkit to generate descriptive metrics and scoping reviews. 
+
+Abstract We imagine a Global South researcher venturing into a new field where they have little previous experience and knowledge. They want to find the scope of the field - is it feasible? Is there enough literature? They don't want to use AI as it may hallucinate or miss things. They want answers in minutes. They want to look beyond the bias of the Global North literature collections and commercial services. 
+
+AMI is able to use Open repositories throughout the world such as CONICET, the National repository of Argentina or collections of theses (theses are underused and excellent for scoping reviews), It uses declarative templates so users can add new sources without having to edit the code base. The user selects the repositories they wish to visit. Our current list includes EuropePMC,  OpenAlex, CONICET, Redalyc and some theses. The user issues a boolean query which searches their repository list and returns a list of hits with metadata. They can then automatically download fulltext papers in a personal local browsable editable corpus. AMI uses Open source libraries such as scipaCy (ontological) or BERTopic (statistical with context) to extract significant phrases (terms). Using paragraph chunks from the corpus AMI creates a browsable bipartite knowledge graph (terms occurring in chunks) which further helps to filter out clusters of false positives.
+
+The terms can then be linked to Wikipedia and Wikidata pages so that human users can browse the meaning of unfamiliar concepts.
+
+This allows a scoping review to be created within minutes so a researcher can decide whether and how it should be followed up.
+
+AMI works particularly well in bioscience which has a culture of publishing Open Access. In areas where Publisher access is Closed, AMI's ability  to retrieve and analyse theses and non-scholarly outlets (e.g. NGO) can be an advantage.
+
+The paper will describe the AMI system and the main components and give 2-3 examples of scoping reviews that reviewers can run for themselves. All software is held in Github repos (e.g. https://github.com/semanticClimate/semantic_corpus/) under Apache2 licences. The details of each software module will be published elsewhere.
+
+AMI is written in Python (deliberately AI-free), and has been customised in Jupyter notebooks and used in workshops. It is accessible to a wide range of citizens, for example highschoolers.  
+ 
+I hope you can agree that a metrics-creating toolkit with examples is within the scope of your journal.
+
+Best
+
+====
+
+> Dear Dr. Peter Murray-Rust,
+
+> Thank you very much for your email.
+
+> No worries. Please feel free to make the submission via https://www.mdpi.com/journal/metrics after you complete the research. Also, please feel free to ignore the APC/invoice requirements when you submit in the online system, we will grant the waiver to you during the processing of the manuscript. Many thanks.
+
+> Please feel free to let me know if you have any questions. Look forward to hearing from you.
+
+>Best regards,
+Dr. Cheston Sun
+Managing Editor
+
+====
